@@ -24,18 +24,18 @@
         </div>
         <div>
           <div class="conf-row">
-            <span>Бота · упрямый новичок</span>
+            <span>Бота · упрямый верблюжонок</span>
             <span>уверен на 90%</span>
           </div>
           <div class="conf-bar"><div class="conf-fill" style="width: 90%;"></div></div>
         </div>
       </div>
 
-      <div class="cover-right">
+      <div>
         <h1 class="cover-mark">{{projectTitleDisplay}}</h1>
         <p class="cover-sub">(каз. «доказательство») · Научи Боту и докажи, что понял сам</p>
         <p class="cover-lead">
-          Студент объясняет тему упрямому верблюжонку Боте, а затем сам решает новую задачу без подсказок.
+          Студент объясняет тему упрямому верблюжонку Боте, а затем решает новую задачу сам — преподаватель видит живые реплики вместо вердикта детектора.
         </p>
 
         <div class="ent-row">
@@ -44,7 +44,7 @@
             <span class="ent-dot ent-dot--sky"></span>
             <span class="ent-dot"></span>
           </div>
-          <span>Каждое доказательство в отчёте проверено кодом по ID реплики</span>
+          <span>Доказательства как в бланке ЕНТ — каждое проверено кодом</span>
         </div>
       </div>
     </div>
@@ -57,7 +57,7 @@
     </div>
   </section>
 
-  <!-- СЛАЙД 2: ДВЕ ОГРОМНЫЕ ЦИФРЫ И СТАНДАРТ РК -->
+  <!-- СЛАЙД 2: ПРОБЛЕМА И СТАНДАРТ РК -->
   <section class="slide">
     <header class="slide-top">
       <h2 class="slide-h">Детекторы ИИ ненадёжны, а запреты не проверяют понимание</h2>
@@ -89,76 +89,75 @@
     </footer>
   </section>
 
-  <!-- СЛАЙД 3: АУДИТОРИЯ И ЧЕСТНЫЕ ГРАНИЦЫ -->
+  <!-- СЛАЙД 3: ПЛАТФОРМА ИЗ 3 ДИСЦИПЛИН + АУДИТОРИЯ -->
   <section class="slide">
     <header class="slide-top">
-      <h2 class="slide-h">Мы проверяем живое рассуждение студента, а не происхождение сданного текста</h2>
+      <h2 class="slide-h">Платформа на 3 дисциплины проверяет рассуждение, а не авторство текста</h2>
       <span class="slide-idx">03 / 10</span>
     </header>
 
     <div class="slide-main">
+      <ul class="lessons-list">
+        <li>
+          <span class="lesson-num">01</span>
+          <span class="lesson-subj">Вероятность</span>
+          <span>«У честной монеты пять раз подряд выпал орёл. Теперь решка вероятнее?»</span>
+        </li>
+        <li>
+          <span class="lesson-num">02</span>
+          <span class="lesson-subj">Физика</span>
+          <span>«Тяжёлый камень падает быстрее лёгкого — его же сильнее тянет вниз?»</span>
+        </li>
+        <li>
+          <span class="lesson-num">03</span>
+          <span class="lesson-subj">Критическое мышление</span>
+          <span>«Кто делает задания с ИИ, сдаёт хуже. Значит, ИИ портит оценки?»</span>
+        </li>
+      </ul>
+
       <div class="asym-cols">
-        <div class="col-rule">
-          <h3 class="col-h">Аудитория</h3>
-          <p class="prose-lg">
-            <strong>Фокус v1 (ВУЗ):</strong> первокурсники и преподаватели вводных курсов (вероятность, статистика, ООД).
-          </p>
-          <p class="prose-md">
-            <strong>Масштабирование:</strong> школы 10–11 классов по Стандарту № 283-НҚ — выбор режима работы с ИИ и защита персональных данных встроены.
+        <div>
+          <p class="prose-md" style="color: var(--ink);">
+            <strong>Аудитория:</strong> студенты 1 курса и преподаватели вводных курсов вузов; далее — школы 10–11 кл. по Стандарту № 283-НҚ.
           </p>
         </div>
-        <div class="col-rule col-rule--muted">
-          <h3 class="col-h">Чего продукт не делает</h3>
-          <p class="prose-lg">
-            Дәлел <strong>не ищет ИИ-текст</strong>, <strong>не определяет авторство</strong> и <strong>не ставит оценку</strong>.
-          </p>
-          <p class="prose-md">
-            Студент спокойно учит младшего персонажа и видит свой лист доказательств — как бланк ЕНТ без карательного вердикта.
+        <div>
+          <p class="prose-md" style="color: var(--ink);">
+            <strong>Честная граница:</strong> Дәлел не ищет ИИ-текст, не определяет авторство и не ставит оценку за преподавателя.
           </p>
         </div>
       </div>
     </div>
 
     <footer class="slide-foot">
+      <span>Новый урок добавляется JSON-данными без кода · <a href="{{prototype.url}}" class="mono">{{prototype.url}}</a></span>
       <span>Дәлел · ITFest 2026</span>
-      <span><a href="{{prototype.url}}" class="mono">{{prototype.url}}</a></span>
     </footer>
   </section>
 
-  <!-- СЛАЙД 4: МОНЕТА VS МЕШОК С ШАРАМИ -->
+  <!-- СЛАЙД 4: УРОК В ПРОЦЕССЕ + ПРИВАТНОСТЬ (СКРИНШОТ lesson-puzzled) -->
   <section class="slide">
     <header class="slide-top">
-      <h2 class="slide-h">Заученное правило не спасёт — во второй задаче прошлый исход меняет шанс</h2>
+      <h2 class="slide-h">Обезличивание до вызова модели и слепой лист доказательств без подсказок</h2>
       <span class="slide-idx">04 / 10</span>
     </header>
 
     <div class="slide-main">
-      <div class="phase-split">
-        <div class="phase-box">
-          <h3 class="col-h">1. Диалог с Ботой (до 3 ходов)</h3>
-          <p class="prose-lg">
-            После 5 орлов Бота ждёт решку. Эффект протеже заставляет студента объяснить причину, а не повторить шаблон.
-          </p>
-          <p class="prose-md">
-            Голый лозунг «прошлое не влияет» даёт лишь частичный зачёт (Chase et al., 2009).
-          </p>
-        </div>
-        <div class="phase-box phase-box--sky">
-          <h3 class="col-h">2. Задача переноса без ИИ</h3>
-          <p class="prose-md" style="color: var(--ink);">
-            В мешке 2 синих и 1 красный шар, вытянут синий:
-          </p>
-          <div class="phase-nums">
-            <div>
-              <div class="phase-frac">2/3</div>
-              <div class="phase-lbl">шар вернули (условие то же)</div>
-            </div>
-            <div>
-              <div class="phase-frac">1/2</div>
-              <div class="phase-lbl">не вернули (состав изменился)</div>
-            </div>
+      <div class="shot-stage">
+        <div class="shot-box">{{SCREENSHOT:lesson-puzzled}}</div>
+        <div class="callouts">
+          <div class="callout">
+            <div class="callout-n">01 · Слепой лист</div>
+            <p class="callout-t">Кружки ЕНТ закрашиваются, но формулировки критериев скрыты до конца диалога.</p>
           </div>
-          <p class="prose-md">Числа проверяет код; разницу объясняет сам студент.</p>
+          <div class="callout">
+            <div class="callout-n">02 · scrub.ts</div>
+            <p class="callout-t">Почта, телефон, ИИН, ссылки и ники вырезаются до отправки в LLM.</p>
+          </div>
+          <div class="callout">
+            <div class="callout-n">03 · Прозрачность</div>
+            <p class="callout-t">Кнопка «Показать, что видит ИИ» открывает точный обезличенный запрос.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -169,28 +168,32 @@
     </footer>
   </section>
 
-  <!-- СЛАЙД 5: ЖИВОЙ КАДР ДИАЛОГА + ВЫНОСКИ -->
+  <!-- СЛАЙД 5: МОМЕНТ «ДОШЛО» + ПЕРЕНОС БЕЗ ИИ (СКРИНШОТ lesson-aha) -->
   <section class="slide">
     <header class="slide-top">
-      <h2 class="slide-h">Личные данные вырезаются до обращения к модели, и студент видит это сам</h2>
+      <h2 class="slide-h">Убедил Боту — затем сам решил задачу переноса без подсказок</h2>
       <span class="slide-idx">05 / 10</span>
     </header>
 
     <div class="slide-main">
       <div class="shot-stage">
-        <div class="shot-box">{{SCREENSHOT:dialog}}</div>
+        <div class="shot-box">{{SCREENSHOT:lesson-aha}}</div>
         <div class="callouts">
           <div class="callout">
-            <div class="callout-n">01 · Псевдоним</div>
-            <p class="callout-t">Псевдоним не уходит в LLM; сервер не хранит ответы.</p>
+            <div class="callout-n">01 · Эффект протеже</div>
+            <p class="callout-t">Заблуждение зачёркнуто, когда студент объяснил причину своими словами (Chase et al., 2009).</p>
           </div>
           <div class="callout">
-            <div class="callout-n">02 · scrub.ts</div>
-            <p class="callout-t">Почта, телефон, ИИН, ссылки и ники маскируются до API.</p>
+            <div class="callout-n">02 · Перенос без ИИ</div>
+            <p class="prose-md" style="margin: 0; color: var(--ink);">Мешок (2 синих, 1 красный; вытянут синий):</p>
+            <div class="phase-nums">
+              <div><div class="phase-frac">2/3</div><span style="font-size:13px; color:var(--muted);">вернули</span></div>
+              <div><div class="phase-frac">1/2</div><span style="font-size:13px; color:var(--muted);">не вернули</span></div>
+            </div>
           </div>
           <div class="callout">
-            <div class="callout-n">03 · Прозрачность</div>
-            <p class="callout-t">Кнопка «Показать, что видит ИИ» открывает точный запрос.</p>
+            <div class="callout-n">03 · Проверка кодом</div>
+            <p class="callout-t">Дроби и проценты (<span class="mono">±0.01</span>) проверяет код; разницу объясняет студент.</p>
           </div>
         </div>
       </div>
@@ -202,37 +205,63 @@
     </footer>
   </section>
 
-  <!-- СЛАЙД 6: ВОДОРАЗДЕЛ КОД / LLM -->
+  <!-- СЛАЙД 6: КОД ДВИГАЕТ БОТУ + ВОДОРАЗДЕЛ КОД / LLM -->
   <section class="slide">
     <header class="slide-top">
-      <h2 class="slide-h">Ходами и состоянием Боты управляет код, а не настроение нейросети</h2>
+      <h2 class="slide-h">Состояние Боты и переходы диалога вычисляет код, а не нейросеть</h2>
       <span class="slide-idx">06 / 10</span>
     </header>
 
     <div class="slide-main">
+      <div class="bota-strip">
+        <div class="bota-cell">
+          {{BOTA:confident}}
+          <div>
+            <div class="bota-cell-title">confident</div>
+            <div class="bota-cell-sub">старт, спор примером (90%)</div>
+          </div>
+        </div>
+        <div class="bota-cell">
+          {{BOTA:puzzled}}
+          <div>
+            <div class="bota-cell-title">puzzled</div>
+            <div class="bota-cell-sub">переспрос причины, отказ</div>
+          </div>
+        </div>
+        <div class="bota-cell">
+          {{BOTA:thinking}}
+          <div>
+            <div class="bota-cell-title">thinking</div>
+            <div class="bota-cell-sub">ожидание или закрытие</div>
+          </div>
+        </div>
+        <div class="bota-cell bota-cell--aha">
+          {{BOTA:aha}}
+          <div>
+            <div class="bota-cell-title">aha</div>
+            <div class="bota-cell-sub">дошло! (уверенность ≤ 20%)</div>
+          </div>
+        </div>
+      </div>
+
       <table class="ledger">
         <thead>
           <tr>
             <th>Решает КОД (TypeScript)</th>
-            <th>Формулирует LLM (Gemini API)</th>
+            <th>Формулирует МОДЕЛЬ (Gemini API)</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Хранит статусы критериев, двигает состояние Боты и выбирает ход (<span class="mono">selectMove</span>).</td>
-            <td>Сопоставляет свободную реплику студента с критериями и возвращает ID реплики.</td>
+            <td>Двигает уверенность (<span class="mono">90% − доказано × 80%</span>) и выбирает ход (<span class="mono">selectMove</span>).</td>
+            <td>Сопоставляет свободную реплику с критериями по ID.</td>
           </tr>
           <tr>
-            <td>Блокирует слова-подсказки (<span class="mono">findForbidden</span>), закрывает диалог за 3 хода и проверяет числа (<span class="mono">±0.01</span>).</td>
-            <td>Озвучивает вопрос Боты в образе и предлагает преподавателю, что уточнить устно.</td>
+            <td>Блокирует подсказки (<span class="mono">findForbidden</span>), закрывает диалог за 3 хода и проверяет числа.</td>
+            <td>Озвучивает реплику Боты и предлагает вопрос для преподавателя.</td>
           </tr>
         </tbody>
       </table>
-
-      <div class="mood-strip">
-        <span><strong>Состояние Боты вычисляет код:</strong> <span class="mono">confident → puzzled → thinking → aha</span></span>
-        <span>Уверенность = <span class="mono">90% − доказано × 80%</span></span>
-      </div>
     </div>
 
     <footer class="slide-foot">
@@ -241,7 +270,7 @@
     </footer>
   </section>
 
-  <!-- СЛАЙД 7: ЖИВОЙ КАДР ОТЧЁТА + ВЫНОСКИ -->
+  <!-- СЛАЙД 7: ОТЧЁТ ПРЕПОДАВАТЕЛЯ (СКРИНШОТ report-valid) -->
   <section class="slide">
     <header class="slide-top">
       <h2 class="slide-h">ИИ здесь не может выдумать цитату — это проверяет код по ID реплик</h2>
@@ -250,19 +279,19 @@
 
     <div class="slide-main">
       <div class="shot-stage">
-        <div class="shot-box">{{SCREENSHOT:report}}</div>
+        <div class="shot-box">{{SCREENSHOT:report-valid}}</div>
         <div class="callouts">
           <div class="callout">
             <div class="callout-n">01 · Проверка ID</div>
-            <p class="callout-t">Без реального ID реплики студента статус сбрасывается.</p>
+            <p class="callout-t">Без реального ID реплики студента статус принудительно сбрасывается.</p>
           </div>
           <div class="callout callout--clash">
             <div class="callout-n">02 · Противоречия</div>
-            <p class="callout-t">Отказ от верной мысли копится рядом («Позже студент сказал иначе»).</p>
+            <p class="callout-t">Отказ от верной мысли сохраняется рядом («Позже студент сказал иначе»).</p>
           </div>
           <div class="callout">
             <div class="callout-n">03 · Без стигмы</div>
-            <p class="callout-t">Незатронутый пункт — «в разговоре не прозвучало»; решение за человеком.</p>
+            <p class="callout-t">Незатронутый пункт — «в разговоре не прозвучало»; решение за преподавателем.</p>
           </div>
         </div>
       </div>
@@ -274,62 +303,47 @@
     </footer>
   </section>
 
-  <!-- СЛАЙД 8: ЛИНЕЙНЫЙ КОНВЕЙЕР ВЕРИФИКАЦИИ -->
+  <!-- СЛАЙД 8: ЗАЩИТА ОТ ПОДДЕЛКИ (HMAC-SHA256) -->
   <section class="slide">
     <header class="slide-top">
-      <h2 class="slide-h">Шесть проверок на каждом шаге удерживают ИИ от подсказок и выдумок</h2>
+      <h2 class="slide-h">Сервер подписывает отчёт по HMAC-SHA256 — подделка в браузере видна сразу</h2>
       <span class="slide-idx">08 / 10</span>
     </header>
 
     <div class="slide-main">
-      <div class="pipe">
-        <div class="pipe-step">
-          <div class="pipe-n">01 · КОД</div>
-          <div class="pipe-fn">scrub()</div>
-          <div class="pipe-d">Удаляет email, телефон, ИИН, ссылки и ники.</div>
+      <div class="integrity-grid">
+        <div class="shot-box">
+          {{SCREENSHOT:report-valid-top}}
         </div>
-        <div class="pipe-step pipe-step--llm">
-          <div class="pipe-n">02 · LLM</div>
-          <div class="pipe-fn">assess()</div>
-          <div class="pipe-d">JSON + Zod: статусы и ID реплик.</div>
-        </div>
-        <div class="pipe-step">
-          <div class="pipe-n">03 · КОД</div>
-          <div class="pipe-fn">validate()</div>
-          <div class="pipe-d">Проверяет существование и роль <span class="mono">student</span>.</div>
-        </div>
-        <div class="pipe-step">
-          <div class="pipe-n">04 · КОД</div>
-          <div class="pipe-fn">selectMove()</div>
-          <div class="pipe-d">Выбирает ход новичка или закрытие.</div>
-        </div>
-        <div class="pipe-step pipe-step--llm">
-          <div class="pipe-n">05 · LLM</div>
-          <div class="pipe-fn">speak()</div>
-          <div class="pipe-d">Живой вопрос Боты без объяснения ответа.</div>
-        </div>
-        <div class="pipe-step">
-          <div class="pipe-n">06 · КОД</div>
-          <div class="pipe-fn">forbidden()</div>
-          <div class="pipe-d">Утечка подсказки → откат на шаблон.</div>
+
+        <div style="display: flex; flex-direction: column; justify-content: center; gap: 18px;">
+          <div class="verdict-card">
+            <div class="verdict-badge verdict-badge--ok">Подлинность подтверждена сервером: отчёт не изменялся</div>
+            <p class="prose-md" style="margin: 0;">
+              На каждом шаге <span class="mono">/api/turn</span> и <span class="mono">/api/transfer</span> сервер подписывает состояние секретом <span class="mono">SESSION_SECRET</span> — клиент не может вписать ложное «доказано».
+            </p>
+          </div>
+
+          <div class="verdict-card">
+            <div class="verdict-badge verdict-badge--clash">Внимание: отчёт изменён после выдачи — подпись сервера не совпадает</div>
+            <p class="prose-md" style="margin: 0;">
+              При правке <span class="mono">dalel.sessions.v1</span> в браузере <span class="mono">/api/verify</span> отклоняет подпись и предупреждает преподавателя — без хранения ответов в БД.
+            </p>
+          </div>
         </div>
       </div>
-
-      <p class="law-line">
-        <strong>Закрытый на тестах баг:</strong> Бота однажды подсказал перефразом <em>«броски не связаны?»</em> — устранено запретом вопросов-гипотез в промпте и расширением <span class="mono">forbidden</span>.
-      </p>
     </div>
 
     <footer class="slide-foot">
-      <span>Дәлел · ITFest 2026</span>
+      <span>SPEC §9.1 · 0 байт персональных ответов на сервере</span>
       <span><a href="{{prototype.url}}" class="mono">{{prototype.url}}</a></span>
     </footer>
   </section>
 
-  <!-- СЛАЙД 9: ЧИСЛА ПРОВЕРКИ + ЭКРАН УЧИТЕЛЯ -->
+  <!-- СЛАЙД 9: МЕТРИКИ ПРОВЕРКИ + ГЛАВНАЯ ПЛАТФОРМЫ -->
   <section class="slide">
     <header class="slide-top">
-      <h2 class="slide-h">До подачи заявки прототип прошёл 42 автотеста ядра и 15 из 15 живых эталонов</h2>
+      <h2 class="slide-h">57 автотестов ядра, 3 предмета и 15/15 эталонов до полевых проб</h2>
       <span class="slide-idx">09 / 10</span>
     </header>
 
@@ -338,23 +352,27 @@
         <div style="display: flex; flex-direction: column; justify-content: center;">
           <div class="eval-nums">
             <div>
-              <div class="eval-big">42</div>
-              <div class="eval-cap">модульных теста ядра (<span class="mono">vitest</span>)</div>
+              <div class="eval-big">57</div>
+              <div class="eval-cap">автотестов ядра (<span class="mono">vitest</span>)</div>
             </div>
             <div>
               <div class="eval-big">15/15</div>
-              <div class="eval-cap">эталонных диалогов и объяснений переноса</div>
+              <div class="eval-cap">живых эталонов 1-го урока</div>
+            </div>
+            <div>
+              <div class="eval-big">3</div>
+              <div class="eval-cap">предмета в реестре JSON</div>
             </div>
           </div>
           <p class="prose-md" style="color: var(--ink);">
-            <strong>Стек:</strong> Next.js, TypeScript, Zod, {{prototype.llmModel}}.
+            <strong>Стек:</strong> Next.js, TypeScript, Zod, HMAC-SHA256, {{prototype.llmModel}}.
           </p>
           <p class="prose-md">
-            Пробы со студентами — первый шаг после отбора; далее — казахский язык и серверная БД.
+            <strong>Закрыто на тестах:</strong> запрет перефраза-подсказки (<em>«броски не связаны?»</em>). Дальше к финалу: размеченный датасет (FCR / κ), БД потока и казахский язык.
           </p>
         </div>
 
-        <div class="shot-box">{{SCREENSHOT:teacher}}</div>
+        <div class="shot-box">{{SCREENSHOT:home}}</div>
       </div>
     </div>
 
@@ -364,7 +382,7 @@
     </footer>
   </section>
 
-  <!-- СЛАЙД 10: ФИНАЛЬНЫЙ КОЛОФОН -->
+  <!-- СЛАЙД 10: КОМАНДА, GENAI И ИСТОЧНИКИ -->
   <section class="slide">
     <header class="slide-top">
       <h2 class="slide-h">Дәлел не ловит с помощью ИИ — он помогает студенту доказать своё понимание</h2>

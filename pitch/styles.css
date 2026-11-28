@@ -12,6 +12,7 @@
   --camel: #E3A53B;
   --camel-soft: #F7E6C6;
   --clash: #E04E2B;
+  --clash-soft: #FCE6DF;
   --muted: #5D646B;
   --line: #D9DEDF;
   --font-display: "Unbounded", "Segoe UI", system-ui, sans-serif;
@@ -47,7 +48,7 @@ body {
 .slide {
   width: 1536px;
   height: 864px;
-  padding: 54px 72px 46px;
+  padding: 50px 70px 44px;
   position: relative;
   overflow: hidden;
   background: var(--snow);
@@ -68,17 +69,17 @@ body {
   justify-content: space-between;
   align-items: baseline;
   gap: 32px;
-  padding-bottom: 16px;
+  padding-bottom: 14px;
   border-bottom: 2px solid var(--ink);
 }
 
 .slide-h {
   font-family: var(--font-display);
-  font-size: 32px;
+  font-size: 31px;
   font-weight: 700;
   line-height: 1.22;
   margin: 0;
-  max-width: 1260px;
+  max-width: 1270px;
   letter-spacing: -0.015em;
 }
 
@@ -95,14 +96,14 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 24px 0 16px;
+  padding: 22px 0 14px;
 }
 
 .slide-foot {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: 12px;
+  padding-top: 10px;
   border-top: 1px solid var(--line);
   font-size: 14px;
   color: var(--muted);
@@ -117,8 +118,8 @@ body {
 .cover-grid {
   flex: 1;
   display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
-  gap: 54px;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 52px;
   align-items: center;
   min-height: 0;
 }
@@ -126,7 +127,7 @@ body {
 .bota-stage {
   background: var(--sky);
   border-radius: 28px;
-  padding: 28px 30px;
+  padding: 26px 28px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -138,9 +139,9 @@ body {
 .bota-speech {
   background: var(--white);
   color: var(--ink);
-  padding: 18px 22px;
+  padding: 16px 20px;
   font-family: var(--font-display);
-  font-size: 19px;
+  font-size: 18.5px;
   font-weight: 500;
   line-height: 1.38;
   border: 2px solid var(--ink);
@@ -152,11 +153,10 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 0;
+  padding: 10px 0;
 }
 
-.bota-figure img,
-.bota-figure svg {
+.bota-figure img {
   max-height: 330px;
   max-width: 100%;
   object-fit: contain;
@@ -173,7 +173,6 @@ body {
 .conf-bar {
   height: 10px;
   background: rgba(255, 255, 255, 0.35);
-  border-radius: 999px;
   overflow: hidden;
 }
 
@@ -182,18 +181,12 @@ body {
   background: var(--camel);
 }
 
-.cover-right {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
 .cover-mark {
   font-family: var(--font-display);
   font-size: 92px;
   font-weight: 700;
   line-height: 0.98;
-  margin: 0 0 18px;
+  margin: 0 0 16px;
   letter-spacing: -0.025em;
 }
 
@@ -205,13 +198,12 @@ body {
 }
 
 .cover-lead {
-  font-size: 25px;
+  font-size: 24px;
   line-height: 1.4;
-  margin: 0 0 28px;
+  margin: 0 0 26px;
   color: var(--ink);
 }
 
-/* Мотив бланка ЕНТ */
 .ent-row {
   display: flex;
   align-items: center;
@@ -249,7 +241,7 @@ body {
   grid-template-columns: repeat(4, auto);
   justify-content: space-between;
   gap: 24px;
-  padding-top: 16px;
+  padding-top: 14px;
   border-top: 1px solid var(--line);
   font-size: 15px;
 }
@@ -272,10 +264,10 @@ body {
 
 .metric-num {
   font-family: var(--font-display);
-  font-size: 106px;
+  font-size: 104px;
   font-weight: 700;
   line-height: 0.96;
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   letter-spacing: -0.03em;
 }
 
@@ -288,9 +280,9 @@ body {
 }
 
 .metric-copy {
-  font-size: 21px;
+  font-size: 20.5px;
   line-height: 1.42;
-  margin: 0 0 10px;
+  margin: 0 0 8px;
 }
 
 .metric-src {
@@ -299,23 +291,59 @@ body {
 }
 
 .law-line {
-  margin-top: 34px;
-  padding-top: 20px;
+  margin-top: 30px;
+  padding-top: 18px;
   border-top: 2px solid var(--ink);
-  font-size: 20px;
+  font-size: 19.5px;
   line-height: 1.44;
 }
 
-/* Слайд 3 — Асимметрия на линейках */
+/* Слайд 3 — Платформа 3 дисциплины + аудитория */
+.lessons-list {
+  list-style: none;
+  margin: 0 0 26px;
+  padding: 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+
+.lessons-list li {
+  display: grid;
+  grid-template-columns: 70px 240px 1fr;
+  gap: 20px;
+  align-items: baseline;
+  padding: 16px 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 19px;
+}
+
+.lessons-list li:last-child {
+  border-bottom: none;
+}
+
+.lesson-num {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.lesson-subj {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--sky-deep);
+}
+
 .asym-cols {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 64px;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 56px;
 }
 
 .col-rule {
   border-top: 2px solid var(--ink);
-  padding-top: 20px;
+  padding-top: 18px;
 }
 
 .col-rule--muted {
@@ -324,68 +352,29 @@ body {
 
 .col-h {
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 700;
-  margin: 0 0 14px;
+  margin: 0 0 12px;
 }
 
 .prose-lg {
-  font-size: 20px;
-  line-height: 1.48;
-  margin: 0 0 16px;
+  font-size: 19.5px;
+  line-height: 1.46;
+  margin: 0 0 12px;
 }
 
 .prose-md {
-  font-size: 17.5px;
-  line-height: 1.48;
-  margin: 0 0 12px;
+  font-size: 17px;
+  line-height: 1.46;
+  margin: 0 0 10px;
   color: var(--muted);
 }
 
-/* Слайд 4 — Контраст двух фаз */
-.phase-split {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 52px;
-  align-items: stretch;
-}
-
-.phase-box {
-  padding: 26px 0;
-  border-top: 2px solid var(--line);
-  border-bottom: 2px solid var(--line);
-}
-
-.phase-box--sky {
-  border-top-color: var(--sky);
-  border-bottom-color: var(--sky);
-}
-
-.phase-nums {
-  display: flex;
-  gap: 44px;
-  margin: 20px 0;
-}
-
-.phase-frac {
-  font-family: var(--font-display);
-  font-size: 54px;
-  font-weight: 700;
-  color: var(--sky-deep);
-  line-height: 1;
-}
-
-.phase-lbl {
-  font-size: 15.5px;
-  color: var(--muted);
-  margin-top: 6px;
-}
-
-/* Слайды 5 и 7 — Скриншот + 3 выноски */
+/* Слайды с живыми скриншотами */
 .shot-stage {
   display: grid;
-  grid-template-columns: 1.42fr 0.58fr;
-  gap: 36px;
+  grid-template-columns: 1.46fr 0.54fr;
+  gap: 32px;
   height: 100%;
   min-height: 0;
   align-items: stretch;
@@ -394,7 +383,7 @@ body {
 .shot-box {
   border: 2px solid var(--ink);
   background: var(--white);
-  padding: 10px;
+  padding: 8px;
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -412,11 +401,11 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 24px;
+  gap: 22px;
 }
 
 .callout {
-  padding-left: 18px;
+  padding-left: 16px;
   border-left: 3px solid var(--sky);
 }
 
@@ -437,12 +426,69 @@ body {
 }
 
 .callout-t {
-  font-size: 17.5px;
-  line-height: 1.42;
+  font-size: 17px;
+  line-height: 1.4;
   margin: 0;
 }
 
-/* Слайд 6 — Водораздел КОД / LLM */
+/* Слайд 5 — Ага + перенос */
+.phase-nums {
+  display: flex;
+  gap: 36px;
+  margin: 14px 0;
+}
+
+.phase-frac {
+  font-family: var(--font-display);
+  font-size: 46px;
+  font-weight: 700;
+  color: var(--sky-deep);
+  line-height: 1;
+}
+
+/* Слайд 6 — 4 состояния Боты + таблица КОД / LLM */
+.bota-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.bota-cell {
+  background: var(--sky);
+  border-radius: 18px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--white);
+}
+
+.bota-cell--aha {
+  background: var(--camel);
+  color: var(--ink);
+}
+
+.bota-cell img {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  flex: none;
+}
+
+.bota-cell-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.bota-cell-sub {
+  font-size: 13.5px;
+  line-height: 1.3;
+  opacity: 0.92;
+}
+
 .ledger {
   width: 100%;
   border-collapse: collapse;
@@ -451,74 +497,59 @@ body {
 .ledger th {
   text-align: left;
   font-family: var(--font-display);
-  font-size: 19px;
-  padding: 12px 20px 14px 0;
+  font-size: 18px;
+  padding: 10px 18px 12px 0;
   border-bottom: 2px solid var(--ink);
   width: 50%;
 }
 
 .ledger td {
   vertical-align: top;
-  padding: 18px 28px 18px 0;
+  padding: 14px 24px 14px 0;
   border-bottom: 1px solid var(--line);
-  font-size: 18.5px;
-  line-height: 1.46;
+  font-size: 17.5px;
+  line-height: 1.42;
 }
 
-.mood-strip {
-  margin-top: 22px;
-  padding: 14px 18px;
-  background: var(--sky-soft);
-  border-left: 4px solid var(--sky);
-  font-size: 17px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-}
-
-/* Слайд 8 — Линейный конвейер */
-.pipe {
+/* Слайд 8 — Целостность HMAC */
+.integrity-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 18px;
-  margin-bottom: 28px;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 36px;
+  height: 100%;
+  min-height: 0;
+  align-items: stretch;
 }
 
-.pipe-step {
-  border-top: 3px solid var(--ink);
-  padding-top: 14px;
+.verdict-card {
+  padding: 18px 20px;
+  border: 2px solid var(--ink);
+  background: var(--white);
 }
 
-.pipe-step--llm {
-  border-top-color: var(--camel);
-}
-
-.pipe-n {
-  font-family: var(--font-mono);
-  font-size: 13.5px;
-  color: var(--muted);
-  margin-bottom: 6px;
-}
-
-.pipe-fn {
-  font-family: var(--font-mono);
-  font-size: 17px;
+.verdict-badge {
+  display: inline-block;
+  padding: 8px 14px;
+  font-size: 15px;
   font-weight: 700;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
-.pipe-d {
-  font-size: 15.5px;
-  line-height: 1.4;
-  color: var(--muted);
+.verdict-badge--ok {
+  background: var(--sky-soft);
+  color: var(--sky-deep);
 }
 
-/* Слайд 9 — Числа проверки + экран учителя */
+.verdict-badge--clash {
+  background: var(--clash-soft);
+  color: var(--clash);
+}
+
+/* Слайд 9 — Числа проверки + главная */
 .eval-stage {
   display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
-  gap: 44px;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 40px;
   height: 100%;
   min-height: 0;
   align-items: stretch;
@@ -526,26 +557,26 @@ body {
 
 .eval-nums {
   display: flex;
-  gap: 44px;
+  gap: 36px;
   margin-bottom: 22px;
 }
 
 .eval-big {
   font-family: var(--font-display);
-  font-size: 76px;
+  font-size: 68px;
   font-weight: 700;
   line-height: 0.96;
   color: var(--sky-deep);
 }
 
 .eval-cap {
-  font-size: 16.5px;
+  font-size: 15.5px;
   color: var(--muted);
   margin-top: 8px;
-  max-width: 220px;
+  max-width: 170px;
 }
 
-/* Слайд 10 — Колофон и источники */
+/* Слайд 10 — Колофон */
 .bib-list {
   list-style: none;
   margin: 0;
@@ -555,16 +586,4 @@ body {
   gap: 13px;
   font-size: 16px;
   line-height: 1.45;
-}
-
-.wireframe {
-  flex: 1;
-  border: 1px dashed var(--muted);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 10px;
-  font-size: 15px;
-  color: var(--muted);
 }

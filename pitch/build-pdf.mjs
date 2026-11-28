@@ -110,7 +110,7 @@ html = html.replace(/\{\{\s*BOTA:(\w+)\s*\}\}/g, (_, mood) => {
   return BOTA_SVG_FALLBACK;
 });
 
-html = html.replace(/\{\{\s*SCREENSHOT:(\w+)\s*\}\}/g, (_, key) => {
+html = html.replace(/\{\{\s*SCREENSHOT:([a-zA-Z0-9_-]+)\s*\}\}/g, (_, key) => {
   const rel = config.screenshots?.[key];
   if (rel) {
     const abs = path.join(__dirname, rel);

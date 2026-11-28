@@ -14,9 +14,10 @@
     "repoNote": "Next.js + TypeScript + Gemini API + Vitest"
   },
   "screenshots": {
-    "teacher": "assets/teacher.png",
-    "dialog": "assets/dialog.png",
-    "transfer": "assets/transfer.png",
-    "report": "assets/report.png"
+    "home": "assets/home.png",
+    "lesson-puzzled": "assets/lesson-puzzled.png",
+    "lesson-aha": "assets/lesson-aha.png",
+    "report-valid": "assets/report-valid.png",
+    "report-valid-top": "assets/report-valid-top.png"
   }
 }

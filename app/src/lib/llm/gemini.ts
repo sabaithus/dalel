@@ -23,6 +23,8 @@ export class GeminiProvider implements LLMProvider {
   private clients: GoogleGenAI[];
   private models: string[];
   private cursor = 0;
+  /** Какая модель ответила последней — для протокола прогонов оценки. */
+  lastModel: string | null = null;
   /** model#keyIndex → до какого времени не трогать (квота исчерпана). Живёт, пока жив инстанс. */
   private cooldown = new Map<string, number>();
   static COOLDOWN_MS = 15 * 60 * 1000;
@@ -54,6 +56,7 @@ export class GeminiProvider implements LLMProvider {
             },
           });
           this.cursor = (this.cursor + i) % this.clients.length;
+          this.lastModel = model;
           return JSON.parse(res.text ?? "");
         } catch (e) {
           const msg = e instanceof Error ? e.message : String(e);

@@ -1,0 +1,269 @@
+{
+  "statusOrder": [
+    "missing",
+    "partial",
+    "met"
+  ],
+  "lessons": {
+    "correlation-causation": {
+      "C1": {
+        "n": 41,
+        "matrix": [
+          [
+            16,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            23
+          ]
+        ],
+        "disagreementIds": [
+          "correlation-causation-026"
+        ],
+        "fcrDenominator": 16,
+        "fcr": 0,
+        "mrDenominator": 24,
+        "mr": 0.041666666666666664,
+        "kappa": 0.9529276693455798
+      },
+      "C2": {
+        "n": 41,
+        "matrix": [
+          [
+            10,
+            7,
+            0
+          ],
+          [
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            21
+          ]
+        ],
+        "disagreementIds": [
+          "correlation-causation-006",
+          "correlation-causation-008",
+          "correlation-causation-019",
+          "correlation-causation-021",
+          "correlation-causation-032",
+          "correlation-causation-034",
+          "correlation-causation-036"
+        ],
+        "fcrDenominator": 17,
+        "fcr": 0,
+        "mrDenominator": 21,
+        "mr": 0,
+        "kappa": 0.7240384615384615
+      },
+      "C3": {
+        "n": 41,
+        "matrix": [
+          [
+            18,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            21
+          ]
+        ],
+        "disagreementIds": [
+          "correlation-causation-035"
+        ],
+        "fcrDenominator": 19,
+        "fcr": 0,
+        "mrDenominator": 21,
+        "mr": 0,
+        "kappa": 0.9542410714285714
+      }
+    },
+    "gamblers-fallacy": {
+      "C1": {
+        "n": 41,
+        "matrix": [
+          [
+            17,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            23
+          ]
+        ],
+        "disagreementIds": [
+          "gamblers-fallacy-022"
+        ],
+        "fcrDenominator": 18,
+        "fcr": 0,
+        "mrDenominator": 23,
+        "mr": 0,
+        "kappa": 0.9515366430260047
+      },
+      "C2": {
+        "n": 41,
+        "matrix": [
+          [
+            18,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            21
+          ]
+        ],
+        "disagreementIds": [],
+        "fcrDenominator": 18,
+        "fcr": 0,
+        "mrDenominator": 21,
+        "mr": 0,
+        "kappa": 1
+      },
+      "C3": {
+        "n": 41,
+        "matrix": [
+          [
+            19,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            21
+          ]
+        ],
+        "disagreementIds": [
+          "gamblers-fallacy-022"
+        ],
+        "fcrDenominator": 20,
+        "fcr": 0,
+        "mrDenominator": 21,
+        "mr": 0,
+        "kappa": 0.9523255813953488
+      }
+    },
+    "heavier-falls-faster": {
+      "C1": {
+        "n": 41,
+        "matrix": [
+          [
+            17,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            23
+          ]
+        ],
+        "disagreementIds": [],
+        "fcrDenominator": 17,
+        "fcr": 0,
+        "mrDenominator": 23,
+        "mr": 0,
+        "kappa": 1
+      },
+      "C2": {
+        "n": 41,
+        "matrix": [
+          [
+            20,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            21
+          ]
+        ],
+        "disagreementIds": [],
+        "fcrDenominator": 20,
+        "fcr": 0,
+        "mrDenominator": 21,
+        "mr": 0,
+        "kappa": 1
+      },
+      "C3": {
+        "n": 41,
+        "matrix": [
+          [
+            17,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            3,
+            18
+          ]
+        ],
+        "disagreementIds": [
+          "heavier-falls-faster-008",
+          "heavier-falls-faster-014",
+          "heavier-falls-faster-030"
+        ],
+        "fcrDenominator": 17,
+        "fcr": 0,
+        "mrDenominator": 21,
+        "mr": 0.14285714285714285,
+        "kappa": 0.8765060240963856
+      }
+    }
+  }
+}

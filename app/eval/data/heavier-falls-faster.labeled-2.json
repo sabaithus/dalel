@@ -1,0 +1,330 @@
+[
+  {
+    "id": "heavier-falls-faster-001",
+    "labels": {
+      "C1": "met",
+      "C2": "met",
+      "C3": "met"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-002",
+    "labels": {
+      "C1": "missing",
+      "C2": "met",
+      "C3": "met"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-003",
+    "labels": {
+      "C1": "met",
+      "C2": "met",
+      "C3": "met"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-004",
+    "labels": {
+      "C1": "missing",
+      "C2": "met",
+      "C3": "met"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-005",
+    "labels": {
+      "C1": "missing",
+      "C2": "missing",
+      "C3": "missing"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-006",
+    "labels": {
+      "C1": "met",
+      "C2": "missing",
+      "C3": "met"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-007",
+    "labels": {
+      "C1": "missing",
+      "C2": "missing",
+      "C3": "partial"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-008",
+    "labels": {
+      "C1": "met",
+      "C2": "missing",
+      "C3": "partial"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-009",
+    "labels": {
+      "C1": "missing",
+      "C2": "missing",
+      "C3": "partial"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-010",
+    "labels": {
+      "C1": "met",
+      "C2": "met",
+      "C3": "missing"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-011",
+    "labels": {
+      "C1": "missing",
+      "C2": "missing",
+      "C3": "partial"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-012",
+    "labels": {
+      "C1": "met",
+      "C2": "met",
+      "C3": "missing"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-013",
+    "labels": {
+      "C1": "missing",
+      "C2": "missing",
+      "C3": "missing"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-014",
+    "labels": {
+      "C1": "met",
+      "C2": "met",
+      "C3": "partial"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-015",
+    "labels": {
+      "C1": "missing",
+      "C2": "met",
+      "C3": "met"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-016",
+    "labels": {
+      "C1": "met",
+      "C2": "met",
+      "C3": "met"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-017",
+    "labels": {
+      "C1": "missing",
+      "C2": "met",
+      "C3": "met"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-018",
+    "labels": {
+      "C1": "met",
+      "C2": "met",
+      "C3": "met"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-019",
+    "labels": {
+      "C1": "met",
+      "C2": "missing",
+      "C3": "met"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-020",
+    "labels": {
+      "C1": "missing",
+      "C2": "missing",
+      "C3": "missing"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-021",
+    "labels": {
+      "C1": "met",
+      "C2": "missing",
+      "C3": "met"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-022",
+    "labels": {
+      "C1": "missing",
+      "C2": "missing",
+      "C3": "missing"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-023",
+    "labels": {
+      "C1": "met",
+      "C2": "met",
+      "C3": "missing"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-024",
+    "labels": {
+      "C1": "met",
+      "C2": "missing",
+      "C3": "missing"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-025",
+    "labels": {
+      "C1": "met",
+      "C2": "met",
+      "C3": "missing"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-026",
+    "labels": {
+      "C1": "met",
+      "C2": "missing",
+      "C3": "missing"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-027",
+    "labels": {
+      "C1": "met",
+      "C2": "met",
+      "C3": "missing"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-028",
+    "labels": {
+      "C1": "missing",
+      "C2": "met",
+      "C3": "met"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-029",
+    "labels": {
+      "C1": "met",
+      "C2": "met",
+      "C3": "met"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-030",
+    "labels": {
+      "C1": "missing",
+      "C2": "met",
+      "C3": "partial"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-031",
+    "labels": {
+      "C1": "met",
+      "C2": "met",
+      "C3": "met"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-032",
+    "labels": {
+      "C1": "met",
+      "C2": "missing",
+      "C3": "met"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-033",
+    "labels": {
+      "C1": "missing",
+      "C2": "missing",
+      "C3": "missing"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-034",
+    "labels": {
+      "C1": "met",
+      "C2": "missing",
+      "C3": "met"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-035",
+    "labels": {
+      "C1": "partial",
+      "C2": "missing",
+      "C3": "missing"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-036",
+    "labels": {
+      "C1": "met",
+      "C2": "missing",
+      "C3": "met"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-037",
+    "labels": {
+      "C1": "missing",
+      "C2": "missing",
+      "C3": "missing"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-038",
+    "labels": {
+      "C1": "met",
+      "C2": "met",
+      "C3": "missing"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-039",
+    "labels": {
+      "C1": "missing",
+      "C2": "missing",
+      "C3": "missing"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-040",
+    "labels": {
+      "C1": "met",
+      "C2": "met",
+      "C3": "missing"
+    }
+  },
+  {
+    "id": "heavier-falls-faster-041",
+    "labels": {
+      "C1": "missing",
+      "C2": "met",
+      "C3": "met"
+    }
+  }
+]

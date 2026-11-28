@@ -25,7 +25,7 @@ export interface TurnResult {
 
 const scrubTurns = (turns: Turn[]): Turn[] => turns.map((t) => ({ ...t, text: scrub(t.text) }));
 
-async function assess(
+export async function assess(
   llm: LLMProvider,
   criteria: Criterion[],
   transcript: Turn[],
