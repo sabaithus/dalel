@@ -50,7 +50,7 @@
       <div class="metrics-split">
         <div>
           <div class="metric-num metric-num--clash">97,8%</div>
-          <p class="metric-copy">эссе неносителей языка ошибочно помечены детекторами.</p>
+          <p class="metric-copy">эссе неносителей языка ошибочно помечены <strong>хотя бы одним</strong> детектором.</p>
           <div class="metric-src">Liang et al., Patterns, 2023</div>
         </div>
         <div>
@@ -194,23 +194,23 @@
     </footer>
   </section>
 
-  <!-- СЛАЙД 7: МЕТРИКИ НАШЛИ ПРОБЛЕМУ — МЫ ЕЁ ИСПРАВИЛИ -->
+  <!-- СЛАЙД 7: СЛЕПАЯ ПРОВЕРКА + ИСТОРИЯ МЕТРИК -->
   <section class="slide">
     <header class="slide-top">
-      <h2 class="slide-h">Метрики нашли проблему — мы её исправили</h2>
+      <h2 class="slide-h">Ни одного ложного зачёта — даже вслепую</h2>
       <span class="slide-idx">07 / 10</span>
     </header>
 
     <div class="slide-main">
       <div class="hero-stat">
-        <div class="hero-stat-num">0 из 162</div>
+        <div class="hero-stat-num">0 из 109</div>
         <div class="hero-stat-txt">
-          <strong>ложных засчитываний</strong> (было 1 из 162)<br />
-          <span style="color: var(--muted);">N = 123 диалога · 3 дисциплины</span>
+          <strong>Вслепую: ложных засчитываний</strong><br />
+          <span style="color: var(--muted); font-size: 28px;">60 новых диалогов, которые система не видела (SHA-256)</span>
         </div>
       </div>
 
-      <p class="ba-label">Пропуски верных объяснений по 3-му критерию (до → после расширения рубрик):</p>
+      <p class="ba-label">Метрики нашли проблему на основном наборе (N = 123) — пропуски 3-го критерия:</p>
       <div class="ba-grid">
         <div class="ba-card">
           <div class="ba-subj">Физика</div>
@@ -223,7 +223,7 @@
       </div>
 
       <p class="law-line" style="margin-top: 22px; padding-top: 16px;">
-        Две независимые разметки · все матрицы: <a href="{{prototype.url}}/proof" style="color: var(--sky-deep);">dalel-umber.vercel.app/proof</a>
+        Хэши разметки и все прогоны: <a href="{{prototype.url}}/proof" style="color: var(--sky-deep);">dalel-umber.vercel.app/proof</a>
       </p>
     </div>
 
@@ -254,7 +254,7 @@
         </li>
         <li>
           <span class="step-idx">03</span>
-          <span class="subj-name">Критика</span>
+          <span class="subj-name">Критическое мышление</span>
           <span>«Можно ли сделать причинный вывод?»</span>
         </li>
       </ul>

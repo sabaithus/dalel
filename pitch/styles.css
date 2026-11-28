@@ -446,7 +446,7 @@ body {
 
 .subjects-list li {
   display: grid;
-  grid-template-columns: 90px 360px 1fr;
+  grid-template-columns: 90px 400px 1fr;
   gap: 24px;
   align-items: baseline;
   padding: 24px 0;
