@@ -2,6 +2,9 @@ import beforeCorrelation from "../../eval/runs/before/latest-correlation-causati
 import beforeGamblers from "../../eval/runs/before/latest-gamblers-fallacy.json";
 import beforeHeavier from "../../eval/runs/before/latest-heavier-falls-faster.json";
 import gamblersRun from "../../eval/runs/latest-gamblers-fallacy.json";
+import holdoutCorrelation from "../../eval/runs/latest-holdout-correlation-causation.json";
+import holdoutGamblers from "../../eval/runs/latest-holdout-gamblers-fallacy.json";
+import holdoutHeavier from "../../eval/runs/latest-holdout-heavier-falls-faster.json";
 import correlationRun from "../../eval/runs/latest-correlation-causation.json";
 import heavierRun from "../../eval/runs/latest-heavier-falls-faster.json";
 
@@ -51,3 +54,6 @@ export function errorRates(runs: Run[]) {
     }
   return { falseCredit: fcN ? fcW / fcN : null, fcW, fcN, missed: mrN ? mrW / mrN : null, mrW, mrN };
 }
+
+/** Слепой отложенный набор: прогнан один раз, разметка заморожена (SHA256), по его ошибкам ничего не правили. */
+export const HOLDOUT_RUNS = [holdoutGamblers, holdoutHeavier, holdoutCorrelation] as unknown as Run[];

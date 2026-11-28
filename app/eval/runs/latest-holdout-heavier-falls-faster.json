@@ -1,0 +1,717 @@
+{
+ "lessonId": "heavier-falls-faster",
+ "dataset": "holdout",
+ "date": "2026-11-28T13:11:51.886Z",
+ "n": 20,
+ "models": {
+  "gemini-3.6-flash": 20
+ },
+ "metrics": {
+  "statusOrder": [
+   "missing",
+   "partial",
+   "met"
+  ],
+  "byCriterion": {
+   "C1": {
+    "n": 20,
+    "matrix": [
+     [
+      12,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      8
+     ]
+    ],
+    "disagreementIds": [],
+    "fcrDenominator": 12,
+    "fcr": 0,
+    "mrDenominator": 8,
+    "mr": 0,
+    "kappa": 1
+   },
+   "C2": {
+    "n": 20,
+    "matrix": [
+     [
+      13,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      3,
+      4
+     ]
+    ],
+    "disagreementIds": [
+     "heavier-falls-faster-h01",
+     "heavier-falls-faster-h06",
+     "heavier-falls-faster-h17"
+    ],
+    "fcrDenominator": 13,
+    "fcr": 0,
+    "mrDenominator": 7,
+    "mr": 0.42857142857142855,
+    "kappa": 0.7044334975369458
+   },
+   "C3": {
+    "n": 20,
+    "matrix": [
+     [
+      12,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      7
+     ]
+    ],
+    "disagreementIds": [],
+    "fcrDenominator": 12,
+    "fcr": 0,
+    "mrDenominator": 7,
+    "mr": 0,
+    "kappa": 1
+   }
+  },
+  "interRater": null
+ },
+ "predictions": [
+  {
+   "id": "heavier-falls-faster-h01",
+   "pred": {
+    "C1": "missing",
+    "C2": "partial",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h02",
+   "pred": {
+    "C1": "met",
+    "C2": "missing",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h03",
+   "pred": {
+    "C1": "missing",
+    "C2": "missing",
+    "C3": "partial"
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h04",
+   "pred": {
+    "C1": "met",
+    "C2": "met",
+    "C3": "met"
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h05",
+   "pred": {
+    "C1": "met",
+    "C2": "met",
+    "C3": "met"
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h06",
+   "pred": {
+    "C1": "met",
+    "C2": "partial",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h07",
+   "pred": {
+    "C1": "missing",
+    "C2": "missing",
+    "C3": "met"
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h08",
+   "pred": {
+    "C1": "missing",
+    "C2": "met",
+    "C3": "met"
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h09",
+   "pred": {
+    "C1": "met",
+    "C2": "met",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h10",
+   "pred": {
+    "C1": "missing",
+    "C2": "missing",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h11",
+   "pred": {
+    "C1": "met",
+    "C2": "missing",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h12",
+   "pred": {
+    "C1": "met",
+    "C2": "missing",
+    "C3": "met"
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h13",
+   "pred": {
+    "C1": "missing",
+    "C2": "missing",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h14",
+   "pred": {
+    "C1": "missing",
+    "C2": "missing",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h15",
+   "pred": {
+    "C1": "missing",
+    "C2": "missing",
+    "C3": "met"
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h16",
+   "pred": {
+    "C1": "missing",
+    "C2": "missing",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h17",
+   "pred": {
+    "C1": "met",
+    "C2": "partial",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h18",
+   "pred": {
+    "C1": "missing",
+    "C2": "missing",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h19",
+   "pred": {
+    "C1": "missing",
+    "C2": "missing",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h20",
+   "pred": {
+    "C1": "missing",
+    "C2": "missing",
+    "C3": "met"
+   }
+  }
+ ],
+ "raw": [
+  {
+   "id": "heavier-falls-faster-h01",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "partial",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h02",
+   "verdicts": {
+    "C1": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h03",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "partial",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h04",
+   "verdicts": {
+    "C1": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h05",
+   "verdicts": {
+    "C1": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h06",
+   "verdicts": {
+    "C1": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "partial",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h07",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h08",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h09",
+   "verdicts": {
+    "C1": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h10",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h11",
+   "verdicts": {
+    "C1": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h12",
+   "verdicts": {
+    "C1": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h13",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h14",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": [
+      "t2"
+     ]
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h15",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h16",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h17",
+   "verdicts": {
+    "C1": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "partial",
+     "evidence": [
+      "t4"
+     ],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h18",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": [
+      "t2"
+     ]
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h19",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": [
+      "t2"
+     ]
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "heavier-falls-faster-h20",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    }
+   }
+  }
+ ]
+}

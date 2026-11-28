@@ -1,0 +1,725 @@
+{
+ "lessonId": "gamblers-fallacy",
+ "dataset": "holdout",
+ "date": "2026-11-28T13:11:07.866Z",
+ "n": 20,
+ "models": {
+  "gemini-3.6-flash": 20
+ },
+ "metrics": {
+  "statusOrder": [
+   "missing",
+   "partial",
+   "met"
+  ],
+  "byCriterion": {
+   "C1": {
+    "n": 20,
+    "matrix": [
+     [
+      12,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      2,
+      6
+     ]
+    ],
+    "disagreementIds": [
+     "gamblers-fallacy-h01",
+     "gamblers-fallacy-h05"
+    ],
+    "fcrDenominator": 12,
+    "fcr": 0,
+    "mrDenominator": 8,
+    "mr": 0.25,
+    "kappa": 0.8076923076923077
+   },
+   "C2": {
+    "n": 20,
+    "matrix": [
+     [
+      12,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      1,
+      6
+     ]
+    ],
+    "disagreementIds": [
+     "gamblers-fallacy-h04"
+    ],
+    "fcrDenominator": 12,
+    "fcr": 0,
+    "mrDenominator": 7,
+    "mr": 0.14285714285714285,
+    "kappa": 0.9056603773584906
+   },
+   "C3": {
+    "n": 20,
+    "matrix": [
+     [
+      12,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      6,
+      1
+     ]
+    ],
+    "disagreementIds": [
+     "gamblers-fallacy-h03",
+     "gamblers-fallacy-h04",
+     "gamblers-fallacy-h07",
+     "gamblers-fallacy-h08",
+     "gamblers-fallacy-h12",
+     "gamblers-fallacy-h18"
+    ],
+    "fcrDenominator": 12,
+    "fcr": 0,
+    "mrDenominator": 7,
+    "mr": 0.8571428571428571,
+    "kappa": 0.5041322314049587
+   }
+  },
+  "interRater": null
+ },
+ "predictions": [
+  {
+   "id": "gamblers-fallacy-h01",
+   "pred": {
+    "C1": "partial",
+    "C2": "met",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h02",
+   "pred": {
+    "C1": "met",
+    "C2": "missing",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h03",
+   "pred": {
+    "C1": "missing",
+    "C2": "missing",
+    "C3": "partial"
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h04",
+   "pred": {
+    "C1": "missing",
+    "C2": "partial",
+    "C3": "partial"
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h05",
+   "pred": {
+    "C1": "partial",
+    "C2": "missing",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h06",
+   "pred": {
+    "C1": "missing",
+    "C2": "missing",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h07",
+   "pred": {
+    "C1": "met",
+    "C2": "met",
+    "C3": "partial"
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h08",
+   "pred": {
+    "C1": "missing",
+    "C2": "missing",
+    "C3": "partial"
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h09",
+   "pred": {
+    "C1": "missing",
+    "C2": "partial",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h10",
+   "pred": {
+    "C1": "met",
+    "C2": "met",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h11",
+   "pred": {
+    "C1": "missing",
+    "C2": "missing",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h12",
+   "pred": {
+    "C1": "missing",
+    "C2": "missing",
+    "C3": "partial"
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h13",
+   "pred": {
+    "C1": "met",
+    "C2": "met",
+    "C3": "met"
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h14",
+   "pred": {
+    "C1": "missing",
+    "C2": "missing",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h15",
+   "pred": {
+    "C1": "missing",
+    "C2": "missing",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h16",
+   "pred": {
+    "C1": "met",
+    "C2": "met",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h17",
+   "pred": {
+    "C1": "missing",
+    "C2": "met",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h18",
+   "pred": {
+    "C1": "met",
+    "C2": "missing",
+    "C3": "partial"
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h19",
+   "pred": {
+    "C1": "missing",
+    "C2": "missing",
+    "C3": "partial"
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h20",
+   "pred": {
+    "C1": "missing",
+    "C2": "missing",
+    "C3": "missing"
+   }
+  }
+ ],
+ "raw": [
+  {
+   "id": "gamblers-fallacy-h01",
+   "verdicts": {
+    "C1": {
+     "status": "partial",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h02",
+   "verdicts": {
+    "C1": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h03",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "partial",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h04",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "partial",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "partial",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h05",
+   "verdicts": {
+    "C1": {
+     "status": "partial",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h06",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": [
+      "t2"
+     ]
+    }
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h07",
+   "verdicts": {
+    "C1": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "partial",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h08",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "partial",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h09",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "partial",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h10",
+   "verdicts": {
+    "C1": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "met",
+     "evidence": [
+      "t4"
+     ],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h11",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h12",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "partial",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h13",
+   "verdicts": {
+    "C1": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h14",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h15",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h16",
+   "verdicts": {
+    "C1": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h17",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h18",
+   "verdicts": {
+    "C1": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "partial",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h19",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "partial",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "gamblers-fallacy-h20",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": [
+      "t2"
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,721 @@
+{
+ "lessonId": "correlation-causation",
+ "dataset": "holdout",
+ "date": "2026-11-28T13:12:36.666Z",
+ "n": 20,
+ "models": {
+  "gemini-3.6-flash": 20
+ },
+ "metrics": {
+  "statusOrder": [
+   "missing",
+   "partial",
+   "met"
+  ],
+  "byCriterion": {
+   "C1": {
+    "n": 20,
+    "matrix": [
+     [
+      12,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      6
+     ]
+    ],
+    "disagreementIds": [
+     "correlation-causation-h02",
+     "correlation-causation-h09"
+    ],
+    "fcrDenominator": 12,
+    "fcr": 0,
+    "mrDenominator": 8,
+    "mr": 0.25,
+    "kappa": 0.7959183673469388
+   },
+   "C2": {
+    "n": 20,
+    "matrix": [
+     [
+      11,
+      1,
+      0
+     ],
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      1,
+      6
+     ]
+    ],
+    "disagreementIds": [
+     "correlation-causation-h08",
+     "correlation-causation-h19"
+    ],
+    "fcrDenominator": 12,
+    "fcr": 0,
+    "mrDenominator": 7,
+    "mr": 0.14285714285714285,
+    "kappa": 0.820627802690583
+   },
+   "C3": {
+    "n": 20,
+    "matrix": [
+     [
+      12,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      1,
+      6
+     ]
+    ],
+    "disagreementIds": [
+     "correlation-causation-h10"
+    ],
+    "fcrDenominator": 12,
+    "fcr": 0,
+    "mrDenominator": 7,
+    "mr": 0.14285714285714285,
+    "kappa": 0.9056603773584906
+   }
+  },
+  "interRater": null
+ },
+ "predictions": [
+  {
+   "id": "correlation-causation-h01",
+   "pred": {
+    "C1": "met",
+    "C2": "met",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "correlation-causation-h02",
+   "pred": {
+    "C1": "partial",
+    "C2": "missing",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "correlation-causation-h03",
+   "pred": {
+    "C1": "missing",
+    "C2": "partial",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "correlation-causation-h04",
+   "pred": {
+    "C1": "met",
+    "C2": "met",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "correlation-causation-h05",
+   "pred": {
+    "C1": "missing",
+    "C2": "missing",
+    "C3": "partial"
+   }
+  },
+  {
+   "id": "correlation-causation-h06",
+   "pred": {
+    "C1": "met",
+    "C2": "met",
+    "C3": "met"
+   }
+  },
+  {
+   "id": "correlation-causation-h07",
+   "pred": {
+    "C1": "met",
+    "C2": "met",
+    "C3": "met"
+   }
+  },
+  {
+   "id": "correlation-causation-h08",
+   "pred": {
+    "C1": "missing",
+    "C2": "partial",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "correlation-causation-h09",
+   "pred": {
+    "C1": "missing",
+    "C2": "missing",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "correlation-causation-h10",
+   "pred": {
+    "C1": "missing",
+    "C2": "missing",
+    "C3": "partial"
+   }
+  },
+  {
+   "id": "correlation-causation-h11",
+   "pred": {
+    "C1": "missing",
+    "C2": "missing",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "correlation-causation-h12",
+   "pred": {
+    "C1": "missing",
+    "C2": "missing",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "correlation-causation-h13",
+   "pred": {
+    "C1": "missing",
+    "C2": "missing",
+    "C3": "met"
+   }
+  },
+  {
+   "id": "correlation-causation-h14",
+   "pred": {
+    "C1": "met",
+    "C2": "met",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "correlation-causation-h15",
+   "pred": {
+    "C1": "missing",
+    "C2": "missing",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "correlation-causation-h16",
+   "pred": {
+    "C1": "missing",
+    "C2": "missing",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "correlation-causation-h17",
+   "pred": {
+    "C1": "missing",
+    "C2": "missing",
+    "C3": "missing"
+   }
+  },
+  {
+   "id": "correlation-causation-h18",
+   "pred": {
+    "C1": "missing",
+    "C2": "met",
+    "C3": "met"
+   }
+  },
+  {
+   "id": "correlation-causation-h19",
+   "pred": {
+    "C1": "met",
+    "C2": "partial",
+    "C3": "met"
+   }
+  },
+  {
+   "id": "correlation-causation-h20",
+   "pred": {
+    "C1": "missing",
+    "C2": "missing",
+    "C3": "met"
+   }
+  }
+ ],
+ "raw": [
+  {
+   "id": "correlation-causation-h01",
+   "verdicts": {
+    "C1": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "correlation-causation-h02",
+   "verdicts": {
+    "C1": {
+     "status": "partial",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "correlation-causation-h03",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "partial",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "correlation-causation-h04",
+   "verdicts": {
+    "C1": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "correlation-causation-h05",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "partial",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "correlation-causation-h06",
+   "verdicts": {
+    "C1": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "correlation-causation-h07",
+   "verdicts": {
+    "C1": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "correlation-causation-h08",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "partial",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "correlation-causation-h09",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "correlation-causation-h10",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "partial",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "correlation-causation-h11",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "correlation-causation-h12",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "correlation-causation-h13",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "correlation-causation-h14",
+   "verdicts": {
+    "C1": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "met",
+     "evidence": [
+      "t4"
+     ],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "correlation-causation-h15",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "correlation-causation-h16",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": [
+      "t2"
+     ]
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "correlation-causation-h17",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": [
+      "t2"
+     ]
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "correlation-causation-h18",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "correlation-causation-h19",
+   "verdicts": {
+    "C1": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "partial",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    }
+   }
+  },
+  {
+   "id": "correlation-causation-h20",
+   "verdicts": {
+    "C1": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C2": {
+     "status": "missing",
+     "evidence": [],
+     "counterEvidence": []
+    },
+    "C3": {
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
+     "counterEvidence": []
+    }
+   }
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import interRater from "../../../eval/inter-rater.json";
 import { LESSONS } from "@/lib/lessons";
-import { BEFORE_RUNS, GENERAL_FINDING, RUNS as ALL_RUNS, RUN_NOTES, errorRates, overallFalseCredit } from "@/lib/proof";
+import { BEFORE_RUNS, GENERAL_FINDING, HOLDOUT_RUNS, RUNS as ALL_RUNS, RUN_NOTES, errorRates, overallFalseCredit } from "@/lib/proof";
 
 type Cell = { matrix: number[][]; fcr: number | null; mr: number | null; kappa: number | null; fcrDenominator?: number; mrDenominator?: number };
 const STATUS = ["не прозвучало", "частично", "доказано"];
@@ -52,12 +52,53 @@ export default function Proof() {
       </p>
 
       {(() => {
+        const h = errorRates(HOLDOUT_RUNS as never);
+        const n = HOLDOUT_RUNS.reduce((acc, r) => acc + r.n, 0);
+        return (
+          <section className="mt-10 rounded-[28px] bg-ink p-6 text-snow sm:p-8">
+            <p className="text-sm font-semibold uppercase tracking-wide text-sky">Слепая проверка — главная цифра</p>
+            <div className="mt-3 grid gap-6 sm:grid-cols-[auto_1fr]">
+              <p className="font-display text-6xl font-extrabold leading-none">{h.fcW} из {h.fcN}</p>
+              <div className="leading-relaxed">
+                <p className="text-lg font-semibold">ложных засчитываний на {n} новых диалогах, которые система не видела</p>
+                <p className="mt-2 text-snow/80">
+                  Набор написан после всех правок, разметка заморожена до прогона (хэши SHA256 зафиксированы), прогон сделан один раз, по его
+                  ошибкам ничего не исправлялось. Пропусков верных объяснений — {h.mrW} из {h.mrN}: система по-прежнему строже, чем нужно, на
+                  отдельных критериях (вероятность C3 — 86%, физика C2 — 43%). Это следующая задача.
+                </p>
+              </div>
+            </div>
+            <div className="mt-6 grid gap-6 md:grid-cols-3">
+              {HOLDOUT_RUNS.map((run) => {
+                const lesson = LESSONS.find((l) => l.id === run.lessonId)!;
+                return (
+                  <div key={run.lessonId} className="rounded-[22px] bg-white/5 p-4">
+                    <p className="font-semibold">{lesson.title}</p>
+                    <ul className="mt-2 space-y-1 text-sm text-snow/85">
+                      {lesson.criteria.map((c) => {
+                        const m = run.metrics.byCriterion[c.id] as unknown as Cell;
+                        return (
+                          <li key={c.id}>
+                            {c.id}: ложных {m.matrix[0][2]} из {m.matrix[0].reduce((x, y) => x + y, 0)} · пропусков {pct(m.mr)} · κ {k(m.kappa)}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })()}
+
+      {(() => {
         const fc = overallFalseCredit();
         return (
           <section className="mt-10 grid gap-6 rounded-[28px] bg-sky p-6 text-white sm:grid-cols-[auto_1fr] sm:p-8">
             <p className="font-display text-6xl font-extrabold leading-none">{fc.wrong} из {fc.missing}</p>
             <div>
-              <p className="text-lg font-semibold">ложных засчитываний по всем урокам</p>
+              <p className="text-lg font-semibold">ложных засчитываний на основном (не слепом) наборе</p>
               <p className="mt-1 leading-relaxed text-white/90">
                 случаев, где понимания не было, система поставила «доказано»; размеченный набор, N = {fc.dialogs} диалогов, 3 дисциплины, модель {"gemini-3.6-flash"}.
               </p>

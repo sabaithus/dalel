@@ -1,12 +1,13 @@
 import Link from "next/link";
 import Bota from "@/components/Bota";
 import { LESSONS, SUBJECT } from "@/lib/lessons";
-import { overallFalseCredit } from "@/lib/proof";
+import { HOLDOUT_RUNS, errorRates } from "@/lib/proof";
 
 export default function Home() {
   const first = LESSONS[0];
-  const fc = overallFalseCredit();
-  const fcText = `${fc.wrong} из ${fc.missing}`;
+  const blind = errorRates(HOLDOUT_RUNS);
+  const blindN = HOLDOUT_RUNS.reduce((a, r) => a + r.n, 0);
+  const fcText = `${blind.fcW} из ${blind.fcN}`;
   return (
     <main className="w-full">
       <header className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
@@ -61,7 +62,7 @@ export default function Home() {
             [
             ["3", "дисциплины", "Вероятность, физика, критическое мышление. Урок — это данные: новый добавляется без единой строки кода."],
             ["100%", "доказательств — реальные реплики", "Модель ссылается на номер реплики, код проверяет, что студент действительно это сказал."],
-            [fcText, "ложных засчитываний", `Столько раз система поставила «доказано», когда понимания не было (размеченный набор, N = ${fc.dialogs}). Методика, ошибки и ограничения — на странице проверки.`],
+            [fcText, "ложных засчитываний вслепую", `На ${blindN} новых диалогах, которые система не видела, она ни разу не поставила «доказано» без понимания. Где она ещё ошибается — на странице проверки.`],
             ["0 байт", "ответов на сервере", "Сессия живёт в браузере. Почта, телефоны, ИИН удаляются до отправки в модель."],
           ] as [string, string, string][]).map(([num, label, note]) => (
             <div key={label}>
