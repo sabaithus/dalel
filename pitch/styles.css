@@ -1,5 +1,6 @@
 /*
- * DESIGN.md — один визуальный язык сайта и презентации Дәлел.
+ * DESIGN.md — сценическая версия презентации Дәлел (для живого выступления).
+ * Шрифты: Montserrat (700/800) + Onest (400/500/600). Минимум текста: >= 24px (18pt) везде!
  * Геометрия: строго 16:9 (1536x864 px) под @page { size: 16in 9in; margin: 0; }.
  */
 :root {
@@ -15,7 +16,7 @@
   --clash-soft: #FCE6DF;
   --muted: #5D646B;
   --line: #D9DEDF;
-  --font-display: "Unbounded", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Montserrat", "Segoe UI", system-ui, sans-serif;
   --font-body: "Onest", "Segoe UI", system-ui, sans-serif;
   --font-mono: "Cascadia Code", "Consolas", monospace;
 }
@@ -37,6 +38,7 @@ body {
   background: var(--snow);
   color: var(--ink);
   font-family: var(--font-body);
+  font-size: 30px;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
@@ -48,7 +50,7 @@ body {
 .slide {
   width: 1536px;
   height: 864px;
-  padding: 50px 70px 44px;
+  padding: 56px 80px;
   position: relative;
   overflow: hidden;
   background: var(--snow);
@@ -69,23 +71,24 @@ body {
   justify-content: space-between;
   align-items: baseline;
   gap: 32px;
-  padding-bottom: 14px;
+  padding-bottom: 18px;
   border-bottom: 2px solid var(--ink);
 }
 
 .slide-h {
   font-family: var(--font-display);
-  font-size: 31px;
-  font-weight: 700;
-  line-height: 1.22;
+  font-size: 54px;
+  font-weight: 800;
+  line-height: 1.12;
   margin: 0;
-  max-width: 1270px;
-  letter-spacing: -0.015em;
+  max-width: 1260px;
+  letter-spacing: -0.02em;
 }
 
 .slide-idx {
-  font-family: var(--font-mono);
-  font-size: 15px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -96,16 +99,16 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 22px 0 14px;
+  padding: 20px 0;
 }
 
 .slide-foot {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: 10px;
-  border-top: 1px solid var(--line);
-  font-size: 14px;
+  padding-top: 16px;
+  border-top: 2px solid var(--line);
+  font-size: 24px;
   color: var(--muted);
 }
 
@@ -118,16 +121,17 @@ body {
 .cover-grid {
   flex: 1;
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 52px;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 56px;
   align-items: center;
   min-height: 0;
 }
 
 .bota-stage {
   background: var(--sky);
-  border-radius: 28px;
-  padding: 26px 28px;
+  border: 2px solid var(--ink);
+  border-radius: 24px;
+  padding: 28px 30px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -139,12 +143,13 @@ body {
 .bota-speech {
   background: var(--white);
   color: var(--ink);
-  padding: 16px 20px;
-  font-family: var(--font-display);
-  font-size: 18.5px;
-  font-weight: 500;
-  line-height: 1.38;
   border: 2px solid var(--ink);
+  border-radius: 16px;
+  padding: 18px 22px;
+  font-family: var(--font-body);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 .bota-figure {
@@ -157,104 +162,35 @@ body {
 }
 
 .bota-figure img {
-  max-height: 330px;
+  max-height: 350px;
   max-width: 100%;
   object-fit: contain;
 }
 
-.conf-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.conf-bar {
-  height: 10px;
-  background: rgba(255, 255, 255, 0.35);
-  overflow: hidden;
-}
-
-.conf-fill {
-  height: 100%;
-  background: var(--camel);
-}
-
 .cover-mark {
   font-family: var(--font-display);
-  font-size: 92px;
-  font-weight: 700;
-  line-height: 0.98;
+  font-size: 96px;
+  font-weight: 800;
+  line-height: 1.0;
   margin: 0 0 16px;
   letter-spacing: -0.025em;
 }
 
 .cover-sub {
-  font-size: 20px;
+  font-size: 26px;
   color: var(--muted);
-  margin: 0 0 22px;
+  margin: 0 0 28px;
   font-weight: 600;
 }
 
 .cover-lead {
-  font-size: 24px;
-  line-height: 1.4;
-  margin: 0 0 26px;
+  font-size: 34px;
+  line-height: 1.35;
+  margin: 0;
   color: var(--ink);
 }
 
-.ent-row {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding-top: 18px;
-  border-top: 2px solid var(--ink);
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.ent-dots {
-  display: flex;
-  gap: 10px;
-}
-
-.ent-dot {
-  width: 22px;
-  height: 22px;
-  border-radius: 999px;
-  border: 2px solid var(--ink);
-  display: inline-block;
-}
-
-.ent-dot--filled {
-  background: var(--ink);
-}
-
-.ent-dot--sky {
-  background: var(--sky);
-  border-color: var(--sky-deep);
-}
-
-.cover-bar {
-  display: grid;
-  grid-template-columns: repeat(4, auto);
-  justify-content: space-between;
-  gap: 24px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
-  font-size: 15px;
-}
-
-.cover-bar strong {
-  display: block;
-  font-size: 12.5px;
-  color: var(--muted);
-  font-weight: 600;
-  margin-bottom: 3px;
-}
-
-/* Слайд 2 — Гигантские цифры */
+/* Слайд 2 — Проблема */
 .metrics-split {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -264,10 +200,10 @@ body {
 
 .metric-num {
   font-family: var(--font-display);
-  font-size: 104px;
-  font-weight: 700;
+  font-size: 112px;
+  font-weight: 800;
   line-height: 0.96;
-  margin: 0 0 14px;
+  margin: 0 0 18px;
   letter-spacing: -0.03em;
 }
 
@@ -280,310 +216,266 @@ body {
 }
 
 .metric-copy {
-  font-size: 20.5px;
-  line-height: 1.42;
-  margin: 0 0 8px;
+  font-size: 30px;
+  line-height: 1.35;
+  margin: 0 0 12px;
 }
 
 .metric-src {
-  font-size: 14.5px;
+  font-size: 24px;
   color: var(--muted);
 }
 
 .law-line {
-  margin-top: 30px;
-  padding-top: 18px;
+  margin-top: 36px;
+  padding-top: 22px;
   border-top: 2px solid var(--ink);
-  font-size: 19.5px;
-  line-height: 1.44;
+  font-size: 26px;
+  line-height: 1.4;
 }
 
-/* Слайд 3 — Платформа 3 дисциплины + аудитория */
-.lessons-list {
+/* Слайд 3 — Идея (3 шага) */
+.steps-list {
   list-style: none;
-  margin: 0 0 26px;
+  margin: 0;
   padding: 0;
   border-top: 2px solid var(--ink);
   border-bottom: 2px solid var(--ink);
 }
 
-.lessons-list li {
+.steps-list li {
   display: grid;
-  grid-template-columns: 70px 240px 1fr;
-  gap: 20px;
+  grid-template-columns: 100px 1fr;
+  gap: 24px;
   align-items: baseline;
-  padding: 16px 4px;
+  padding: 28px 0;
   border-bottom: 1px solid var(--line);
-  font-size: 19px;
+  font-size: 32px;
+  line-height: 1.35;
 }
 
-.lessons-list li:last-child {
+.steps-list li:last-child {
   border-bottom: none;
 }
 
-.lesson-num {
+.step-idx {
   font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--muted);
-}
-
-.lesson-subj {
-  font-size: 14px;
-  font-weight: 700;
-  text-transform: uppercase;
+  font-size: 38px;
+  font-weight: 800;
   color: var(--sky-deep);
 }
 
-.asym-cols {
+/* Слайд 4 — Крупный фрагмент отчёта */
+.ui-frame {
+  border: 2px solid var(--ink);
+  border-radius: 24px;
+  background: var(--white);
+  padding: 32px 36px;
+}
+
+.ui-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 22px;
+  font-size: 24px;
+}
+
+.ent-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ent-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  display: inline-block;
+}
+
+.status-pill {
+  background: var(--sky-deep);
+  color: var(--white);
+  padding: 8px 18px;
+  border-radius: 12px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.quote-box {
+  background: var(--sky-soft);
+  border-radius: 16px;
+  padding: 24px 28px;
+  font-size: 28px;
+  line-height: 1.38;
+  margin-bottom: 20px;
+}
+
+.ui-meta {
+  font-size: 24px;
+  color: var(--muted);
+}
+
+/* Слайд 5 — Код vs Модель */
+.two-cols {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 56px;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
 }
 
 .col-rule {
   border-top: 2px solid var(--ink);
-  padding-top: 18px;
-}
-
-.col-rule--muted {
-  border-top-color: var(--line);
+  padding-top: 24px;
 }
 
 .col-h {
   font-family: var(--font-display);
-  font-size: 19px;
+  font-size: 34px;
   font-weight: 700;
-  margin: 0 0 12px;
-}
-
-.prose-lg {
-  font-size: 19.5px;
-  line-height: 1.46;
-  margin: 0 0 12px;
-}
-
-.prose-md {
-  font-size: 17px;
-  line-height: 1.46;
-  margin: 0 0 10px;
-  color: var(--muted);
-}
-
-/* Слайды с живыми скриншотами */
-.shot-stage {
-  display: grid;
-  grid-template-columns: 1.46fr 0.54fr;
-  gap: 32px;
-  height: 100%;
-  min-height: 0;
-  align-items: stretch;
-}
-
-.shot-box {
-  border: 2px solid var(--ink);
-  background: var(--white);
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-
-.shot-img {
-  flex: 1;
-  min-height: 0;
-  width: 100%;
-  object-fit: contain;
-  object-position: top center;
-}
-
-.callouts {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 22px;
-}
-
-.callout {
-  padding-left: 16px;
-  border-left: 3px solid var(--sky);
-}
-
-.callout--clash {
-  border-left-color: var(--clash);
-}
-
-.callout-n {
-  font-family: var(--font-mono);
-  font-size: 13.5px;
-  font-weight: 700;
+  margin: 0 0 18px;
   color: var(--sky-deep);
-  margin-bottom: 4px;
 }
 
-.callout--clash .callout-n {
-  color: var(--clash);
-}
-
-.callout-t {
-  font-size: 17px;
+.col-p {
+  font-size: 32px;
   line-height: 1.4;
   margin: 0;
 }
 
-/* Слайд 5 — Ага + перенос */
-.phase-nums {
+/* Слайд 6 — Защита от подделки */
+.badges-stack {
   display: flex;
-  gap: 36px;
-  margin: 14px 0;
+  flex-direction: column;
+  gap: 24px;
 }
 
-.phase-frac {
-  font-family: var(--font-display);
-  font-size: 46px;
-  font-weight: 700;
-  color: var(--sky-deep);
-  line-height: 1;
-}
-
-/* Слайд 6 — 4 состояния Боты + таблица КОД / LLM */
-.bota-strip {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
-.bota-cell {
-  background: var(--sky);
-  border-radius: 18px;
-  padding: 12px 14px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--white);
-}
-
-.bota-cell--aha {
-  background: var(--camel);
-  color: var(--ink);
-}
-
-.bota-cell img {
-  width: 82px;
-  height: 82px;
-  object-fit: contain;
-  flex: none;
-}
-
-.bota-cell-title {
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 700;
-  margin-bottom: 3px;
-}
-
-.bota-cell-sub {
-  font-size: 13.5px;
-  line-height: 1.3;
-  opacity: 0.92;
-}
-
-.ledger {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.ledger th {
-  text-align: left;
-  font-family: var(--font-display);
-  font-size: 18px;
-  padding: 10px 18px 12px 0;
-  border-bottom: 2px solid var(--ink);
-  width: 50%;
-}
-
-.ledger td {
-  vertical-align: top;
-  padding: 14px 24px 14px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 17.5px;
-  line-height: 1.42;
-}
-
-/* Слайд 8 — Целостность HMAC */
-.integrity-grid {
-  display: grid;
-  grid-template-columns: 1.12fr 0.88fr;
-  gap: 36px;
-  height: 100%;
-  min-height: 0;
-  align-items: stretch;
-}
-
-.verdict-card {
-  padding: 18px 20px;
+.badge-frame {
   border: 2px solid var(--ink);
-  background: var(--white);
+  border-radius: 24px;
+  padding: 26px 32px;
+  font-size: 28px;
+  font-weight: 600;
 }
 
-.verdict-badge {
-  display: inline-block;
-  padding: 8px 14px;
-  font-size: 15px;
-  font-weight: 700;
-  margin-bottom: 10px;
-}
-
-.verdict-badge--ok {
+.badge-frame--ok {
   background: var(--sky-soft);
   color: var(--sky-deep);
 }
 
-.verdict-badge--clash {
+.badge-frame--clash {
   background: var(--clash-soft);
   color: var(--clash);
 }
 
-/* Слайд 9 — Числа проверки + главная */
-.eval-stage {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 40px;
-  height: 100%;
-  min-height: 0;
-  align-items: stretch;
-}
-
-.eval-nums {
+/* Слайд 7 — Одна главная цифра 1,8% */
+.hero-stat {
   display: flex;
-  gap: 36px;
-  margin-bottom: 22px;
+  align-items: baseline;
+  gap: 44px;
+  margin-bottom: 28px;
 }
 
-.eval-big {
+.hero-stat-num {
   font-family: var(--font-display);
-  font-size: 68px;
+  font-size: 144px;
+  font-weight: 800;
+  line-height: 0.92;
+  color: var(--sky-deep);
+  letter-spacing: -0.03em;
+}
+
+.hero-stat-txt {
+  font-size: 34px;
+  line-height: 1.32;
+}
+
+/* Слайд 8 — 3 предмета */
+.subjects-list {
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+
+.subjects-list li {
+  display: grid;
+  grid-template-columns: 90px 360px 1fr;
+  gap: 24px;
+  align-items: baseline;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 30px;
+}
+
+.subjects-list li:last-child {
+  border-bottom: none;
+}
+
+.subj-name {
+  font-family: var(--font-display);
+  font-size: 24px;
   font-weight: 700;
-  line-height: 0.96;
   color: var(--sky-deep);
 }
 
-.eval-cap {
-  font-size: 15.5px;
-  color: var(--muted);
-  margin-top: 8px;
-  max-width: 170px;
+/* Слайд 9 — Прототип */
+.url-frame {
+  border: 2px solid var(--ink);
+  border-radius: 24px;
+  background: var(--white);
+  padding: 28px 36px;
+  margin-bottom: 28px;
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--sky-deep);
 }
 
-/* Слайд 10 — Колофон */
-.bib-list {
+/* Слайд 10 — Человек + ИИ */
+.final-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 48px;
+  align-items: center;
+  height: 100%;
+}
+
+.human-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 13px;
-  font-size: 16px;
-  line-height: 1.45;
+  gap: 18px;
+  font-size: 28px;
+  line-height: 1.35;
+}
+
+.bota-end-card {
+  border: 2px solid var(--ink);
+  border-radius: 24px;
+  background: var(--camel-soft);
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.bota-end-card img {
+  height: 280px;
+  width: 280px;
+  object-fit: contain;
+}
+
+.tools-cap {
+  font-size: 24px;
+  line-height: 1.35;
+  color: var(--ink);
 }

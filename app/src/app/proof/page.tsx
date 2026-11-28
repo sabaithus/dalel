@@ -1,7 +1,7 @@
 import Link from "next/link";
 import interRater from "../../../eval/inter-rater.json";
-import gamblersRun from "../../../eval/runs/latest-gamblers-fallacy.json";
 import { LESSONS } from "@/lib/lessons";
+import { RUNS as ALL_RUNS, RUN_NOTES } from "@/lib/proof";
 
 type Cell = { matrix: number[][]; fcr: number | null; mr: number | null; kappa: number | null; fcrDenominator?: number; mrDenominator?: number };
 const STATUS = ["не прозвучало", "частично", "доказано"];
@@ -9,7 +9,7 @@ const pct = (x: number | null | undefined) => (x == null ? "—" : `${(x * 100).
 const k = (x: number | null | undefined) => (x == null ? "—" : x.toFixed(2).replace(".", ","));
 
 /** Каждая цифра здесь читается из файла прогона в репозитории — ничего не вписано руками. */
-const RUNS = [gamblersRun] as unknown as { lessonId: string; date: string; n: number; models: Record<string, number>; metrics: { byCriterion: Record<string, Cell> } }[];
+const RUNS = ALL_RUNS as unknown as { lessonId: string; date: string; n: number; models: Record<string, number>; metrics: { byCriterion: Record<string, Cell> } }[];
 
 function Matrix({ m }: { m: number[][] }) {
   return (
@@ -69,6 +69,9 @@ export default function Proof() {
               N = {run.n} диалогов · {new Date(run.date).toLocaleString("ru-RU")} · модели:{" "}
               {Object.entries(run.models).map(([m, c]) => `${m} (${c})`).join(", ")}
             </p>
+            {RUN_NOTES[run.lessonId] && (
+              <p className="mt-3 max-w-3xl rounded-2xl bg-camel-soft px-4 py-3 text-sm leading-relaxed">{RUN_NOTES[run.lessonId]}</p>
+            )}
             <div className="mt-6 space-y-10">
               {lesson.criteria.map((c) => {
                 const m = run.metrics.byCriterion[c.id];
@@ -115,7 +118,7 @@ export default function Proof() {
           <li>Набор синтетический: реплики составлены методистом-ИИ, включая смесь казахского и русского, опечатки и спорные случаи. Это не полевой пилот со студентами.</li>
           <li>Обе разметки сделаны ИИ одной семьи моделей. Это согласие разметчиков-ИИ, а не преподавателей; разметка преподавателями — следующий шаг.</li>
           <li>Прогон на бесплатном уровне Gemini: при перегрузке система переключается между моделями, распределение видно выше.</li>
-          <li>Прогоны остальных уроков появятся здесь после следующего обновления квоты.</li>
+          <li>Урок «Можно ли сделать причинный вывод?» ещё не прогнан: закончилась дневная квота модели. Он появится здесь после её обновления.</li>
         </ul>
       </section>
     </main>

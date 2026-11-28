@@ -6,13 +6,13 @@
   <title>{{projectTitleDisplay}} — Презентация (ITFest 2026)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Onest:wght@400;600&display=swap" rel="stylesheet" />
   <style>{{STYLES}}</style>
 </head>
 
 <body>
 
-  <!-- СЛАЙД 1: ТИТУЛ СО СЦЕНОЙ БОТЫ -->
+  <!-- СЛАЙД 1: ТИТУЛ -->
   <section class="slide">
     <div class="cover-grid">
       <div class="bota-stage">
@@ -22,45 +22,27 @@
         <div class="bota-figure">
           {{BOTA:confident}}
         </div>
-        <div>
-          <div class="conf-row">
-            <span>Бота · упрямый верблюжонок</span>
-            <span>уверен на 90%</span>
-          </div>
-          <div class="conf-bar"><div class="conf-fill" style="width: 90%;"></div></div>
-        </div>
       </div>
 
       <div>
         <h1 class="cover-mark">{{projectTitleDisplay}}</h1>
-        <p class="cover-sub">(каз. «доказательство») · Научи Боту и докажи, что понял сам</p>
+        <p class="cover-sub">(каз. «доказательство»)</p>
         <p class="cover-lead">
-          Студент объясняет тему упрямому верблюжонку Боте, а затем решает новую задачу сам — преподаватель видит живые реплики вместо вердикта детектора.
+          Студент учит упрямого ИИ-новичка — и этим доказывает понимание.
         </p>
-
-        <div class="ent-row">
-          <div class="ent-dots" aria-hidden="true">
-            <span class="ent-dot ent-dot--filled"></span>
-            <span class="ent-dot ent-dot--sky"></span>
-            <span class="ent-dot"></span>
-          </div>
-          <span>Доказательства как в бланке ЕНТ — каждое проверено кодом</span>
-        </div>
       </div>
     </div>
 
-    <div class="cover-bar">
-      <div><strong>Секция и тема</strong>ITFest 2026 · AITU · Тема 6: Этичное оценивание</div>
-      <div><strong>Команда</strong>{{participant.fullName}} (ВУЗ)</div>
-      <div><strong>Стадия</strong>{{prototype.stage}}</div>
-      <div><strong>Прототип</strong><a href="{{prototype.url}}" class="mono" style="color: var(--sky-deep);">{{prototype.url}}</a></div>
-    </div>
+    <footer class="slide-foot">
+      <span>ITFest 2026 · Тема 6 · Команда LSJ (ВУЗ)</span>
+      <span><a href="{{prototype.url}}">dalel-umber.vercel.app</a></span>
+    </footer>
   </section>
 
-  <!-- СЛАЙД 2: ПРОБЛЕМА И СТАНДАРТ РК -->
+  <!-- СЛАЙД 2: ПРОБЛЕМА -->
   <section class="slide">
     <header class="slide-top">
-      <h2 class="slide-h">Детекторы ИИ ненадёжны, а запреты не проверяют понимание</h2>
+      <h2 class="slide-h">Детекторы ошибаются, а готовые ответы вредят учёбе</h2>
       <span class="slide-idx">02 / 10</span>
     </header>
 
@@ -68,357 +50,268 @@
       <div class="metrics-split">
         <div>
           <div class="metric-num metric-num--clash">97,8%</div>
-          <p class="metric-copy">эссе неносителей языка ошибочно помечены хотя бы одним ИИ-детектором.</p>
-          <div class="metric-src">Liang et al., 2023 · Patterns</div>
+          <p class="metric-copy">эссе неносителей языка ошибочно помечены детекторами.</p>
+          <div class="metric-src">Liang et al., Patterns, 2023</div>
         </div>
         <div>
           <div class="metric-num metric-num--sky">−17%</div>
-          <p class="metric-copy">на экзамене после свободного GPT; режим подсказок без ответов в основном снял этот вред.</p>
-          <div class="metric-src">Bastani et al., 2025 · PNAS</div>
+          <p class="metric-copy">на экзамене после GPT; подсказки в основном сняли вред.</p>
+          <div class="metric-src">Bastani et al., PNAS, 2025</div>
         </div>
       </div>
 
       <p class="law-line">
-        <strong>Стандарт МП РК № 283-НҚ (28.09.2026):</strong> нельзя требовать историю промптов и долю текста ИИ — оценивание и окончательные решения остаются за педагогом.
+        <strong>Приказ МП РК № 283-НҚ (2026):</strong> долю ИИ требовать нельзя — оценивает педагог.
       </p>
     </div>
 
     <footer class="slide-foot">
       <span>Дәлел · ITFest 2026</span>
-      <span><a href="{{prototype.url}}" class="mono">{{prototype.url}}</a></span>
+      <span><a href="{{prototype.url}}">dalel-umber.vercel.app</a></span>
     </footer>
   </section>
 
-  <!-- СЛАЙД 3: ПЛАТФОРМА ИЗ 3 ДИСЦИПЛИН + АУДИТОРИЯ -->
+  <!-- СЛАЙД 3: ИДЕЯ -->
   <section class="slide">
     <header class="slide-top">
-      <h2 class="slide-h">Платформа на 3 дисциплины проверяет рассуждение, а не авторство текста</h2>
+      <h2 class="slide-h">Объяснение ошибки — это одновременно учёба и проверка</h2>
       <span class="slide-idx">03 / 10</span>
     </header>
 
     <div class="slide-main">
-      <ul class="lessons-list">
+      <ol class="steps-list">
         <li>
-          <span class="lesson-num">01</span>
-          <span class="lesson-subj">Вероятность</span>
-          <span>«У честной монеты пять раз подряд выпал орёл. Теперь решка вероятнее?»</span>
+          <span class="step-idx">01</span>
+          <span>ИИ-новичок спорит из заблуждения и <strong>не выдаёт ответ</strong>.</span>
         </li>
         <li>
-          <span class="lesson-num">02</span>
-          <span class="lesson-subj">Физика</span>
-          <span>«Тяжёлый камень падает быстрее лёгкого — его же сильнее тянет вниз?»</span>
+          <span class="step-idx">02</span>
+          <span>Студент объясняет причину сам <em>(эффект протеже, Chase et al., 2009)</em>.</span>
         </li>
         <li>
-          <span class="lesson-num">03</span>
-          <span class="lesson-subj">Критическое мышление</span>
-          <span>«Кто делает задания с ИИ, сдаёт хуже. Значит, ИИ портит оценки?»</span>
+          <span class="step-idx">03</span>
+          <span>Затем <strong>без ИИ</strong> решает задачу с изменённым условием (2/3 → 1/2).</span>
         </li>
-      </ul>
-
-      <div class="asym-cols">
-        <div>
-          <p class="prose-md" style="color: var(--ink);">
-            <strong>Аудитория:</strong> студенты 1 курса и преподаватели вводных курсов вузов; далее — школы 10–11 кл. по Стандарту № 283-НҚ.
-          </p>
-        </div>
-        <div>
-          <p class="prose-md" style="color: var(--ink);">
-            <strong>Честная граница:</strong> Дәлел не ищет ИИ-текст, не определяет авторство и не ставит оценку за преподавателя.
-          </p>
-        </div>
-      </div>
+      </ol>
     </div>
 
     <footer class="slide-foot">
-      <span>Новый урок добавляется JSON-данными без кода · <a href="{{prototype.url}}" class="mono">{{prototype.url}}</a></span>
       <span>Дәлел · ITFest 2026</span>
+      <span><a href="{{prototype.url}}">dalel-umber.vercel.app</a></span>
     </footer>
   </section>
 
-  <!-- СЛАЙД 4: УРОК В ПРОЦЕССЕ + ПРИВАТНОСТЬ (СКРИНШОТ lesson-puzzled) -->
+  <!-- СЛАЙД 4: КАК ЭТО ВЫГЛЯДИТ (КРУПНЫЙ ФРАГМЕНТ) -->
   <section class="slide">
     <header class="slide-top">
-      <h2 class="slide-h">Обезличивание до вызова модели и слепой лист доказательств без подсказок</h2>
+      <h2 class="slide-h">Преподаватель видит слова студента, а не ярлык детектора</h2>
       <span class="slide-idx">04 / 10</span>
     </header>
 
     <div class="slide-main">
-      <div class="shot-stage">
-        <div class="shot-box">{{SCREENSHOT:lesson-puzzled}}</div>
-        <div class="callouts">
-          <div class="callout">
-            <div class="callout-n">01 · Слепой лист</div>
-            <p class="callout-t">Кружки ЕНТ закрашиваются, но формулировки критериев скрыты до конца диалога.</p>
+      <div class="ui-frame">
+        <div class="ui-head">
+          <div class="ent-dots">
+            <span class="ent-dot"></span>
+            <span class="ent-dot"></span>
+            <span class="ent-dot"></span>
+            <span style="margin-left: 8px; font-weight: 600;">3 из 3 проверено кодом</span>
           </div>
-          <div class="callout">
-            <div class="callout-n">02 · scrub.ts</div>
-            <p class="callout-t">Почта, телефон, ИИН, ссылки и ники вырезаются до отправки в LLM.</p>
-          </div>
-          <div class="callout">
-            <div class="callout-n">03 · Прозрачность</div>
-            <p class="callout-t">Кнопка «Показать, что видит ИИ» открывает точный обезличенный запрос.</p>
-          </div>
+          <span class="status-pill">Подтверждено репликой · t4</span>
+        </div>
+
+        <div class="quote-box">
+          «У монеты нет памяти: прошлые броски не меняют условия шестого броска.»
+        </div>
+
+        <div class="ui-meta">
+          Незатронутый пункт — «в разговоре не прозвучало» · Решение за преподавателем
         </div>
       </div>
     </div>
 
     <footer class="slide-foot">
       <span>Дәлел · ITFest 2026</span>
-      <span><a href="{{prototype.url}}" class="mono">{{prototype.url}}</a></span>
+      <span><a href="{{prototype.url}}">dalel-umber.vercel.app</a></span>
     </footer>
   </section>
 
-  <!-- СЛАЙД 5: МОМЕНТ «ДОШЛО» + ПЕРЕНОС БЕЗ ИИ (СКРИНШОТ lesson-aha) -->
+  <!-- СЛАЙД 5: ПОЧЕМУ ЭТОМУ МОЖНО ВЕРИТЬ (КОД VS МОДЕЛЬ) -->
   <section class="slide">
     <header class="slide-top">
-      <h2 class="slide-h">Убедил Боту — затем сам решил задачу переноса без подсказок</h2>
+      <h2 class="slide-h">Решает строгий код — нейросеть только ведёт разговор</h2>
       <span class="slide-idx">05 / 10</span>
     </header>
 
     <div class="slide-main">
-      <div class="shot-stage">
-        <div class="shot-box">{{SCREENSHOT:lesson-aha}}</div>
-        <div class="callouts">
-          <div class="callout">
-            <div class="callout-n">01 · Эффект протеже</div>
-            <p class="callout-t">Заблуждение зачёркнуто, когда студент объяснил причину своими словами (Chase et al., 2009).</p>
-          </div>
-          <div class="callout">
-            <div class="callout-n">02 · Перенос без ИИ</div>
-            <p class="prose-md" style="margin: 0; color: var(--ink);">Мешок (2 синих, 1 красный; вытянут синий):</p>
-            <div class="phase-nums">
-              <div><div class="phase-frac">2/3</div><span style="font-size:13px; color:var(--muted);">вернули</span></div>
-              <div><div class="phase-frac">1/2</div><span style="font-size:13px; color:var(--muted);">не вернули</span></div>
-            </div>
-          </div>
-          <div class="callout">
-            <div class="callout-n">03 · Проверка кодом</div>
-            <p class="callout-t">Дроби и проценты (<span class="mono">±0.01</span>) проверяет код; разницу объясняет студент.</p>
-          </div>
+      <div class="two-cols">
+        <div class="col-rule">
+          <h3 class="col-h">Код (TypeScript)</h3>
+          <p class="col-p">
+            Выбирает ход, блокирует подсказки, проверяет числа и реальный ID каждой цитаты.
+          </p>
+        </div>
+        <div class="col-rule">
+          <h3 class="col-h">Модель (Gemini API)</h3>
+          <p class="col-p">
+            Понимает свободную речь и озвучивает вопросы новичка — выдумать цитату нельзя.
+          </p>
         </div>
       </div>
     </div>
 
     <footer class="slide-foot">
       <span>Дәлел · ITFest 2026</span>
-      <span><a href="{{prototype.url}}" class="mono">{{prototype.url}}</a></span>
+      <span><a href="{{prototype.url}}">dalel-umber.vercel.app</a></span>
     </footer>
   </section>
 
-  <!-- СЛАЙД 6: КОД ДВИГАЕТ БОТУ + ВОДОРАЗДЕЛ КОД / LLM -->
+  <!-- СЛАЙД 6: ЗАЩИТА ОТ ПОДДЕЛКИ И ПРИВАТНОСТЬ -->
   <section class="slide">
     <header class="slide-top">
-      <h2 class="slide-h">Состояние Боты и переходы диалога вычисляет код, а не нейросеть</h2>
+      <h2 class="slide-h">Отчёт подписан сервером, а личные данные скрыты до ИИ</h2>
       <span class="slide-idx">06 / 10</span>
     </header>
 
     <div class="slide-main">
-      <div class="bota-strip">
-        <div class="bota-cell">
-          {{BOTA:confident}}
-          <div>
-            <div class="bota-cell-title">confident</div>
-            <div class="bota-cell-sub">старт, спор примером (90%)</div>
-          </div>
+      <div class="badges-stack">
+        <div class="badge-frame badge-frame--ok">
+          Подлинность подтверждена сервером: отчёт не изменялся (HMAC-SHA256)
         </div>
-        <div class="bota-cell">
-          {{BOTA:puzzled}}
-          <div>
-            <div class="bota-cell-title">puzzled</div>
-            <div class="bota-cell-sub">переспрос причины, отказ</div>
-          </div>
-        </div>
-        <div class="bota-cell">
-          {{BOTA:thinking}}
-          <div>
-            <div class="bota-cell-title">thinking</div>
-            <div class="bota-cell-sub">ожидание или закрытие</div>
-          </div>
-        </div>
-        <div class="bota-cell bota-cell--aha">
-          {{BOTA:aha}}
-          <div>
-            <div class="bota-cell-title">aha</div>
-            <div class="bota-cell-sub">дошло! (уверенность ≤ 20%)</div>
-          </div>
+        <div class="badge-frame badge-frame--clash">
+          Внимание: отчёт изменён после выдачи — подпись сервера не совпадает
         </div>
       </div>
 
-      <table class="ledger">
-        <thead>
-          <tr>
-            <th>Решает КОД (TypeScript)</th>
-            <th>Формулирует МОДЕЛЬ (Gemini API)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Двигает уверенность (<span class="mono">90% − доказано × 80%</span>) и выбирает ход (<span class="mono">selectMove</span>).</td>
-            <td>Сопоставляет свободную реплику с критериями по ID.</td>
-          </tr>
-          <tr>
-            <td>Блокирует подсказки (<span class="mono">findForbidden</span>), закрывает диалог за 3 хода и проверяет числа.</td>
-            <td>Озвучивает реплику Боты и предлагает вопрос для преподавателя.</td>
-          </tr>
-        </tbody>
-      </table>
+      <p class="law-line">
+        Почта, телефон и ИИН удаляются до обращения к ИИ · <strong>0 байт</strong> ответов на сервере.
+      </p>
     </div>
 
     <footer class="slide-foot">
       <span>Дәлел · ITFest 2026</span>
-      <span><a href="{{prototype.url}}" class="mono">{{prototype.url}}</a></span>
+      <span><a href="{{prototype.url}}">dalel-umber.vercel.app</a></span>
     </footer>
   </section>
 
-  <!-- СЛАЙД 7: ОТЧЁТ ПРЕПОДАВАТЕЛЯ (СКРИНШОТ report-valid) -->
+  <!-- СЛАЙД 7: ОДНА БОЛЬШАЯ ЧЕСТНАЯ ЦИФРА -->
   <section class="slide">
     <header class="slide-top">
-      <h2 class="slide-h">ИИ здесь не может выдумать цитату — это проверяет код по ID реплик</h2>
+      <h2 class="slide-h">Система почти не засчитывает понимание там, где его не было</h2>
       <span class="slide-idx">07 / 10</span>
     </header>
 
     <div class="slide-main">
-      <div class="shot-stage">
-        <div class="shot-box">{{SCREENSHOT:report-valid}}</div>
-        <div class="callouts">
-          <div class="callout">
-            <div class="callout-n">01 · Проверка ID</div>
-            <p class="callout-t">Без реального ID реплики студента статус принудительно сбрасывается.</p>
-          </div>
-          <div class="callout callout--clash">
-            <div class="callout-n">02 · Противоречия</div>
-            <p class="callout-t">Отказ от верной мысли сохраняется рядом («Позже студент сказал иначе»).</p>
-          </div>
-          <div class="callout">
-            <div class="callout-n">03 · Без стигмы</div>
-            <p class="callout-t">Незатронутый пункт — «в разговоре не прозвучало»; решение за преподавателем.</p>
-          </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">1,8%</div>
+        <div class="hero-stat-txt">
+          <strong>ложных засчитываний</strong> (1 из 56) на размеченном наборе<br />
+          <span style="color: var(--muted);">урок 1, N = 41, согласие κ = 0,95 / 0,96 / 0,78</span>
         </div>
       </div>
+
+      <p class="law-line">
+        64 автотеста ядра · синтетические диалоги с двойной слепой разметкой · <a href="{{prototype.url}}/proof" style="color: var(--sky-deep);">dalel-umber.vercel.app/proof</a>
+      </p>
     </div>
 
     <footer class="slide-foot">
       <span>Дәлел · ITFest 2026</span>
-      <span><a href="{{prototype.url}}" class="mono">{{prototype.url}}</a></span>
+      <span><a href="{{prototype.url}}/proof">dalel-umber.vercel.app/proof</a></span>
     </footer>
   </section>
 
-  <!-- СЛАЙД 8: ЗАЩИТА ОТ ПОДДЕЛКИ (HMAC-SHA256) -->
+  <!-- СЛАЙД 8: ТРИ ПРЕДМЕТА И ДЛЯ КОГО -->
   <section class="slide">
     <header class="slide-top">
-      <h2 class="slide-h">Сервер подписывает отчёт по HMAC-SHA256 — подделка в браузере видна сразу</h2>
+      <h2 class="slide-h">Три предмета уже работают — новый добавляется без кода</h2>
       <span class="slide-idx">08 / 10</span>
     </header>
 
     <div class="slide-main">
-      <div class="integrity-grid">
-        <div class="shot-box">
-          {{SCREENSHOT:report-valid-top}}
-        </div>
+      <ul class="subjects-list">
+        <li>
+          <span class="step-idx">01</span>
+          <span class="subj-name">Вероятность</span>
+          <span>«Ошибка игрока»</span>
+        </li>
+        <li>
+          <span class="step-idx">02</span>
+          <span class="subj-name">Физика</span>
+          <span>«Кто упадёт первым?»</span>
+        </li>
+        <li>
+          <span class="step-idx">03</span>
+          <span class="subj-name">Критика</span>
+          <span>«Можно ли сделать причинный вывод?»</span>
+        </li>
+      </ul>
 
-        <div style="display: flex; flex-direction: column; justify-content: center; gap: 18px;">
-          <div class="verdict-card">
-            <div class="verdict-badge verdict-badge--ok">Подлинность подтверждена сервером: отчёт не изменялся</div>
-            <p class="prose-md" style="margin: 0;">
-              На каждом шаге <span class="mono">/api/turn</span> и <span class="mono">/api/transfer</span> сервер подписывает состояние секретом <span class="mono">SESSION_SECRET</span> — клиент не может вписать ложное «доказано».
-            </p>
-          </div>
-
-          <div class="verdict-card">
-            <div class="verdict-badge verdict-badge--clash">Внимание: отчёт изменён после выдачи — подпись сервера не совпадает</div>
-            <p class="prose-md" style="margin: 0;">
-              При правке <span class="mono">dalel.sessions.v1</span> в браузере <span class="mono">/api/verify</span> отклоняет подпись и предупреждает преподавателя — без хранения ответов в БД.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <footer class="slide-foot">
-      <span>SPEC §9.1 · 0 байт персональных ответов на сервере</span>
-      <span><a href="{{prototype.url}}" class="mono">{{prototype.url}}</a></span>
-    </footer>
-  </section>
-
-  <!-- СЛАЙД 9: МЕТРИКИ ПРОВЕРКИ + ГЛАВНАЯ ПЛАТФОРМЫ -->
-  <section class="slide">
-    <header class="slide-top">
-      <h2 class="slide-h">57 автотестов ядра, 3 предмета и 15/15 эталонов до полевых проб</h2>
-      <span class="slide-idx">09 / 10</span>
-    </header>
-
-    <div class="slide-main">
-      <div class="eval-stage">
-        <div style="display: flex; flex-direction: column; justify-content: center;">
-          <div class="eval-nums">
-            <div>
-              <div class="eval-big">57</div>
-              <div class="eval-cap">автотестов ядра (<span class="mono">vitest</span>)</div>
-            </div>
-            <div>
-              <div class="eval-big">15/15</div>
-              <div class="eval-cap">живых эталонов 1-го урока</div>
-            </div>
-            <div>
-              <div class="eval-big">3</div>
-              <div class="eval-cap">предмета в реестре JSON</div>
-            </div>
-          </div>
-          <p class="prose-md" style="color: var(--ink);">
-            <strong>Стек:</strong> Next.js, TypeScript, Zod, HMAC-SHA256, {{prototype.llmModel}}.
-          </p>
-          <p class="prose-md">
-            <strong>Закрыто на тестах:</strong> запрет перефраза-подсказки (<em>«броски не связаны?»</em>). Дальше к финалу: размеченный датасет (FCR / κ), БД потока и казахский язык.
-          </p>
-        </div>
-
-        <div class="shot-box">{{SCREENSHOT:home}}</div>
-      </div>
+      <p style="font-size: 26px; margin: 0;">
+        <strong>Для 1 курса вузов и 10–11 классов</strong> · Дальше: пилот на студентах, БД потока, казахский язык.
+      </p>
     </div>
 
     <footer class="slide-foot">
       <span>Дәлел · ITFest 2026</span>
-      <span><a href="{{prototype.url}}" class="mono">{{prototype.url}}</a></span>
+      <span><a href="{{prototype.url}}">dalel-umber.vercel.app</a></span>
     </footer>
   </section>
 
-  <!-- СЛАЙД 10: КОМАНДА, GENAI И ИСТОЧНИКИ -->
+  <!-- СЛАЙД 9: ЖИВОЙ ПРОТОТИП И ИСТОЧНИКИ -->
   <section class="slide">
     <header class="slide-top">
-      <h2 class="slide-h">Дәлел не ловит с помощью ИИ — он помогает студенту доказать своё понимание</h2>
+      <h2 class="slide-h">Работающий прототип открыт по публичной ссылке</h2>
+      <span class="slide-idx">09 / 10</span>
+    </header>
+
+    <div class="slide-main">
+      <div class="url-frame">
+        <a href="{{prototype.url}}" style="color: var(--sky-deep); text-decoration: none;">https://dalel-umber.vercel.app</a>
+        <span style="color: var(--muted); font-weight: 600; font-size: 28px;"> · метрики: /proof</span>
+      </div>
+
+      <p style="font-size: 28px; margin: 0 0 18px;">
+        <strong>Стек:</strong> Next.js, TypeScript, Zod, Vitest, HMAC-SHA256, Gemini API.
+      </p>
+      <p style="font-size: 24px; color: var(--muted); margin: 0; line-height: 1.4;">
+        <strong>Источники:</strong> Приказ МП РК № 283-НҚ (2026) · Liang et al. (2023) · Bastani et al. (2025) · Chase et al. (2009).
+      </p>
+    </div>
+
+    <footer class="slide-foot">
+      <span>Дәлел · ITFest 2026</span>
+      <span><a href="{{prototype.url}}">dalel-umber.vercel.app</a></span>
+    </footer>
+  </section>
+
+  <!-- СЛАЙД 10: ЧЕЛОВЕК + ИИ -->
+  <section class="slide">
+    <header class="slide-top">
+      <h2 class="slide-h">Человек задаёт смысл и планку честности — ИИ ускоряет руки</h2>
       <span class="slide-idx">10 / 10</span>
     </header>
 
     <div class="slide-main">
-      <div class="asym-cols">
-        <div class="col-rule">
-          <h3 class="col-h">Команда и инструменты разработки</h3>
-          <p class="prose-lg">
-            <strong>{{participant.fullName}}</strong> · {{participant.organization}}
-          </p>
-          <p class="prose-md" style="color: var(--ink);">
-            <strong>Генеративный ИИ в проекте:</strong> Claude Code (код и архитектура), ChatGPT / Codex (контент и эталоны), Gemini / Antigravity (презентация и QA), Gemini API (модель внутри продукта), <strong>персонаж: Gemini, правки — человек</strong>.
-          </p>
-          <p class="prose-md">
-            Прототип: <a href="{{prototype.url}}" class="mono" style="color: var(--sky-deep);">{{prototype.url}}</a>
-          </p>
-        </div>
+      <div class="final-grid">
+        <ul class="human-list">
+          <li><strong>Команда LSJ (ВУЗ):</strong> выбрал Тему 6 — этичное оценивание вместо слежки.</li>
+          <li><strong>Процесс:</strong> разделил работу трёх ИИ через единый <span class="mono">SPEC.md</span> и почту.</li>
+          <li><strong>Отбор:</strong> отсёк слабые концепты и 3 дизайна, утвердил Боту, потребовал подпись отчёта и метрику FCR.</li>
+        </ul>
 
-        <div class="col-rule col-rule--muted">
-          <h3 class="col-h">Проверенные источники</h3>
-          <ul class="bib-list">
-            <li><strong>Приказ и.о. МП РК № 283-НҚ</strong> от 28.09.2026 — Стандарт применения ИИ в системе среднего образования РК.</li>
-            <li><strong>Liang W. et al. (2023)</strong> — <em>GPT detectors are biased against non-native English writers</em>, Patterns.</li>
-            <li><strong>Bastani H. et al. (2025)</strong> — <em>Generative AI without guardrails can harm learning</em>, PNAS.</li>
-            <li><strong>Chase C. C., Chin D. B., Oppezzo M. A., Schwartz D. L. (2009)</strong> — <em>Teachable Agents and the Protégé Effect: Increasing the Effort Towards Learning</em>, J. Sci. Educ. Technol., 18(4), 334–352.</li>
-          </ul>
+        <div class="bota-end-card">
+          {{BOTA:aha}}
+          <div class="tools-cap">
+            <strong>Инструменты:</strong> Claude Code · ChatGPT/Codex · Gemini/Antigravity · Gemini API
+          </div>
         </div>
       </div>
     </div>
 
     <footer class="slide-foot">
       <span>Дәлел · ITFest 2026 · Astana IT University</span>
-      <span><a href="{{prototype.url}}" class="mono">{{prototype.url}}</a></span>
+      <span><a href="{{prototype.url}}">dalel-umber.vercel.app</a></span>
     </footer>
   </section>
 
