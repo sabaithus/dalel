@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getLessonClient } from "@/lib/content-client";
 import type { Criterion, Turn, Verdict } from "@/lib/engine/types";
+import { scrub } from "@/lib/privacy/scrub";
 import { MODE_LABEL, getSession, saveSession, type SavedSession } from "@/lib/store";
 
 type View = "student" | "teacher";
@@ -39,6 +40,7 @@ export default function Report({ id, initialView }: { id: string; initialView: V
   const [s, setS] = useState<SavedSession | null | undefined>(undefined);
   const [view, setView] = useState<View>(initialView);
   const [flash, setFlash] = useState<string | null>(null);
+  const [aiView, setAiView] = useState(false);
 
   // localStorage доступен только после монтирования
   useEffect(() => {
@@ -192,7 +194,17 @@ export default function Report({ id, initialView }: { id: string; initialView: V
         </div>
 
         <aside className="lg:sticky lg:top-6 lg:self-start">
-          <h2 className="font-serif text-xl font-bold">Разговор целиком</h2>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="font-serif text-xl font-bold">Разговор целиком</h2>
+            <button onClick={() => setAiView((v) => !v)} aria-pressed={aiView} className="text-sm underline underline-offset-4">
+              {aiView ? "Показать исходный текст" : "Показать, что видел ИИ"}
+            </button>
+          </div>
+          {aiView && (
+            <p className="mt-2 text-sm text-muted">
+              Так реплики выглядели для модели: после обезличивания, без псевдонима. Числовые ответы задачи в модель не отправляются.
+            </p>
+          )}
           <ol className="mt-4 space-y-2 lg:max-h-[75vh] lg:overflow-y-auto pr-1">
             {s.dialog.turns.map((turn) => (
               <li
@@ -203,7 +215,7 @@ export default function Report({ id, initialView }: { id: string; initialView: V
                 <span className="text-xs text-muted">
                   {turn.id} · {turn.role === "student" ? (view === "teacher" ? "Студент" : "Ты") : `${lesson.novice.name} (ИИ)`}
                 </span>
-                <p className={turn.role === "student" ? "font-bold" : ""}>{turn.text}</p>
+                <p className={turn.role === "student" ? "font-bold" : ""}>{aiView && turn.role === "student" ? scrub(turn.text) : turn.text}</p>
               </li>
             ))}
           </ol>

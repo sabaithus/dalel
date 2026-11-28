@@ -12,6 +12,8 @@ export interface LLMProvider {
 }
 
 const RETRYABLE = /\b(429|500|503|504)\b|quota|overload|high demand|unavailable|deadline|timeout|aborted/i;
+// Ошибки конкретного ключа (протух, отозван, нет прав) — пробуем следующий ключ той же модели.
+const KEY_PROBLEM = /\b(401|403)\b|api[ _]?key|permission[ _]denied|unauthenticated/i;
 
 /**
  * Gemini с ротацией: перебирает модели (по порядку предпочтения) × ключи,
@@ -50,7 +52,8 @@ export class GeminiProvider implements LLMProvider {
         } catch (e) {
           const msg = e instanceof Error ? e.message : String(e);
           errors.push(`${model}: ${msg.slice(0, 120)}`);
-          if (!RETRYABLE.test(msg)) break; // ошибка не про лимиты — другой ключ не поможет, пробуем следующую модель
+          // ошибка запроса (не лимит и не ключ) — другой ключ не поможет, пробуем следующую модель
+          if (!RETRYABLE.test(msg) && !KEY_PROBLEM.test(msg)) break;
         }
       }
     }

@@ -79,15 +79,17 @@ function getByPath(obj, dotPath) {
   return dotPath.split(".").reduce((acc, k) => (acc ? acc[k] : undefined), obj);
 }
 
-let html = template.replace("{{STYLES}}", styles);
+let html = template.replace(/\{\{\s*STYLES\s*\}\}/, () => styles);
 
 html = html.replace(/\{\{SCREENSHOT:(\w+)\}\}/g, (_, key) => {
   const rel = config.screenshots?.[key];
   if (rel) {
     const abs = path.join(__dirname, rel);
     if (fs.existsSync(abs)) {
+      const ext = path.extname(abs).toLowerCase();
+      const mime = ext === ".jpg" || ext === ".jpeg" ? "image/jpeg" : ext === ".webp" ? "image/webp" : "image/png";
       const b64 = fs.readFileSync(abs).toString("base64");
-      return `<img class="shot-img" src="data:image/png;base64,${b64}" alt="${key}" />`;
+      return `<img class="shot-img" src="data:${mime};base64,${b64}" alt="${key}" />`;
     }
   }
   return WIREFRAMES[key] ?? `<div class="wireframe"><div class="wf-note">[Скриншот ${key}]</div></div>`;

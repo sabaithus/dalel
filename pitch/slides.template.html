@@ -4,13 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <title>{{projectTitleDisplay}} — Презентация проекта (ITFest 2026)</title>
-  <style>
-    {
-        {
-        STYLES
-      }
-    }
-  </style>
+  <style>{{STYLES}}</style>
 </head>
 
 <body>
@@ -559,48 +553,47 @@
     </footer>
   </section>
 
-  <!-- СЛАЙД 9: ТЕХНОЛОГИИ, GENAI И СТАДИЯ ГОТОВНОСТИ -->
+  <!-- СЛАЙД 9: ТЕХНОЛОГИИ, ПРОВЕРКА КАЧЕСТВА И СТАДИЯ ГОТОВНОСТИ -->
   <section class="slide">
     <header class="slide-header">
       <div>
-        <div class="slide-kicker">09 · Технологии, инструменты GenAI и стадия готовности</div>
-        <h2 class="slide-title">Стек прототипа, раскрытие ИИ-инструментов и план v2</h2>
+        <div class="slide-kicker">09 · Технологии, проверка качества и стадия готовности</div>
+        <h2 class="slide-title">Стек, честная проверка на тестах и план v2</h2>
       </div>
       <div class="slide-num">09 / 10</div>
     </header>
 
     <div class="slide-body">
       <div class="grid-asym" style="flex: 1; min-height: 0;">
-        <div style="display: flex; flex-direction: column; gap: 16px;">
-          <div class="card">
-            <h3 class="card-title">Технологический стек</h3>
-            <p class="text-md" style="margin-bottom: 10px;">
-              <strong>Frontend & Backend:</strong> Next.js (App Router, TypeScript), Tailwind CSS, Vercel.<br />
-              <strong>LLM-слой:</strong> <span class="mono">@google/genai</span> — {{prototype.llmModel}} за интерфейсом
-              <span class="mono">LLMProvider</span> + <span class="mono">zod</span>.<br />
-              <strong>Тестирование ядра:</strong> <span class="mono">vitest</span> (проверка критериев, утечек, чисел и
-              обезличивания).
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div class="card" style="padding: 16px 20px;">
+            <h3 class="card-title" style="margin-bottom: 6px; font-size: 18px;">Стек и LLM-слой</h3>
+            <p class="text-sm" style="line-height: 1.45; color: #334155;">
+              <strong>Web:</strong> Next.js (App Router, TypeScript), Tailwind CSS, Vercel.<br />
+              <strong>LLM:</strong> <span class="mono">@google/genai</span> — {{prototype.llmModel}} за интерфейсом <span class="mono">LLMProvider</span> + <span class="mono">zod</span>.
             </p>
           </div>
 
-          <div class="card card--blue">
-            <h3 class="card-title">Применённые инструменты генеративного ИИ (п. 5.3 и 11.3)</h3>
-            <ul class="list-clean" style="font-size: 15px;">
-              <li><strong>Claude Code</strong> — архитектура, ядро диалога и веб-интерфейс;</li>
-              <li><strong>ChatGPT / Codex</strong> — методика урока, критерии и золотые тест-диалоги;</li>
-              <li><strong>Gemini / Antigravity</strong> — структура и вёрстка презентации, QA-проверка;</li>
-              <li><strong>Gemini API</strong> — языковая модель внутри продукта.</li>
+          <div class="card card--teal" style="padding: 16px 20px;">
+            <h3 class="card-title" style="margin-bottom: 6px; font-size: 18px;">Инженерная проверка (до полевого пилота)</h3>
+            <ul class="list-clean" style="font-size: 14px; gap: 5px;">
+              <li><strong>42 автотеста ядра (<span class="mono">vitest</span>):</strong> ответы, ID, <span class="mono">counterEvidence</span>, <span class="mono">scrub.ts</span>.</li>
+              <li><strong>14 из 15 эталонных диалогов</strong> на живой модели (<span class="mono">gemini-3.6-flash</span>).</li>
+              <li><strong>Закрытая уязвимость:</strong> пойман перефраз-подсказка (<em>«броски не связаны?»</em>) — закрыто запретом вопросов-гипотез и расширением <span class="mono">forbidden</span>.</li>
             </ul>
           </div>
 
-          <div class="card card--teal">
-            <h3 class="card-title">Стадия: {{prototype.stage}}</h3>
-            <p class="text-sm" style="margin-bottom: 6px;">
-              <strong>Публичная ссылка:</strong> <span class="mono">{{prototype.url}}</span>
+          <div class="card card--blue" style="padding: 16px 20px;">
+            <h3 class="card-title" style="margin-bottom: 6px; font-size: 18px;">Инструменты GenAI при разработке (п. 5.3 и 11.3)</h3>
+            <p class="text-sm" style="line-height: 1.42; color: #334155;">
+              <strong>Claude Code</strong> (код и архитектура) · <strong>ChatGPT / Codex</strong> (контент и эталоны) · <strong>Gemini / Antigravity</strong> (презентация и QA) · <strong>Gemini API</strong> (внутри продукта).
             </p>
-            <p class="text-sm">
-              <strong>План развития после отбора:</strong> 1) казахский язык интерфейса и урока → 2) серверная БД для
-              раздельных ссылок учитель/ученик → 3) новые уроки с верифицированными заблуждениями.
+          </div>
+
+          <div class="card" style="padding: 14px 20px; background: #F8FAFC;">
+            <p class="text-sm" style="line-height: 1.42;">
+              <strong>Стадия: {{prototype.stage}}</strong> · <span class="mono">{{prototype.url}}</span><br />
+              <strong>План после отбора:</strong> полевые пробы со студентами → казахский язык → серверная БД.
             </p>
           </div>
         </div>

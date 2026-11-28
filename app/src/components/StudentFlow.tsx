@@ -9,8 +9,13 @@ import { MODE_LABEL, newId, saveSession, type AiMode } from "@/lib/store";
 
 type Phase = "intro" | "dialog" | "transfer";
 
-async function post<T>(url: string, body: unknown): Promise<T> {
+async function post<T>(url: string, body: unknown, retry = 1): Promise<T> {
   const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (r.status === 503 && retry > 0) {
+    // бесплатный уровень иногда отвечает перегрузкой — один тихий повтор
+    await new Promise((res) => setTimeout(res, 1500));
+    return post<T>(url, body, retry - 1);
+  }
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(j.error ?? "Что-то пошло не так");
   return j as T;
