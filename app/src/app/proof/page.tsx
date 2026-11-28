@@ -1,7 +1,7 @@
 import Link from "next/link";
 import interRater from "../../../eval/inter-rater.json";
 import { LESSONS } from "@/lib/lessons";
-import { GENERAL_FINDING, RUNS as ALL_RUNS, RUN_NOTES, overallFalseCredit } from "@/lib/proof";
+import { BEFORE_RUNS, GENERAL_FINDING, RUNS as ALL_RUNS, RUN_NOTES, errorRates, overallFalseCredit } from "@/lib/proof";
 
 type Cell = { matrix: number[][]; fcr: number | null; mr: number | null; kappa: number | null; fcrDenominator?: number; mrDenominator?: number };
 const STATUS = ["не прозвучало", "частично", "доказано"];
@@ -63,6 +63,39 @@ export default function Proof() {
               </p>
               <p className="mt-3 text-sm leading-relaxed text-white/90">{GENERAL_FINDING}</p>
             </div>
+          </section>
+        );
+      })()}
+
+      {(() => {
+        // Блок показывается, только если после правки рубрик действительно был новый прогон
+        const rerun = ALL_RUNS.some((r, i) => (r as { date?: string }).date !== (BEFORE_RUNS[i] as { date?: string }).date);
+        if (!rerun) return null;
+        const b = errorRates(BEFORE_RUNS as never);
+        const a = errorRates(ALL_RUNS as never);
+        const row = (label: string, before: string, after: string) => (
+          <tr className="border-b border-line">
+            <td className="py-3 pr-4">{label}</td>
+            <td className="py-3 pr-4 font-display text-2xl font-bold text-muted">{before}</td>
+            <td className="py-3 font-display text-2xl font-bold">{after}</td>
+          </tr>
+        );
+        return (
+          <section className="mt-12 border-t-2 border-ink pt-8">
+            <h2 className="font-display text-2xl font-bold">Метрики нашли проблему — мы её исправили</h2>
+            <p className="mt-2 max-w-3xl leading-relaxed text-muted">
+              Первый прогон показал, что система пропускает много верных объяснений по третьему критерию: рубрики были слишком узкими.
+              Мы расширили рубрики и прогнали тот же набор снова. Это не слепая проверка — набор уже был виден при правке.
+            </p>
+            <table className="mt-4 w-full max-w-2xl text-left">
+              <thead className="text-sm text-muted">
+                <tr><th className="py-2 font-normal">Все уроки, все критерии</th><th className="py-2 font-normal">до</th><th className="py-2 font-normal">после</th></tr>
+              </thead>
+              <tbody>
+                {row("Ложные засчитывания", `${b.fcW} из ${b.fcN}`, `${a.fcW} из ${a.fcN}`)}
+                {row("Пропуски понимания", `${b.mrW} из ${b.mrN}`, `${a.mrW} из ${a.mrN}`)}
+              </tbody>
+            </table>
           </section>
         );
       })()}
