@@ -55,11 +55,11 @@ export default function Proof() {
         const fc = overallFalseCredit();
         return (
           <section className="mt-10 grid gap-6 rounded-[28px] bg-sky p-6 text-white sm:grid-cols-[auto_1fr] sm:p-8">
-            <p className="font-display text-6xl font-extrabold leading-none">{fc.rate == null ? "—" : `${(fc.rate * 100).toFixed(1).replace(".", ",")}%`}</p>
+            <p className="font-display text-6xl font-extrabold leading-none">{fc.wrong} из {fc.missing}</p>
             <div>
               <p className="text-lg font-semibold">ложных засчитываний по всем урокам</p>
               <p className="mt-1 leading-relaxed text-white/90">
-                {fc.wrong} из {fc.missing} случаев, где понимания не было; размеченный набор, N = {fc.dialogs} диалогов, 3 дисциплины.
+                случаев, где понимания не было, система поставила «доказано»; размеченный набор, N = {fc.dialogs} диалогов, 3 дисциплины, модель {"gemini-3.6-flash"}.
               </p>
               <p className="mt-3 text-sm leading-relaxed text-white/90">{GENERAL_FINDING}</p>
             </div>
@@ -166,8 +166,8 @@ export default function Proof() {
         <ul className="mt-4 max-w-3xl list-disc space-y-2 pl-5 leading-relaxed">
           <li>Набор синтетический: реплики составлены методистом-ИИ, включая смесь казахского и русского, опечатки и спорные случаи. Это не полевой пилот со студентами.</li>
           <li>Обе разметки сделаны ИИ одной семьи моделей. Это согласие разметчиков-ИИ, а не преподавателей; разметка преподавателями — следующий шаг.</li>
-          <li>Прогон на бесплатном уровне Gemini: при перегрузке система переключается между моделями, распределение видно выше.</li>
-          <li>Повторный прогон физики после уточнения рубрики ещё не сделан (квота модели); он не будет слепым по отношению к этому набору.</li>
+          <li>Первый прогон шёл на бесплатном уровне, часть ответов давали запасные модели; повторный — целиком на основной модели. Часть улучшения может объясняться этим.</li>
+          <li>Прогон «после» не слепой: рубрики уточнялись по ошибкам этого же набора. Независимая проверка — новый набор, который система не видела.</li>
         </ul>
       </section>
     </main>

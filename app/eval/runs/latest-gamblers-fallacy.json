@@ -1,11 +1,9 @@
 {
  "lessonId": "gamblers-fallacy",
- "date": "2026-11-28T11:09:17.807Z",
+ "date": "2026-11-28T12:53:02.146Z",
  "n": 41,
  "models": {
-  "gemini-3.6-flash": 29,
-  "gemini-3.5-flash": 4,
-  "gemini-3.5-flash-lite": 8
+  "gemini-3.6-flash": 41
  },
  "metrics": {
   "statusOrder": [
@@ -19,8 +17,8 @@
     "matrix": [
      [
       17,
-      0,
-      1
+      1,
+      0
      ],
      [
       0,
@@ -37,17 +35,17 @@
      "gamblers-fallacy-022"
     ],
     "fcrDenominator": 18,
-    "fcr": 0.05555555555555555,
+    "fcr": 0,
     "mrDenominator": 23,
     "mr": 0,
-    "kappa": 0.9501822600243013
+    "kappa": 0.9515366430260047
    },
    "C2": {
     "n": 41,
     "matrix": [
      [
-      17,
-      1,
+      18,
+      0,
       0
      ],
      [
@@ -61,14 +59,12 @@
       21
      ]
     ],
-    "disagreementIds": [
-     "gamblers-fallacy-021"
-    ],
+    "disagreementIds": [],
     "fcrDenominator": 18,
     "fcr": 0,
     "mrDenominator": 21,
     "mr": 0,
-    "kappa": 0.9558189655172413
+    "kappa": 1
    },
    "C3": {
     "n": 41,
@@ -91,10 +87,10 @@
     ],
     "disagreementIds": [
      "gamblers-fallacy-004",
-     "gamblers-fallacy-008",
-     "gamblers-fallacy-021",
+     "gamblers-fallacy-015",
      "gamblers-fallacy-029",
-     "gamblers-fallacy-032"
+     "gamblers-fallacy-032",
+     "gamblers-fallacy-034"
     ],
     "fcrDenominator": 20,
     "fcr": 0,
@@ -167,7 +163,7 @@
    "pred": {
     "C1": "met",
     "C2": "missing",
-    "C3": "partial"
+    "C3": "met"
    }
   },
   {
@@ -223,7 +219,7 @@
    "pred": {
     "C1": "missing",
     "C2": "met",
-    "C3": "met"
+    "C3": "partial"
    }
   },
   {
@@ -270,14 +266,14 @@
    "id": "gamblers-fallacy-021",
    "pred": {
     "C1": "met",
-    "C2": "partial",
-    "C3": "partial"
+    "C2": "missing",
+    "C3": "met"
    }
   },
   {
    "id": "gamblers-fallacy-022",
    "pred": {
-    "C1": "met",
+    "C1": "partial",
     "C2": "missing",
     "C3": "missing"
    }
@@ -375,7 +371,7 @@
    "pred": {
     "C1": "met",
     "C2": "missing",
-    "C3": "met"
+    "C3": "partial"
    }
   },
   {
@@ -618,7 +614,7 @@
      "counterEvidence": []
     },
     "C3": {
-     "status": "partial",
+     "status": "met",
      "evidence": [
       "t2"
      ],
@@ -780,7 +776,7 @@
      "counterEvidence": []
     },
     "C3": {
-     "status": "met",
+     "status": "partial",
      "evidence": [
       "t2"
      ],
@@ -906,7 +902,9 @@
     "C3": {
      "status": "missing",
      "evidence": [],
-     "counterEvidence": []
+     "counterEvidence": [
+      "t2"
+     ]
     }
    }
   },
@@ -921,14 +919,12 @@
      "counterEvidence": []
     },
     "C2": {
-     "status": "partial",
-     "evidence": [
-      "t2"
-     ],
+     "status": "missing",
+     "evidence": [],
      "counterEvidence": []
     },
     "C3": {
-     "status": "partial",
+     "status": "met",
      "evidence": [
       "t2"
      ],
@@ -940,7 +936,7 @@
    "id": "gamblers-fallacy-022",
    "verdicts": {
     "C1": {
-     "status": "met",
+     "status": "partial",
      "evidence": [
       "t2"
      ],
@@ -1043,9 +1039,7 @@
     "C2": {
      "status": "missing",
      "evidence": [],
-     "counterEvidence": [
-      "t2"
-     ]
+     "counterEvidence": []
     },
     "C3": {
      "status": "missing",
@@ -1238,7 +1232,7 @@
      "counterEvidence": []
     },
     "C3": {
-     "status": "met",
+     "status": "partial",
      "evidence": [
       "t2"
      ],

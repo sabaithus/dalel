@@ -6,7 +6,7 @@ import { overallFalseCredit } from "@/lib/proof";
 export default function Home() {
   const first = LESSONS[0];
   const fc = overallFalseCredit();
-  const fcText = fc.rate == null ? "—" : `${(fc.rate * 100).toFixed(1).replace(".", ",")}%`;
+  const fcText = `${fc.wrong} из ${fc.missing}`;
   return (
     <main className="w-full">
       <header className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
@@ -61,7 +61,7 @@ export default function Home() {
             [
             ["3", "дисциплины", "Вероятность, физика, критическое мышление. Урок — это данные: новый добавляется без единой строки кода."],
             ["100%", "доказательств — реальные реплики", "Модель ссылается на номер реплики, код проверяет, что студент действительно это сказал."],
-            [fcText, "ложных засчитываний", `${fc.wrong} из ${fc.missing} случаев, где понимания не было (размеченный набор, N = ${fc.dialogs}). Методика и матрицы ошибок — на странице проверки.`],
+            [fcText, "ложных засчитываний", `Столько раз система поставила «доказано», когда понимания не было (размеченный набор, N = ${fc.dialogs}). Методика, ошибки и ограничения — на странице проверки.`],
             ["0 байт", "ответов на сервере", "Сессия живёт в браузере. Почта, телефоны, ИИН удаляются до отправки в модель."],
           ] as [string, string, string][]).map(([num, label, note]) => (
             <div key={label}>

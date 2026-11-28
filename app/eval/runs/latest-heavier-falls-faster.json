@@ -1,6 +1,6 @@
 {
  "lessonId": "heavier-falls-faster",
- "date": "2026-11-28T11:52:35.054Z",
+ "date": "2026-11-28T12:54:29.114Z",
  "n": 41,
  "models": {
   "gemini-3.6-flash": 41
@@ -55,23 +55,19 @@
      ],
      [
       0,
-      6,
-      15
+      2,
+      19
      ]
     ],
     "disagreementIds": [
-     "heavier-falls-faster-003",
-     "heavier-falls-faster-004",
-     "heavier-falls-faster-010",
-     "heavier-falls-faster-017",
      "heavier-falls-faster-030",
      "heavier-falls-faster-038"
     ],
     "fcrDenominator": 20,
     "fcr": 0,
     "mrDenominator": 21,
-    "mr": 0.2857142857142857,
-    "kappa": 0.7453416149068323
+    "mr": 0.09523809523809523,
+    "kappa": 0.9070294784580499
    },
    "C3": {
     "n": 41,
@@ -87,36 +83,20 @@
       0
      ],
      [
-      13,
-      3,
-      5
+      0,
+      0,
+      21
      ]
     ],
     "disagreementIds": [
-     "heavier-falls-faster-001",
-     "heavier-falls-faster-002",
-     "heavier-falls-faster-004",
-     "heavier-falls-faster-006",
      "heavier-falls-faster-007",
-     "heavier-falls-faster-008",
-     "heavier-falls-faster-011",
-     "heavier-falls-faster-014",
-     "heavier-falls-faster-015",
-     "heavier-falls-faster-017",
-     "heavier-falls-faster-018",
-     "heavier-falls-faster-021",
-     "heavier-falls-faster-029",
-     "heavier-falls-faster-030",
-     "heavier-falls-faster-031",
-     "heavier-falls-faster-032",
-     "heavier-falls-faster-034",
-     "heavier-falls-faster-036"
+     "heavier-falls-faster-011"
     ],
     "fcrDenominator": 17,
     "fcr": 0,
     "mrDenominator": 21,
-    "mr": 0.7619047619047619,
-    "kappa": 0.27647058823529413
+    "mr": 0,
+    "kappa": 0.9102844638949672
    }
   },
   "interRater": null
@@ -127,7 +107,7 @@
    "pred": {
     "C1": "met",
     "C2": "met",
-    "C3": "missing"
+    "C3": "met"
    }
   },
   {
@@ -135,14 +115,14 @@
    "pred": {
     "C1": "missing",
     "C2": "met",
-    "C3": "partial"
+    "C3": "met"
    }
   },
   {
    "id": "heavier-falls-faster-003",
    "pred": {
     "C1": "met",
-    "C2": "partial",
+    "C2": "met",
     "C3": "met"
    }
   },
@@ -150,8 +130,8 @@
    "id": "heavier-falls-faster-004",
    "pred": {
     "C1": "missing",
-    "C2": "partial",
-    "C3": "partial"
+    "C2": "met",
+    "C3": "met"
    }
   },
   {
@@ -167,7 +147,7 @@
    "pred": {
     "C1": "met",
     "C2": "missing",
-    "C3": "partial"
+    "C3": "met"
    }
   },
   {
@@ -183,7 +163,7 @@
    "pred": {
     "C1": "met",
     "C2": "missing",
-    "C3": "missing"
+    "C3": "met"
    }
   },
   {
@@ -198,7 +178,7 @@
    "id": "heavier-falls-faster-010",
    "pred": {
     "C1": "met",
-    "C2": "partial",
+    "C2": "met",
     "C3": "missing"
    }
   },
@@ -231,7 +211,7 @@
    "pred": {
     "C1": "met",
     "C2": "met",
-    "C3": "missing"
+    "C3": "met"
    }
   },
   {
@@ -239,7 +219,7 @@
    "pred": {
     "C1": "missing",
     "C2": "met",
-    "C3": "missing"
+    "C3": "met"
    }
   },
   {
@@ -254,8 +234,8 @@
    "id": "heavier-falls-faster-017",
    "pred": {
     "C1": "missing",
-    "C2": "partial",
-    "C3": "missing"
+    "C2": "met",
+    "C3": "met"
    }
   },
   {
@@ -263,7 +243,7 @@
    "pred": {
     "C1": "met",
     "C2": "met",
-    "C3": "missing"
+    "C3": "met"
    }
   },
   {
@@ -287,7 +267,7 @@
    "pred": {
     "C1": "met",
     "C2": "missing",
-    "C3": "missing"
+    "C3": "met"
    }
   },
   {
@@ -351,7 +331,7 @@
    "pred": {
     "C1": "met",
     "C2": "met",
-    "C3": "missing"
+    "C3": "met"
    }
   },
   {
@@ -359,7 +339,7 @@
    "pred": {
     "C1": "missing",
     "C2": "partial",
-    "C3": "missing"
+    "C3": "met"
    }
   },
   {
@@ -367,7 +347,7 @@
    "pred": {
     "C1": "met",
     "C2": "met",
-    "C3": "missing"
+    "C3": "met"
    }
   },
   {
@@ -375,7 +355,7 @@
    "pred": {
     "C1": "met",
     "C2": "missing",
-    "C3": "missing"
+    "C3": "met"
    }
   },
   {
@@ -391,7 +371,7 @@
    "pred": {
     "C1": "met",
     "C2": "missing",
-    "C3": "missing"
+    "C3": "met"
    }
   },
   {
@@ -407,7 +387,7 @@
    "pred": {
     "C1": "met",
     "C2": "missing",
-    "C3": "missing"
+    "C3": "met"
    }
   },
   {
@@ -470,8 +450,10 @@
      "counterEvidence": []
     },
     "C3": {
-     "status": "missing",
-     "evidence": [],
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
      "counterEvidence": []
     }
    }
@@ -492,7 +474,7 @@
      "counterEvidence": []
     },
     "C3": {
-     "status": "partial",
+     "status": "met",
      "evidence": [
       "t2"
      ],
@@ -511,7 +493,7 @@
      "counterEvidence": []
     },
     "C2": {
-     "status": "partial",
+     "status": "met",
      "evidence": [
       "t2"
      ],
@@ -535,14 +517,14 @@
      "counterEvidence": []
     },
     "C2": {
-     "status": "partial",
+     "status": "met",
      "evidence": [
       "t2"
      ],
      "counterEvidence": []
     },
     "C3": {
-     "status": "partial",
+     "status": "met",
      "evidence": [
       "t2"
      ],
@@ -586,7 +568,7 @@
      "counterEvidence": []
     },
     "C3": {
-     "status": "partial",
+     "status": "met",
      "evidence": [
       "t2"
      ],
@@ -630,8 +612,10 @@
      "counterEvidence": []
     },
     "C3": {
-     "status": "missing",
-     "evidence": [],
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
      "counterEvidence": []
     }
    }
@@ -669,7 +653,7 @@
      "counterEvidence": []
     },
     "C2": {
-     "status": "partial",
+     "status": "met",
      "evidence": [
       "t2"
      ],
@@ -768,8 +752,10 @@
      "counterEvidence": []
     },
     "C3": {
-     "status": "missing",
-     "evidence": [],
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
      "counterEvidence": []
     }
    }
@@ -790,8 +776,10 @@
      "counterEvidence": []
     },
     "C3": {
-     "status": "missing",
-     "evidence": [],
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
      "counterEvidence": []
     }
    }
@@ -831,15 +819,17 @@
      "counterEvidence": []
     },
     "C2": {
-     "status": "partial",
+     "status": "met",
      "evidence": [
       "t2"
      ],
      "counterEvidence": []
     },
     "C3": {
-     "status": "missing",
-     "evidence": [],
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
      "counterEvidence": []
     }
    }
@@ -862,8 +852,10 @@
      "counterEvidence": []
     },
     "C3": {
-     "status": "missing",
-     "evidence": [],
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
      "counterEvidence": []
     }
    }
@@ -930,8 +922,10 @@
      "counterEvidence": []
     },
     "C3": {
-     "status": "missing",
-     "evidence": [],
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
      "counterEvidence": []
     }
    }
@@ -1118,8 +1112,10 @@
      "counterEvidence": []
     },
     "C3": {
-     "status": "missing",
-     "evidence": [],
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
      "counterEvidence": []
     }
    }
@@ -1140,8 +1136,10 @@
      "counterEvidence": []
     },
     "C3": {
-     "status": "missing",
-     "evidence": [],
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
      "counterEvidence": []
     }
    }
@@ -1164,8 +1162,10 @@
      "counterEvidence": []
     },
     "C3": {
-     "status": "missing",
-     "evidence": [],
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
      "counterEvidence": []
     }
    }
@@ -1186,8 +1186,10 @@
      "counterEvidence": []
     },
     "C3": {
-     "status": "missing",
-     "evidence": [],
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
      "counterEvidence": []
     }
    }
@@ -1228,8 +1230,10 @@
      "counterEvidence": []
     },
     "C3": {
-     "status": "missing",
-     "evidence": [],
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
      "counterEvidence": []
     }
    }
@@ -1272,8 +1276,10 @@
      "counterEvidence": []
     },
     "C3": {
-     "status": "missing",
-     "evidence": [],
+     "status": "met",
+     "evidence": [
+      "t2"
+     ],
      "counterEvidence": []
     }
    }
