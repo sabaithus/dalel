@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Дәлел: приложение
 
-## Getting Started
+Это код сайта https://dalel-umber.vercel.app. Описание проекта, метрики и роль человека и ИИ лежат в [корневом README](../README.md).
 
-First, run the development server:
+## Запуск
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+В `.env.local` нужны две переменные:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+GEMINI_API_KEYS=ключ1,ключ2        # через запятую; при исчерпании квоты ключи сменяются
+SESSION_SECRET=длинная-случайная-строка   # подпись HMAC для состояния диалога и отчётов
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Команды
 
-## Learn More
+| Команда | Что делает |
+|---|---|
+| `npm test` | Офлайн-тесты ядра, без запросов к модели |
+| `EVAL=1 LESSON=gamblers-fallacy npm test` | Прогон оценки на Gemini по размеченному набору; тратит квоту |
+| `EVAL=1 DATASET=holdout npm test` | Слепой прогон по замороженному набору |
+| `npm run build` | Продакшн-сборка |
+| `scripts/vercel-env.ps1` | Передаёт переменные окружения в Vercel |
 
-To learn more about Next.js, take a look at the following resources:
+## Где что лежит
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/lib/engine/`: ядро.
+  - `evidence.ts`: проверка доказательств по номерам реплик.
+  - `moves.ts`: выбор хода и фильтр подсказок.
+  - `orchestrate.ts`: ход диалога целиком.
+  - `bota.ts`: настроение и уверенность Боты.
+- `src/lib/llm/gemini.ts`: цепочка моделей, ротация ключей, таймауты.
+- `src/lib/integrity.ts`: подписи HMAC.
+- `src/lib/ratelimit.ts`: лимиты запросов.
+- `src/lib/privacy/scrub.ts`: удаление личных данных.
+- `src/app/api/{turn,transfer,verify}`: API-маршруты.
+- `content/`: уроки в JSON. Новый урок добавляется файлом и строкой в `src/lib/lessons.ts`.
+- `eval/`: наборы данных, `score.ts` (подсчёт FCR, MR и κ), результаты в `eval/runs/`.
