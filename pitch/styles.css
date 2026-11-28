@@ -371,26 +371,68 @@ body {
   color: var(--clash);
 }
 
-/* Слайд 7 — Одна главная цифра 1,8% */
+/* Слайд 7 — Метрики нашли проблему — мы её исправили */
 .hero-stat {
   display: flex;
-  align-items: baseline;
-  gap: 44px;
-  margin-bottom: 28px;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 24px;
 }
 
 .hero-stat-num {
   font-family: var(--font-display);
-  font-size: 144px;
+  font-size: 104px;
   font-weight: 800;
-  line-height: 0.92;
+  line-height: 0.96;
   color: var(--sky-deep);
   letter-spacing: -0.03em;
+  white-space: nowrap;
 }
 
 .hero-stat-txt {
-  font-size: 34px;
+  font-size: 32px;
   line-height: 1.32;
+}
+
+.ba-label {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+
+.ba-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+}
+
+.ba-card {
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  background: var(--white);
+  padding: 20px 28px;
+}
+
+.ba-subj {
+  font-size: 26px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+
+.ba-nums {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--sky-deep);
+  letter-spacing: -0.02em;
+}
+
+.ba-old {
+  color: var(--muted);
+  font-weight: 700;
 }
 
 /* Слайд 8 — 3 предмета */

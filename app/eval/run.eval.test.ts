@@ -19,7 +19,9 @@ describe.runIf(process.env.EVAL === "1")("честная оценка на ра�
   const lessonId = process.env.LESSON ?? "gamblers-fallacy";
   it(lessonId, { timeout: 1_800_000 }, async () => {
     const lesson = findLesson(lessonId)!;
-    const data = JSON.parse(readFileSync(`eval/data/${lessonId}.labeled.json`, "utf8")) as (Labeled & { turns: string[]; tags: string[] })[];
+    // DATASET=holdout — слепой отложенный набор: прогоняется один раз, по его ошибкам ничего не правим
+    const dataset = process.env.DATASET === "holdout" ? "holdout" : "labeled";
+    const data = JSON.parse(readFileSync(`eval/data/${lessonId}.${dataset}.json`, "utf8")) as (Labeled & { turns: string[]; tags: string[] })[];
     const keys = (process.env.GEMINI_API_KEYS ?? "").split(",").filter(Boolean);
     const models = (process.env.LLM_MODELS ?? "gemini-3.6-flash,gemini-3.5-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite").split(",");
     const llm = new GeminiProvider(keys, models);
@@ -42,10 +44,11 @@ describe.runIf(process.env.EVAL === "1")("честная оценка на ра�
       process.stderr.write(".");
     }
     const metrics = score(data, predictions);
-    const out = `eval/runs/${lessonId}-${new Date().toISOString().replace(/[:.]/g, "-")}.json`;
-    const body = JSON.stringify({ lessonId, date: new Date().toISOString(), n: data.length, models: usedModels, metrics, predictions, raw }, null, 1);
+    const tag = dataset === "holdout" ? "holdout-" : "";
+    const out = `eval/runs/${tag}${lessonId}-${new Date().toISOString().replace(/[:.]/g, "-")}.json`;
+    const body = JSON.stringify({ lessonId, dataset, date: new Date().toISOString(), n: data.length, models: usedModels, metrics, predictions, raw }, null, 1);
     writeFileSync(out, body);
-    writeFileSync(`eval/runs/latest-${lessonId}.json`, body); // это читает страница /proof
+    writeFileSync(`eval/runs/latest-${tag}${lessonId}.json`, body); // это читает страница /proof
     process.stderr.write(`\nEVAL ${lessonId} → ${out}\n${JSON.stringify(metrics, null, 1).slice(0, 2500)}\n`);
   });
 });

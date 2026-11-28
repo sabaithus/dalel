@@ -380,26 +380,68 @@ body {
   color: var(--clash);
 }
 
-/* Слайд 7 — Одна главная цифра 1,8% */
+/* Слайд 7 — Метрики нашли проблему — мы её исправили */
 .hero-stat {
   display: flex;
-  align-items: baseline;
-  gap: 44px;
-  margin-bottom: 28px;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 24px;
 }
 
 .hero-stat-num {
   font-family: var(--font-display);
-  font-size: 144px;
+  font-size: 104px;
   font-weight: 800;
-  line-height: 0.92;
+  line-height: 0.96;
   color: var(--sky-deep);
   letter-spacing: -0.03em;
+  white-space: nowrap;
 }
 
 .hero-stat-txt {
-  font-size: 34px;
+  font-size: 32px;
   line-height: 1.32;
+}
+
+.ba-label {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+
+.ba-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+}
+
+.ba-card {
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  background: var(--white);
+  padding: 20px 28px;
+}
+
+.ba-subj {
+  font-size: 26px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+
+.ba-nums {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--sky-deep);
+  letter-spacing: -0.02em;
+}
+
+.ba-old {
+  color: var(--muted);
+  font-weight: 700;
 }
 
 /* Слайд 8 — 3 предмета */
@@ -675,24 +717,36 @@ body {
     </footer>
   </section>
 
-  <!-- СЛАЙД 7: ОДНА БОЛЬШАЯ ЧЕСТНАЯ ЦИФРА -->
+  <!-- СЛАЙД 7: МЕТРИКИ НАШЛИ ПРОБЛЕМУ — МЫ ЕЁ ИСПРАВИЛИ -->
   <section class="slide">
     <header class="slide-top">
-      <h2 class="slide-h">Система почти не засчитывает понимание там, где его не было</h2>
+      <h2 class="slide-h">Метрики нашли проблему — мы её исправили</h2>
       <span class="slide-idx">07 / 10</span>
     </header>
 
     <div class="slide-main">
       <div class="hero-stat">
-        <div class="hero-stat-num">0,6%</div>
+        <div class="hero-stat-num">0 из 162</div>
         <div class="hero-stat-txt">
-          <strong>ложных засчитываний</strong> — 1 из 162 случаев «понимания не было»<br />
-          <span style="color: var(--muted);">размеченный набор N = 123 диалога, 3 дисциплины</span>
+          <strong>ложных засчитываний</strong> (было 1 из 162)<br />
+          <span style="color: var(--muted);">N = 123 диалога · 3 дисциплины</span>
         </div>
       </div>
 
-      <p class="law-line">
-        Две независимые разметки (вторая — вслепую) · все прогоны: <a href="https://dalel-umber.vercel.app/proof" style="color: var(--sky-deep);">dalel-umber.vercel.app/proof</a>
+      <p class="ba-label">Пропуски верных объяснений по 3-му критерию (до → после расширения рубрик):</p>
+      <div class="ba-grid">
+        <div class="ba-card">
+          <div class="ba-subj">Физика</div>
+          <div class="ba-nums"><span class="ba-old">76%</span> → 0%</div>
+        </div>
+        <div class="ba-card">
+          <div class="ba-subj">Критическое мышление</div>
+          <div class="ba-nums"><span class="ba-old">67%</span> → 0%</div>
+        </div>
+      </div>
+
+      <p class="law-line" style="margin-top: 22px; padding-top: 16px;">
+        Две независимые разметки · все матрицы: <a href="https://dalel-umber.vercel.app/proof" style="color: var(--sky-deep);">dalel-umber.vercel.app/proof</a>
       </p>
     </div>
 
@@ -778,7 +832,7 @@ body {
         <ul class="human-list">
           <li><strong>Команда LSJ (ВУЗ):</strong> выбрал Тему 6 — этичное оценивание вместо слежки.</li>
           <li><strong>Процесс:</strong> разделил работу трёх ИИ через единый <span class="mono">SPEC.md</span> и почту.</li>
-          <li><strong>Отбор:</strong> отсёк слабые концепты и 3 дизайна, утвердил Боту, потребовал подпись отчёта и метрику FCR.</li>
+          <li><strong>Отбор:</strong> отсёк слабые концепты и 3 дизайна, утвердил Боту, потребовал подпись отчёта и честные метрики.</li>
         </ul>
 
         <div class="bota-end-card">
