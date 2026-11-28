@@ -12,11 +12,13 @@ const STATUS_TEXT: Record<View, Record<Verdict["status"], string>> = {
   teacher: { met: "Подтверждено репликой", partial: "Частично", missing: "В разговоре не прозвучало" },
   student: { met: "Ты это доказал", partial: "Почти — стоит договорить", missing: "Над этим ещё подумать" },
 };
+const TRANSFER_MISSING: Record<View, string> = { teacher: "В объяснении не прозвучало", student: "Над этим ещё подумать" };
 
-function StatusMark({ status, view }: { status: Verdict["status"]; view: View }) {
+function StatusMark({ status, view, inTransfer }: { status: Verdict["status"]; view: View; inTransfer?: boolean }) {
   const cls =
     status === "met" ? "bg-accent text-white" : status === "partial" ? "bg-accent-soft text-accent" : "border border-line text-muted";
-  return <span className={`inline-block rounded px-2 py-0.5 text-sm ${cls}`}>{STATUS_TEXT[view][status]}</span>;
+  const label = inTransfer && status === "missing" ? TRANSFER_MISSING[view] : STATUS_TEXT[view][status];
+  return <span className={`inline-block rounded px-2 py-0.5 text-sm ${cls}`}>{label}</span>;
 }
 
 function TurnRef({ turn, onJump, tone }: { turn: Turn; onJump: (id: string) => void; tone: "ok" | "warn" }) {
@@ -39,8 +41,10 @@ export default function Report({ id, initialView }: { id: string; initialView: V
   const [flash, setFlash] = useState<string | null>(null);
 
   // localStorage доступен только после монтирования
-  // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => setS(getSession(id)), [id]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setS(getSession(id));
+  }, [id]);
 
   if (s === undefined) return <main className="p-10 text-muted">Загружаю отчёт…</main>;
   if (s === null)
@@ -69,11 +73,11 @@ export default function Report({ id, initialView }: { id: string; initialView: V
     setS(next);
   }
 
-  const criterionCard = (c: Criterion, v: Verdict | undefined, evidenceTurns: Turn[], counterTurns: Turn[]) => (
+  const criterionCard = (c: Criterion, v: Verdict | undefined, evidenceTurns: Turn[], counterTurns: Turn[], inTransfer = false) => (
     <li key={c.id} className="rounded-lg border border-line bg-card p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <p className="font-bold leading-snug">{c.text}</p>
-        <StatusMark status={v?.status ?? "missing"} view={view} />
+        <StatusMark status={v?.status ?? "missing"} view={view} inTransfer={inTransfer} />
       </div>
       {evidenceTurns.length > 0 && (
         <div className="mt-3 space-y-2">
@@ -180,7 +184,7 @@ export default function Report({ id, initialView }: { id: string; initialView: V
               <ul className="mt-3 space-y-3">
                 {lesson.transfer.explanationCriteria.map((c) => {
                   const v = t.verdicts[c.id];
-                  return criterionCard(c, v, [], []);
+                  return criterionCard(c, v, [], [], true);
                 })}
               </ul>
             </section>

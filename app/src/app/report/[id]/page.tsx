@@ -5,3 +5,6 @@ export default async function ReportPage({ params, searchParams }: PageProps<"/r
   const sp = await searchParams;
   return <Report id={id} initialView={sp.view === "student" ? "student" : "teacher"} />;
 }
+
+// Страница зависит от параметров запроса — рендерится на каждый запрос.
+export const instant = false;

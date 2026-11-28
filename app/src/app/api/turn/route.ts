@@ -3,7 +3,6 @@ import { getLesson } from "@/lib/content";
 import { getProvider } from "@/lib/llm/gemini";
 import { runTurn } from "@/lib/engine/orchestrate";
 
-export const runtime = "nodejs";
 
 const TurnSchema = z.object({ id: z.string().regex(/^t\d+$/), role: z.enum(["novice", "student"]), text: z.string().max(2000) });
 const VerdictSchema = z.object({

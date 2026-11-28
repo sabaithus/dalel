@@ -31,7 +31,9 @@ export default function StudentFlow({ lesson, mode }: { lesson: Lesson; mode: Ai
   const [explanation, setExplanation] = useState("");
   const endRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }), [dialog.turns.length, busy]);
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [dialog.turns.length, busy]);
 
   async function send() {
     const text = draft.trim();
@@ -153,7 +155,7 @@ export default function StudentFlow({ lesson, mode }: { lesson: Lesson; mode: Ai
                 rows={3}
                 maxLength={1500}
                 disabled={busy}
-                placeholder={`Объясни ${lesson.novice.name}, в чём он ошибается и почему`}
+                placeholder="Объясни, в чём он ошибается и почему"
                 className="w-full rounded-md border border-line bg-card px-3 py-2 leading-relaxed"
                 aria-label="Твоя реплика"
               />

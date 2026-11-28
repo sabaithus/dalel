@@ -11,3 +11,6 @@ export default async function StudentPage({ params, searchParams }: PageProps<"/
   const mode = m === "self" || m === "limited" || m === "allowed" ? m : "self";
   return <StudentFlow lesson={lesson} mode={mode} />;
 }
+
+// Страница зависит от параметров запроса — рендерится на каждый запрос.
+export const instant = false;

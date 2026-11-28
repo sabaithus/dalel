@@ -3,7 +3,6 @@ import { getLesson } from "@/lib/content";
 import { getProvider } from "@/lib/llm/gemini";
 import { runTransfer } from "@/lib/engine/orchestrate";
 
-export const runtime = "nodejs";
 
 const Body = z.object({
   lessonId: z.string(),

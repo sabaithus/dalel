@@ -3,7 +3,11 @@ import { z } from "zod";
 export const StatusSchema = z.enum(["met", "partial", "missing"]);
 export type Status = z.infer<typeof StatusSchema>;
 
-const CriterionSchema = z.object({ id: z.string().min(1), text: z.string().min(1) });
+const CriterionSchema = z.object({
+  id: z.string().min(1),
+  text: z.string().min(1), // видят студент и преподаватель
+  rubric: z.string().optional(), // уточнения границ met/partial/missing — только для модели
+});
 export type Criterion = z.infer<typeof CriterionSchema>;
 
 const MoveSchema = z.object({
