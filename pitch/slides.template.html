@@ -60,10 +60,10 @@
       </div>
       <div class="cover-meta">
         <div class="cover-meta-label">Ссылка на прототип</div>
-        <div class="cover-meta-value mono">{{prototype.url}}</div>
+        <div class="cover-meta-value mono"><a href="{{prototype.url}}" style="color: #5EEAD4; text-decoration: underline;">{{prototype.url}}</a></div>
       </div>
       <div class="cover-meta">
-        <div class="cover-meta-label">Участник (индивидуально)</div>
+        <div class="cover-meta-label">Команда / Участник</div>
         <div class="cover-meta-value">{{participant.fullName}}</div>
       </div>
     </div>
@@ -578,7 +578,7 @@
             <h3 class="card-title" style="margin-bottom: 6px; font-size: 18px;">Инженерная проверка (до полевого пилота)</h3>
             <ul class="list-clean" style="font-size: 14px; gap: 5px;">
               <li><strong>42 автотеста ядра (<span class="mono">vitest</span>):</strong> ответы, ID, <span class="mono">counterEvidence</span>, <span class="mono">scrub.ts</span>.</li>
-              <li><strong>14 из 15 эталонных диалогов</strong> на живой модели (<span class="mono">gemini-3.6-flash</span>).</li>
+              <li><strong>15 из 15 эталонных сценариев</strong> (диалоги + объяснения переноса) на живой модели (<span class="mono">gemini-3.6-flash</span>).</li>
               <li><strong>Закрытая уязвимость:</strong> пойман перефраз-подсказка (<em>«броски не связаны?»</em>) — закрыто запретом вопросов-гипотез и расширением <span class="mono">forbidden</span>.</li>
             </ul>
           </div>
@@ -592,7 +592,7 @@
 
           <div class="card" style="padding: 14px 20px; background: #F8FAFC;">
             <p class="text-sm" style="line-height: 1.42;">
-              <strong>Стадия: {{prototype.stage}}</strong> · <span class="mono">{{prototype.url}}</span><br />
+              <strong>Стадия: {{prototype.stage}}</strong> · <a href="{{prototype.url}}" class="mono" style="color: #1D4ED8; text-decoration: underline;">{{prototype.url}}</a> <span class="mono" style="color: #64748B;">(/s/gamblers-fallacy, /teacher)</span><br />
               <strong>План после отбора:</strong> полевые пробы со студентами → казахский язык → серверная БД.
             </p>
           </div>
@@ -664,7 +664,7 @@
         <div style="font-size: 18px; font-weight: 600;">
           Дәлел — не ловит с помощью ИИ, а помогает ученику доказать своё понимание.
         </div>
-        <div class="mono" style="font-size: 15px; color: #5EEAD4;">{{prototype.url}}</div>
+        <div class="mono" style="font-size: 15px;"><a href="{{prototype.url}}" style="color: #5EEAD4; text-decoration: underline;">{{prototype.url}}</a></div>
       </div>
     </div>
 

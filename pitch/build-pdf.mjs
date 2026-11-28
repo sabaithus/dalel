@@ -81,7 +81,7 @@ function getByPath(obj, dotPath) {
 
 let html = template.replace(/\{\{\s*STYLES\s*\}\}/, () => styles);
 
-html = html.replace(/\{\{SCREENSHOT:(\w+)\}\}/g, (_, key) => {
+html = html.replace(/\{\{\s*SCREENSHOT:(\w+)\s*\}\}/g, (_, key) => {
   const rel = config.screenshots?.[key];
   if (rel) {
     const abs = path.join(__dirname, rel);
@@ -95,7 +95,7 @@ html = html.replace(/\{\{SCREENSHOT:(\w+)\}\}/g, (_, key) => {
   return WIREFRAMES[key] ?? `<div class="wireframe"><div class="wf-note">[Скриншот ${key}]</div></div>`;
 });
 
-html = html.replace(/\{\{([a-zA-Z0-9_.]+)\}\}/g, (full, key) => {
+html = html.replace(/\{\{\s*([a-zA-Z0-9_.]+)\s*\}\}/g, (full, key) => {
   const val = getByPath(config, key);
   return val !== undefined ? String(val) : full;
 });

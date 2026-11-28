@@ -679,11 +679,11 @@ body {
       </div>
       <div class="cover-meta">
         <div class="cover-meta-label">Ссылка на прототип</div>
-        <div class="cover-meta-value mono">[Публичная ссылка Vercel — вставляется после деплоя 29.11]</div>
+        <div class="cover-meta-value mono"><a href="https://dalel-umber.vercel.app" style="color: #5EEAD4; text-decoration: underline;">https://dalel-umber.vercel.app</a></div>
       </div>
       <div class="cover-meta">
-        <div class="cover-meta-label">Участник (индивидуально)</div>
-        <div class="cover-meta-value">[ФИО участника — заполнить перед подачей]</div>
+        <div class="cover-meta-label">Команда / Участник</div>
+        <div class="cover-meta-value">LSJ, индивидуальный участник</div>
       </div>
     </div>
   </section>
@@ -1189,7 +1189,7 @@ body {
             <h3 class="card-title" style="margin-bottom: 6px; font-size: 18px;">Стек и LLM-слой</h3>
             <p class="text-sm" style="line-height: 1.45; color: #334155;">
               <strong>Web:</strong> Next.js (App Router, TypeScript), Tailwind CSS, Vercel.<br />
-              <strong>LLM:</strong> <span class="mono">@google/genai</span> — gemini-3.6-flash (резерв: 3.5-flash / 3.5-flash-lite, ротация 5 ключей AI Studio) за интерфейсом <span class="mono">LLMProvider</span> + <span class="mono">zod</span>.
+              <strong>LLM:</strong> <span class="mono">@google/genai</span> — цепочка gemini-3.6-flash → 3.5-flash → 3.5-flash-lite → 3.1-flash-lite (ротация пула ключей AI Studio) за интерфейсом <span class="mono">LLMProvider</span> + <span class="mono">zod</span>.
             </p>
           </div>
 
@@ -1197,7 +1197,7 @@ body {
             <h3 class="card-title" style="margin-bottom: 6px; font-size: 18px;">Инженерная проверка (до полевого пилота)</h3>
             <ul class="list-clean" style="font-size: 14px; gap: 5px;">
               <li><strong>42 автотеста ядра (<span class="mono">vitest</span>):</strong> ответы, ID, <span class="mono">counterEvidence</span>, <span class="mono">scrub.ts</span>.</li>
-              <li><strong>14 из 15 эталонных диалогов</strong> на живой модели (<span class="mono">gemini-3.6-flash</span>).</li>
+              <li><strong>15 из 15 эталонных сценариев</strong> (диалоги + объяснения переноса) на живой модели (<span class="mono">gemini-3.6-flash</span>).</li>
               <li><strong>Закрытая уязвимость:</strong> пойман перефраз-подсказка (<em>«броски не связаны?»</em>) — закрыто запретом вопросов-гипотез и расширением <span class="mono">forbidden</span>.</li>
             </ul>
           </div>
@@ -1211,7 +1211,7 @@ body {
 
           <div class="card" style="padding: 14px 20px; background: #F8FAFC;">
             <p class="text-sm" style="line-height: 1.42;">
-              <strong>Стадия: Работающий прототип (v1)</strong> · <span class="mono">[Публичная ссылка Vercel — вставляется после деплоя 29.11]</span><br />
+              <strong>Стадия: Работающий прототип (v1)</strong> · <a href="https://dalel-umber.vercel.app" class="mono" style="color: #1D4ED8; text-decoration: underline;">https://dalel-umber.vercel.app</a> <span class="mono" style="color: #64748B;">(/s/gamblers-fallacy, /teacher)</span><br />
               <strong>План после отбора:</strong> полевые пробы со студентами → казахский язык → серверная БД.
             </p>
           </div>
@@ -1248,10 +1248,10 @@ body {
         <div class="card">
           <span class="pill pill--blue" style="align-self: flex-start; margin-bottom: 12px;">Состав команды и роли (п.
             4.3 и 5.3)</span>
-          <h3 class="card-title">[ФИО участника — заполнить перед подачей]</h3>
+          <h3 class="card-title">LSJ, индивидуальный участник</h3>
           <p class="text-md" style="margin-bottom: 14px;">
-            <strong>Категория: ВУЗ · Индивидуальный участник (капитан проекта)</strong><br />
-            <span style="color: #475569;">[Вуз, курс, город — заполнить перед подачей]</span>
+            <strong>Команда LSJ · Индивидуальный участник</strong><br />
+            <span style="color: #475569;">Категория: ВУЗ · Капитан проекта (индивидуальное участие)</span>
           </p>
           <ul class="list-clean">
             <li><strong>Продуктовое решение и границы v1:</strong> фокус на Теме 6 и Стандарте РК № 283-НҚ.</li>
@@ -1283,7 +1283,7 @@ body {
         <div style="font-size: 18px; font-weight: 600;">
           Дәлел — не ловит с помощью ИИ, а помогает ученику доказать своё понимание.
         </div>
-        <div class="mono" style="font-size: 15px; color: #5EEAD4;">[Публичная ссылка Vercel — вставляется после деплоя 29.11]</div>
+        <div class="mono" style="font-size: 15px;"><a href="https://dalel-umber.vercel.app" style="color: #5EEAD4; text-decoration: underline;">https://dalel-umber.vercel.app</a></div>
       </div>
     </div>
 
