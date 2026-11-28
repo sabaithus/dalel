@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { Onest, Unbounded } from "next/font/google";
+import { Montserrat, Onest } from "next/font/google";
 import "./globals.css";
 
-const display = Unbounded({ variable: "--font-display", subsets: ["latin", "cyrillic", "cyrillic-ext"], weight: ["500", "700"] });
+// Montserrat: полный набор казахских букв (Ә Қ Ү Ұ Ң Ө Һ І) в одном стиле с кириллицей — у Unbounded их нет
+const display = Montserrat({ variable: "--font-display", subsets: ["latin", "cyrillic", "cyrillic-ext"], weight: ["700", "800"] });
 const text = Onest({ variable: "--font-text", subsets: ["latin", "cyrillic", "cyrillic-ext"], weight: ["400", "600"] });
 
 export const metadata: Metadata = {

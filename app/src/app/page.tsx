@@ -30,10 +30,10 @@ export default function Home() {
             Потом ты решаешь новую задачу сам. Преподаватель видит твои собственные слова — а не вердикт детектора.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href={`/s/${first.id}`} className="bg-ink px-7 py-4 text-lg font-semibold text-snow transition-colors hover:bg-sky-deep">
+            <Link href={`/s/${first.id}`} className="rounded-full bg-ink px-7 py-4 text-lg font-semibold text-snow transition-colors hover:bg-sky-deep">
               Объяснить Боте
             </Link>
-            <a href="#how" className="border-2 border-ink px-7 py-4 text-lg font-semibold transition-colors hover:bg-white">
+            <a href="#how" className="rounded-full border-2 border-ink px-7 py-4 text-lg font-semibold transition-colors hover:bg-white">
               Как это устроено
             </a>
           </div>
@@ -44,8 +44,8 @@ export default function Home() {
           className="group relative flex min-h-[420px] flex-col overflow-hidden rounded-[32px] bg-sky p-6 text-white sm:p-8"
           aria-label={`Начать урок «${first.title}»`}
         >
-          <div className="bg-white p-5 text-ink">
-            <p className="font-display text-xl leading-snug sm:text-2xl">{first.novice.opening}</p>
+          <div className="rounded-[22px] rounded-bl-md bg-white p-5 text-ink">
+            <p className="text-xl font-semibold leading-snug sm:text-2xl">{first.novice.opening}</p>
           </div>
           <div className="mx-auto mt-4 h-56 w-56 transition-transform duration-300 group-hover:-rotate-3 sm:h-72 sm:w-72">
             <Bota mood="confident" />
