@@ -4,6 +4,7 @@ import { getLesson } from "@/lib/content";
 import { runTransfer } from "@/lib/engine/orchestrate";
 import { getSecret, reportPayload, sign, statePayload, verify } from "@/lib/integrity";
 import { getProvider } from "@/lib/llm/gemini";
+import { checkBudget, clientIp } from "@/lib/ratelimit";
 
 const Body = z.object({
   lessonId: z.string(),
@@ -20,6 +21,9 @@ export async function POST(req: Request) {
   const { lessonId, state, token, followUps, inputs, explanation } = parsed.data;
   const lesson = getLesson(lessonId);
   if (!lesson) return Response.json({ error: "Урок не найден" }, { status: 404 });
+
+  const limited = checkBudget(clientIp(req));
+  if (limited) return Response.json({ error: limited }, { status: 429 });
 
   const secret = getSecret();
   if (!verify(statePayload(lessonId, state), token, secret) || !state.closed)

@@ -5,6 +5,7 @@ import { runTurn } from "@/lib/engine/orchestrate";
 import { startDialog } from "@/lib/engine/session";
 import { canonical, getSecret, sign, statePayload, verify } from "@/lib/integrity";
 import { getProvider } from "@/lib/llm/gemini";
+import { checkBudget, clientIp } from "@/lib/ratelimit";
 
 const Body = z.object({
   lessonId: z.string(),
@@ -22,6 +23,9 @@ export async function POST(req: Request) {
   if (!lesson) return Response.json({ error: "Урок не найден" }, { status: 404 });
 
   // Состояние принимается только подписанным сервером — или точно стартовым (SPEC §9.1)
+  const limited = checkBudget(clientIp(req));
+  if (limited) return Response.json({ error: limited }, { status: 429 });
+
   const secret = getSecret();
   const authentic = token
     ? verify(statePayload(lessonId, state), token, secret)

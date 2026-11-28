@@ -52,6 +52,7 @@ export class GeminiProvider implements LLMProvider {
               responseMimeType: "application/json",
               responseJsonSchema: req.schema,
               temperature: req.temperature ?? 0.2,
+              maxOutputTokens: 2048, // потолок стоимости одного запроса (вкл. «размышления» модели)
               thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
             },
           });
