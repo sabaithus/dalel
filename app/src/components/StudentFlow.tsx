@@ -38,6 +38,7 @@ export default function StudentFlow({ lesson, mode }: { lesson: Lesson; mode: Ai
   const [inputs, setInputs] = useState<Record<string, string>>({});
   const [explanation, setExplanation] = useState("");
   const [alias, setAlias] = useState("");
+  const [token, setToken] = useState<string | undefined>(undefined); // подпись сервера на текущее состояние
   const endRef = useRef<HTMLLIElement>(null);
 
   useEffect(() => {
@@ -55,8 +56,9 @@ export default function StudentFlow({ lesson, mode }: { lesson: Lesson; mode: Ai
     setBusy(true);
     setError(null);
     try {
-      const r = await post<TurnResult>("/api/turn", { lessonId: lesson.id, state: dialog, text });
+      const r = await post<TurnResult & { token: string }>("/api/turn", { lessonId: lesson.id, state: dialog, token, text });
       setDialog(r.state);
+      setToken(r.token);
       setFollowUps((f) => ({ ...f, ...Object.fromEntries(Object.entries(r.followUps).filter(([, v]) => v)) }));
       setSent(r.trace.sentToModel);
       setDraft("");
@@ -72,7 +74,14 @@ export default function StudentFlow({ lesson, mode }: { lesson: Lesson; mode: Ai
     setBusy(true);
     setError(null);
     try {
-      const t = await post<TransferResult>("/api/transfer", { lessonId: lesson.id, inputs, explanation });
+      const r = await post<{ transfer: TransferResult; followUps: Record<string, string>; reportToken: string }>("/api/transfer", {
+        lessonId: lesson.id,
+        state: dialog,
+        token,
+        followUps,
+        inputs,
+        explanation,
+      });
       const id = newId();
       saveSession({
         id,
@@ -81,8 +90,9 @@ export default function StudentFlow({ lesson, mode }: { lesson: Lesson; mode: Ai
         alias: alias.trim() || "Без имени",
         createdAt: new Date().toISOString(),
         dialog,
-        followUps: { ...followUps, ...t.followUps },
-        transfer: t,
+        followUps: r.followUps,
+        transfer: r.transfer,
+        reportToken: r.reportToken,
         teacher: {},
       });
       router.push(`/report/${id}?view=student`);

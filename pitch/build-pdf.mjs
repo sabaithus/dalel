@@ -79,7 +79,36 @@ function getByPath(obj, dotPath) {
   return dotPath.split(".").reduce((acc, k) => (acc ? acc[k] : undefined), obj);
 }
 
+const botaDir = path.resolve(__dirname, "..", "app", "public", "bota");
+
+const BOTA_SVG_FALLBACK = `<svg viewBox="0 0 220 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Бота">
+  <rect x="52" y="150" width="16" height="44" rx="6" fill="#E3A53B" stroke="#121417" stroke-width="5"/>
+  <rect x="78" y="150" width="16" height="44" rx="6" fill="#E3A53B" stroke="#121417" stroke-width="5"/>
+  <rect x="118" y="150" width="16" height="44" rx="6" fill="#E3A53B" stroke="#121417" stroke-width="5"/>
+  <rect x="144" y="150" width="16" height="44" rx="6" fill="#E3A53B" stroke="#121417" stroke-width="5"/>
+  <ellipse cx="96" cy="104" rx="30" ry="26" fill="#E3A53B" stroke="#121417" stroke-width="5"/>
+  <ellipse cx="100" cy="138" rx="66" ry="34" fill="#E3A53B" stroke="#121417" stroke-width="5"/>
+  <path d="M150 128 L146 84 L172 84 L170 128 Z" fill="#E3A53B" stroke="#121417" stroke-width="5" stroke-linejoin="round"/>
+  <ellipse cx="138" cy="38" rx="7" ry="12" fill="#E3A53B" stroke="#121417" stroke-width="5"/>
+  <ellipse cx="178" cy="38" rx="7" ry="12" fill="#E3A53B" stroke="#121417" stroke-width="5"/>
+  <circle cx="156" cy="64" r="32" fill="#E3A53B" stroke="#121417" stroke-width="5"/>
+  <ellipse cx="166" cy="82" rx="20" ry="14" fill="#F6DDB0" stroke="#121417" stroke-width="5"/>
+  <path d="M138 60 q6 -5 12 0" stroke="#121417" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M158 58 q6 -5 12 0" stroke="#121417" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M160 86 q8 4 14 -2" stroke="#121417" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M36 128 q-12 6 -8 22" stroke="#121417" stroke-width="5" fill="none" stroke-linecap="round"/>
+</svg>`;
+
 let html = template.replace(/\{\{\s*STYLES\s*\}\}/, () => styles);
+
+html = html.replace(/\{\{\s*BOTA:(\w+)\s*\}\}/g, (_, mood) => {
+  const imgPath = path.join(botaDir, `${mood}.png`);
+  if (fs.existsSync(imgPath)) {
+    const b64 = fs.readFileSync(imgPath).toString("base64");
+    return `<img src="data:image/png;base64,${b64}" alt="Бота — ${mood}" />`;
+  }
+  return BOTA_SVG_FALLBACK;
+});
 
 html = html.replace(/\{\{\s*SCREENSHOT:(\w+)\s*\}\}/g, (_, key) => {
   const rel = config.screenshots?.[key];
@@ -126,6 +155,7 @@ execFileSync(
     "--disable-gpu",
     "--no-sandbox",
     "--no-pdf-header-footer",
+    "--virtual-time-budget=3000",
     `--print-to-pdf=${pdfOut}`,
     fileUrl,
   ],

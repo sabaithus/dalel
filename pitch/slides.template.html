@@ -4,25 +4,56 @@
 <head>
   <meta charset="UTF-8" />
   <title>{{projectTitleDisplay}} — Презентация (ITFest 2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet" />
   <style>{{STYLES}}</style>
 </head>
 
 <body>
 
-  <!-- СЛАЙД 1: ТИТУЛЬНЫЙ ПЛАКАТ -->
+  <!-- СЛАЙД 1: ТИТУЛ СО СЦЕНОЙ БОТЫ -->
   <section class="slide">
-    <div class="cover-wrap">
-      <h1 class="cover-mark">{{projectTitleDisplay}}<span>(каз. «доказательство»)</span></h1>
-      <p class="cover-lead">
-        Студент доказывает понимание, обучая заблуждающегося ИИ-новичка и решая новую задачу без подсказок.
-      </p>
+    <div class="cover-grid">
+      <div class="bota-stage">
+        <div class="bota-speech">
+          «У честной монеты пять раз подряд выпал орёл. Теперь ведь решка вероятнее, да?»
+        </div>
+        <div class="bota-figure">
+          {{BOTA:confident}}
+        </div>
+        <div>
+          <div class="conf-row">
+            <span>Бота · упрямый новичок</span>
+            <span>уверен на 90%</span>
+          </div>
+          <div class="conf-bar"><div class="conf-fill" style="width: 90%;"></div></div>
+        </div>
+      </div>
+
+      <div class="cover-right">
+        <h1 class="cover-mark">{{projectTitleDisplay}}</h1>
+        <p class="cover-sub">(каз. «доказательство») · Научи Боту и докажи, что понял сам</p>
+        <p class="cover-lead">
+          Студент объясняет тему упрямому верблюжонку Боте, а затем сам решает новую задачу без подсказок.
+        </p>
+
+        <div class="ent-row">
+          <div class="ent-dots" aria-hidden="true">
+            <span class="ent-dot ent-dot--filled"></span>
+            <span class="ent-dot ent-dot--sky"></span>
+            <span class="ent-dot"></span>
+          </div>
+          <span>Каждое доказательство в отчёте проверено кодом по ID реплики</span>
+        </div>
+      </div>
     </div>
 
     <div class="cover-bar">
       <div><strong>Секция и тема</strong>ITFest 2026 · AITU · Тема 6: Этичное оценивание</div>
       <div><strong>Команда</strong>{{participant.fullName}} (ВУЗ)</div>
       <div><strong>Стадия</strong>{{prototype.stage}}</div>
-      <div><strong>Прототип</strong><a href="{{prototype.url}}" class="mono" style="color: var(--accent);">{{prototype.url}}</a></div>
+      <div><strong>Прототип</strong><a href="{{prototype.url}}" class="mono" style="color: var(--sky-deep);">{{prototype.url}}</a></div>
     </div>
   </section>
 
@@ -36,12 +67,12 @@
     <div class="slide-main">
       <div class="metrics-split">
         <div>
-          <div class="metric-num metric-num--warn">97,8%</div>
+          <div class="metric-num metric-num--clash">97,8%</div>
           <p class="metric-copy">эссе неносителей языка ошибочно помечены хотя бы одним ИИ-детектором.</p>
           <div class="metric-src">Liang et al., 2023 · Patterns</div>
         </div>
         <div>
-          <div class="metric-num metric-num--accent">−17%</div>
+          <div class="metric-num metric-num--sky">−17%</div>
           <p class="metric-copy">на экзамене после свободного GPT; режим подсказок без ответов в основном снял этот вред.</p>
           <div class="metric-src">Bastani et al., 2025 · PNAS</div>
         </div>
@@ -70,7 +101,7 @@
         <div class="col-rule">
           <h3 class="col-h">Аудитория</h3>
           <p class="prose-lg">
-            <strong>Фокус v1 (ВУЗ):</strong> первокурсники и преподаватели вводных курсов (теория вероятностей, статистика, ООД).
+            <strong>Фокус v1 (ВУЗ):</strong> первокурсники и преподаватели вводных курсов (вероятность, статистика, ООД).
           </p>
           <p class="prose-md">
             <strong>Масштабирование:</strong> школы 10–11 классов по Стандарту № 283-НҚ — выбор режима работы с ИИ и защита персональных данных встроены.
@@ -82,7 +113,7 @@
             Дәлел <strong>не ищет ИИ-текст</strong>, <strong>не определяет авторство</strong> и <strong>не ставит оценку</strong>.
           </p>
           <p class="prose-md">
-            Студент спокойно объясняет тему младшему персонажу и видит свою карту понимания без карательного вердикта.
+            Студент спокойно учит младшего персонажа и видит свой лист доказательств — как бланк ЕНТ без карательного вердикта.
           </p>
         </div>
       </div>
@@ -104,7 +135,7 @@
     <div class="slide-main">
       <div class="phase-split">
         <div class="phase-box">
-          <h3 class="col-h">1. Диалог с 8-классником Ботой (до 3 ходов)</h3>
+          <h3 class="col-h">1. Диалог с Ботой (до 3 ходов)</h3>
           <p class="prose-lg">
             После 5 орлов Бота ждёт решку. Эффект протеже заставляет студента объяснить причину, а не повторить шаблон.
           </p>
@@ -112,7 +143,7 @@
             Голый лозунг «прошлое не влияет» даёт лишь частичный зачёт (Chase et al., 2009).
           </p>
         </div>
-        <div class="phase-box phase-box--accent">
+        <div class="phase-box phase-box--sky">
           <h3 class="col-h">2. Задача переноса без ИИ</h3>
           <p class="prose-md" style="color: var(--ink);">
             В мешке 2 синих и 1 красный шар, вытянут синий:
@@ -174,7 +205,7 @@
   <!-- СЛАЙД 6: ВОДОРАЗДЕЛ КОД / LLM -->
   <section class="slide">
     <header class="slide-top">
-      <h2 class="slide-h">Ходами новичка управляет детерминированный код, а не настроение нейросети</h2>
+      <h2 class="slide-h">Ходами и состоянием Боты управляет код, а не настроение нейросети</h2>
       <span class="slide-idx">06 / 10</span>
     </header>
 
@@ -188,15 +219,20 @@
         </thead>
         <tbody>
           <tr>
-            <td>Хранит статусы критериев (монотонность) и выбирает следующий педагогический ход (<span class="mono">selectMove</span>).</td>
+            <td>Хранит статусы критериев, двигает состояние Боты и выбирает ход (<span class="mono">selectMove</span>).</td>
             <td>Сопоставляет свободную реплику студента с критериями и возвращает ID реплики.</td>
           </tr>
           <tr>
-            <td>Блокирует слова-подсказки (<span class="mono">findForbidden</span>), закрывает диалог за 3 хода и проверяет дроби/проценты (<span class="mono">±0.01</span>).</td>
+            <td>Блокирует слова-подсказки (<span class="mono">findForbidden</span>), закрывает диалог за 3 хода и проверяет числа (<span class="mono">±0.01</span>).</td>
             <td>Озвучивает вопрос Боты в образе и предлагает преподавателю, что уточнить устно.</td>
           </tr>
         </tbody>
       </table>
+
+      <div class="mood-strip">
+        <span><strong>Состояние Боты вычисляет код:</strong> <span class="mono">confident → puzzled → thinking → aha</span></span>
+        <span>Уверенность = <span class="mono">90% − доказано × 80%</span></span>
+      </div>
     </div>
 
     <footer class="slide-foot">
@@ -220,7 +256,7 @@
             <div class="callout-n">01 · Проверка ID</div>
             <p class="callout-t">Без реального ID реплики студента статус сбрасывается.</p>
           </div>
-          <div class="callout">
+          <div class="callout callout--clash">
             <div class="callout-n">02 · Противоречия</div>
             <p class="callout-t">Отказ от верной мысли копится рядом («Позже студент сказал иначе»).</p>
           </div>
@@ -343,10 +379,10 @@
             <strong>{{participant.fullName}}</strong> · {{participant.organization}}
           </p>
           <p class="prose-md" style="color: var(--ink);">
-            <strong>Генеративный ИИ в проекте:</strong> Claude Code (код и архитектура), ChatGPT / Codex (контент и эталоны), Gemini / Antigravity (презентация и QA), Gemini API (модель внутри продукта).
+            <strong>Генеративный ИИ в проекте:</strong> Claude Code (код и архитектура), ChatGPT / Codex (контент и эталоны), Gemini / Antigravity (презентация и QA), Gemini API (модель внутри продукта), <strong>персонаж: Gemini, правки — человек</strong>.
           </p>
           <p class="prose-md">
-            Прототип: <a href="{{prototype.url}}" class="mono" style="color: var(--accent);">{{prototype.url}}</a>
+            Прототип: <a href="{{prototype.url}}" class="mono" style="color: var(--sky-deep);">{{prototype.url}}</a>
           </p>
         </div>
 

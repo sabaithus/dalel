@@ -41,6 +41,24 @@ export default function Report({ id, initialView }: { id: string; initialView: V
   const [view, setView] = useState<View>(initialView);
   const [flash, setFlash] = useState<string | null>(null);
   const [aiView, setAiView] = useState(false);
+  const [authentic, setAuthentic] = useState<"checking" | "valid" | "invalid" | "unsigned">("checking");
+
+  useEffect(() => {
+    if (!s) return;
+    if (!s.reportToken || !s.transfer) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- отчёт до появления подписей
+      setAuthentic("unsigned");
+      return;
+    }
+    fetch("/api/verify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ lessonId: s.lessonId, dialog: s.dialog, transfer: s.transfer, followUps: s.followUps, reportToken: s.reportToken }),
+    })
+      .then((r) => r.json())
+      .then((j) => setAuthentic(j.valid ? "valid" : "invalid"))
+      .catch(() => setAuthentic("unsigned"));
+  }, [s]);
 
   // localStorage доступен только после монтирования
   useEffect(() => {
@@ -126,6 +144,17 @@ export default function Report({ id, initialView }: { id: string; initialView: V
           <h1 className="font-serif text-3xl font-bold">{view === "teacher" ? "Отчёт" : "Моя карта понимания"}</h1>
           <p className="mt-1 text-sm text-muted">
             {lesson.title} · {s.alias} · {new Date(s.createdAt).toLocaleString("ru-RU")} · {MODE_LABEL[s.mode]}
+          </p>
+          <p
+            className={`mt-2 inline-block px-3 py-1 text-sm font-semibold ${
+              authentic === "valid" ? "bg-sky-soft text-sky-deep" : authentic === "invalid" ? "bg-clash-soft text-clash" : "text-muted"
+            }`}
+            role="status"
+          >
+            {authentic === "valid" && "Подлинность подтверждена сервером: отчёт не изменялся"}
+            {authentic === "invalid" && "Внимание: отчёт изменён после выдачи — подпись сервера не совпадает"}
+            {authentic === "checking" && "Проверяю подлинность отчёта…"}
+            {authentic === "unsigned" && "Отчёт без подписи сервера (создан до проверки подлинности)"}
           </p>
         </div>
         <div role="tablist" className="flex rounded-md border border-line p-0.5 text-sm">

@@ -1,17 +1,21 @@
 /*
- * Единые дизайн-токены презентации (будут синхронизированы с выбранным макетом сайта).
+ * DESIGN.md — один визуальный язык сайта и презентации Дәлел.
  * Геометрия: строго 16:9 (1536x864 px) под @page { size: 16in 9in; margin: 0; }.
  */
 :root {
-  --bg: #FAF8F4;
-  --surface: #F2EFE8;
-  --ink: #161513;
-  --muted: #5C5850;
-  --line: #D8D2C5;
-  --accent: #0F5C4D;
-  --warn: #A14A0A;
-  --font-display: "Georgia", "Times New Roman", serif;
-  --font-body: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --snow: #F7F8F6;
+  --white: #FFFFFF;
+  --ink: #121417;
+  --sky: #16A3B8;
+  --sky-deep: #0B6676;
+  --sky-soft: #DDF3F6;
+  --camel: #E3A53B;
+  --camel-soft: #F7E6C6;
+  --clash: #E04E2B;
+  --muted: #5D646B;
+  --line: #D9DEDF;
+  --font-display: "Unbounded", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Onest", "Segoe UI", system-ui, sans-serif;
   --font-mono: "Cascadia Code", "Consolas", monospace;
 }
 
@@ -29,7 +33,7 @@ body {
   margin: 0;
   padding: 0;
   width: 1536px;
-  background: var(--bg);
+  background: var(--snow);
   color: var(--ink);
   font-family: var(--font-body);
   -webkit-print-color-adjust: exact;
@@ -43,10 +47,10 @@ body {
 .slide {
   width: 1536px;
   height: 864px;
-  padding: 58px 76px 50px;
+  padding: 54px 72px 46px;
   position: relative;
   overflow: hidden;
-  background: var(--bg);
+  background: var(--snow);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -64,15 +68,15 @@ body {
   justify-content: space-between;
   align-items: baseline;
   gap: 32px;
-  padding-bottom: 18px;
+  padding-bottom: 16px;
   border-bottom: 2px solid var(--ink);
 }
 
 .slide-h {
   font-family: var(--font-display);
-  font-size: 38px;
+  font-size: 32px;
   font-weight: 700;
-  line-height: 1.16;
+  line-height: 1.22;
   margin: 0;
   max-width: 1260px;
   letter-spacing: -0.015em;
@@ -80,7 +84,7 @@ body {
 
 .slide-idx {
   font-family: var(--font-mono);
-  font-size: 16px;
+  font-size: 15px;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -91,7 +95,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 26px 0 18px;
+  padding: 24px 0 16px;
 }
 
 .slide-foot {
@@ -105,42 +109,139 @@ body {
 }
 
 .slide-foot a {
-  color: var(--accent);
+  color: var(--sky-deep);
   text-decoration: underline;
 }
 
-/* Слайд 1 — Плакат */
-.cover-wrap {
+/* Слайд 1 — Титул со сценой Боты */
+.cover-grid {
   flex: 1;
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 54px;
+  align-items: center;
+  min-height: 0;
+}
+
+.bota-stage {
+  background: var(--sky);
+  border-radius: 28px;
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  max-height: 640px;
+  color: var(--white);
+}
+
+.bota-speech {
+  background: var(--white);
+  color: var(--ink);
+  padding: 18px 22px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.38;
+  border: 2px solid var(--ink);
+}
+
+.bota-figure {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0;
+}
+
+.bota-figure img,
+.bota-figure svg {
+  max-height: 330px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.conf-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.conf-bar {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.conf-fill {
+  height: 100%;
+  background: var(--camel);
+}
+
+.cover-right {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  max-width: 1180px;
 }
 
 .cover-mark {
   font-family: var(--font-display);
-  font-size: 112px;
+  font-size: 92px;
   font-weight: 700;
   line-height: 0.98;
-  margin: 0 0 22px;
+  margin: 0 0 18px;
   letter-spacing: -0.025em;
 }
 
-.cover-mark span {
-  font-family: var(--font-body);
-  font-size: 26px;
-  font-weight: 400;
+.cover-sub {
+  font-size: 20px;
   color: var(--muted);
-  margin-left: 18px;
+  margin: 0 0 22px;
+  font-weight: 600;
 }
 
 .cover-lead {
-  font-size: 30px;
-  line-height: 1.36;
-  margin: 0;
+  font-size: 25px;
+  line-height: 1.4;
+  margin: 0 0 28px;
   color: var(--ink);
-  max-width: 980px;
+}
+
+/* Мотив бланка ЕНТ */
+.ent-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-top: 18px;
+  border-top: 2px solid var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ent-dots {
+  display: flex;
+  gap: 10px;
+}
+
+.ent-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  display: inline-block;
+}
+
+.ent-dot--filled {
+  background: var(--ink);
+}
+
+.ent-dot--sky {
+  background: var(--sky);
+  border-color: var(--sky-deep);
 }
 
 .cover-bar {
@@ -148,17 +249,17 @@ body {
   grid-template-columns: repeat(4, auto);
   justify-content: space-between;
   gap: 24px;
-  padding-top: 20px;
-  border-top: 2px solid var(--ink);
-  font-size: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
 }
 
 .cover-bar strong {
   display: block;
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--muted);
   font-weight: 600;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
 /* Слайд 2 — Гигантские цифры */
@@ -171,38 +272,38 @@ body {
 
 .metric-num {
   font-family: var(--font-display);
-  font-size: 118px;
+  font-size: 106px;
   font-weight: 700;
-  line-height: 0.95;
+  line-height: 0.96;
   margin: 0 0 16px;
   letter-spacing: -0.03em;
 }
 
-.metric-num--accent {
-  color: var(--accent);
+.metric-num--sky {
+  color: var(--sky-deep);
 }
 
-.metric-num--warn {
-  color: var(--warn);
+.metric-num--clash {
+  color: var(--clash);
 }
 
 .metric-copy {
-  font-size: 22px;
+  font-size: 21px;
   line-height: 1.42;
   margin: 0 0 10px;
 }
 
 .metric-src {
-  font-size: 15px;
+  font-size: 14.5px;
   color: var(--muted);
 }
 
 .law-line {
-  margin-top: 38px;
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
-  font-size: 21px;
-  line-height: 1.45;
+  margin-top: 34px;
+  padding-top: 20px;
+  border-top: 2px solid var(--ink);
+  font-size: 20px;
+  line-height: 1.44;
 }
 
 /* Слайд 3 — Асимметрия на линейках */
@@ -222,20 +323,21 @@ body {
 }
 
 .col-h {
-  font-size: 23px;
+  font-family: var(--font-display);
+  font-size: 20px;
   font-weight: 700;
   margin: 0 0 14px;
 }
 
 .prose-lg {
-  font-size: 21px;
-  line-height: 1.5;
+  font-size: 20px;
+  line-height: 1.48;
   margin: 0 0 16px;
 }
 
 .prose-md {
-  font-size: 18px;
-  line-height: 1.5;
+  font-size: 17.5px;
+  line-height: 1.48;
   margin: 0 0 12px;
   color: var(--muted);
 }
@@ -249,32 +351,32 @@ body {
 }
 
 .phase-box {
-  padding: 28px 0;
+  padding: 26px 0;
   border-top: 2px solid var(--line);
   border-bottom: 2px solid var(--line);
 }
 
-.phase-box--accent {
-  border-top-color: var(--accent);
-  border-bottom-color: var(--accent);
+.phase-box--sky {
+  border-top-color: var(--sky);
+  border-bottom-color: var(--sky);
 }
 
 .phase-nums {
   display: flex;
   gap: 44px;
-  margin: 22px 0;
+  margin: 20px 0;
 }
 
 .phase-frac {
-  font-family: var(--font-mono);
-  font-size: 56px;
+  font-family: var(--font-display);
+  font-size: 54px;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--sky-deep);
   line-height: 1;
 }
 
 .phase-lbl {
-  font-size: 16px;
+  font-size: 15.5px;
   color: var(--muted);
   margin-top: 6px;
 }
@@ -290,9 +392,9 @@ body {
 }
 
 .shot-box {
-  border: 1px solid var(--line);
-  background: var(--surface);
-  padding: 12px;
+  border: 2px solid var(--ink);
+  background: var(--white);
+  padding: 10px;
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -315,19 +417,27 @@ body {
 
 .callout {
   padding-left: 18px;
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--sky);
+}
+
+.callout--clash {
+  border-left-color: var(--clash);
 }
 
 .callout-n {
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--sky-deep);
   margin-bottom: 4px;
 }
 
+.callout--clash .callout-n {
+  color: var(--clash);
+}
+
 .callout-t {
-  font-size: 18px;
+  font-size: 17.5px;
   line-height: 1.42;
   margin: 0;
 }
@@ -340,18 +450,31 @@ body {
 
 .ledger th {
   text-align: left;
-  font-size: 22px;
-  padding: 14px 20px 16px 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  padding: 12px 20px 14px 0;
   border-bottom: 2px solid var(--ink);
   width: 50%;
 }
 
 .ledger td {
   vertical-align: top;
-  padding: 20px 28px 20px 0;
+  padding: 18px 28px 18px 0;
   border-bottom: 1px solid var(--line);
-  font-size: 19px;
+  font-size: 18.5px;
   line-height: 1.46;
+}
+
+.mood-strip {
+  margin-top: 22px;
+  padding: 14px 18px;
+  background: var(--sky-soft);
+  border-left: 4px solid var(--sky);
+  font-size: 17px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
 }
 
 /* Слайд 8 — Линейный конвейер */
@@ -359,7 +482,7 @@ body {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 18px;
-  margin-bottom: 34px;
+  margin-bottom: 28px;
 }
 
 .pipe-step {
@@ -368,12 +491,12 @@ body {
 }
 
 .pipe-step--llm {
-  border-top-color: var(--warn);
+  border-top-color: var(--camel);
 }
 
 .pipe-n {
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 13.5px;
   color: var(--muted);
   margin-bottom: 6px;
 }
@@ -386,7 +509,7 @@ body {
 }
 
 .pipe-d {
-  font-size: 16px;
+  font-size: 15.5px;
   line-height: 1.4;
   color: var(--muted);
 }
@@ -403,20 +526,20 @@ body {
 
 .eval-nums {
   display: flex;
-  gap: 48px;
+  gap: 44px;
   margin-bottom: 22px;
 }
 
 .eval-big {
   font-family: var(--font-display);
-  font-size: 84px;
+  font-size: 76px;
   font-weight: 700;
-  line-height: 0.95;
-  color: var(--accent);
+  line-height: 0.96;
+  color: var(--sky-deep);
 }
 
 .eval-cap {
-  font-size: 17px;
+  font-size: 16.5px;
   color: var(--muted);
   margin-top: 8px;
   max-width: 220px;
@@ -429,12 +552,11 @@ body {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  font-size: 16.5px;
+  gap: 13px;
+  font-size: 16px;
   line-height: 1.45;
 }
 
-/* Заглушка при отсутствии скриншота */
 .wireframe {
   flex: 1;
   border: 1px dashed var(--muted);

@@ -18,6 +18,8 @@ export interface SavedSession {
   dialog: DialogState;
   followUps: Record<string, string>;
   transfer: TransferResult | null;
+  /** Подпись сервера на диалог + задачу + подсказки: преподаватель проверяет подлинность. */
+  reportToken?: string;
   /** Решение преподавателя по каждому критерию — финальное слово за человеком. */
   teacher: Record<string, "agree" | "disagree" | undefined>;
 }
