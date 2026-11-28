@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import lessonJson from "../../../content/gamblers-fallacy.json";
+import casesJson from "../../../content/gamblers-fallacy.cases.json";
 import { checkAnswer, parseProbability } from "./answers";
 import { emptyVerdicts, mergeVerdicts, validateAssessment } from "./evidence";
 import { findForbidden, selectMove } from "./moves";
@@ -46,7 +47,7 @@ describe("validateAssessment", () => {
       lesson.criteria,
       transcript,
     );
-    expect(v.C1).toEqual({ status: "met", evidence: ["t2"] });
+    expect(v.C1).toEqual({ status: "met", evidence: ["t2"], counterEvidence: [] });
   });
   it("понижает met без доказательств до missing", () => {
     const v = validateAssessment(
@@ -54,7 +55,7 @@ describe("validateAssessment", () => {
       lesson.criteria,
       transcript,
     );
-    expect(v.C2).toEqual({ status: "missing", evidence: [] });
+    expect(v.C2).toEqual({ status: "missing", evidence: [], counterEvidence: [] });
   });
   it("игнорирует чужие критерии и заполняет отсутствующие как missing", () => {
     const v = validateAssessment(
@@ -69,26 +70,33 @@ describe("validateAssessment", () => {
 
 describe("mergeVerdicts", () => {
   it("не теряет подтверждённое", () => {
-    const prev: Verdicts = { ...emptyVerdicts(lesson.criteria), C1: { status: "met", evidence: ["t2"] } };
-    const next: Verdicts = { ...emptyVerdicts(lesson.criteria), C1: { status: "missing", evidence: [] } };
-    expect(mergeVerdicts(prev, next).C1).toEqual({ status: "met", evidence: ["t2"] });
+    const prev: Verdicts = { ...emptyVerdicts(lesson.criteria), C1: { status: "met", evidence: ["t2"], counterEvidence: [] } };
+    const next: Verdicts = { ...emptyVerdicts(lesson.criteria), C1: { status: "missing", evidence: [], counterEvidence: [] } };
+    expect(mergeVerdicts(prev, next).C1).toEqual({ status: "met", evidence: ["t2"], counterEvidence: [] });
   });
   it("повышает статус и объединяет доказательства при равенстве", () => {
-    const prev: Verdicts = { C1: { status: "partial", evidence: ["t2"] } };
-    expect(mergeVerdicts(prev, { C1: { status: "met", evidence: ["t4"] } }).C1).toEqual({ status: "met", evidence: ["t4"] });
-    expect(mergeVerdicts(prev, { C1: { status: "partial", evidence: ["t4"] } }).C1.evidence).toEqual(["t2", "t4"]);
+    const prev: Verdicts = { C1: { status: "partial", evidence: ["t2"], counterEvidence: [] } };
+    expect(mergeVerdicts(prev, { C1: { status: "met", evidence: ["t4"], counterEvidence: [] } }).C1).toEqual({ status: "met", evidence: ["t4"], counterEvidence: [] });
+    expect(mergeVerdicts(prev, { C1: { status: "partial", evidence: ["t4"], counterEvidence: [] } }).C1.evidence).toEqual(["t2", "t4"]);
+  });
+  it("отказ ученика: статус сохраняется, противоречие копится для учителя", () => {
+    const prev: Verdicts = { C2: { status: "met", evidence: ["t2"], counterEvidence: [] } };
+    const raw = { criteria: [{ id: "C2", status: "missing" as const, evidence: [], counterEvidence: ["t4", "t3", "t2"] }] };
+    const next = validateAssessment(raw, lesson.criteria, transcript);
+    expect(next.C2.counterEvidence).toEqual(["t2", "t4"]);
+    expect(mergeVerdicts(prev, next).C2).toEqual({ status: "met", evidence: ["t2"], counterEvidence: ["t2", "t4"] });
   });
 });
 
 describe("selectMove", () => {
   const v = (met: string[]): Verdicts =>
-    Object.fromEntries(lesson.criteria.map((c) => [c.id, { status: met.includes(c.id) ? "met" : "missing", evidence: [] }]));
+    Object.fromEntries(lesson.criteria.map((c) => [c.id, { status: met.includes(c.id) ? "met" : "missing", evidence: [], counterEvidence: [] }]));
   it("ничего не доказано → спорит примером", () => expect(selectMove(lesson, v([])).id).toBe("push_example"));
   it("C1 без причины → спрашивает почему", () => expect(selectMove(lesson, v(["C1"])).id).toBe("ask_why"));
   it("C1+C2 → соглашается", () => expect(selectMove(lesson, v(["C1", "C2"])).id).toBe("concede"));
   it("partial не считается met", () => {
     const pv = v([]);
-    pv.C1 = { status: "partial", evidence: ["t2"] };
+    pv.C1 = { status: "partial", evidence: ["t2"], counterEvidence: [] };
     expect(selectMove(lesson, pv).id).toBe("push_example");
   });
 });
@@ -138,5 +146,15 @@ describe("scrub", () => {
   });
   it("не трогает обычный ответ с дробями", () => {
     expect(scrub("вероятность 2/3, а без возврата 1/2")).toBe("вероятность 2/3, а без возврата 1/2");
+  });
+});
+
+describe("эталонные диалоги Codex (детерминированная часть)", () => {
+  const cases = casesJson as { name: string; studentTurns: string[]; expected: { finalMove: string; criteria: Record<string, "met" | "partial" | "missing"> } }[];
+  it.each(cases.map((c) => [c.name, c] as const))("%s: ожидаемые статусы ведут к ожидаемому ходу", (_n, c) => {
+    const v: Verdicts = Object.fromEntries(
+      Object.entries(c.expected.criteria).map(([id, status]) => [id, { status, evidence: [], counterEvidence: [] }]),
+    );
+    expect(selectMove(lesson, v).id).toBe(c.expected.finalMove);
   });
 });

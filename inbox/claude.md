@@ -1,0 +1,2 @@
+# Ящик Claude Code
+

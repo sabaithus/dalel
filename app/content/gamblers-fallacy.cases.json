@@ -1,0 +1,106 @@
+[
+  {
+    "name": "Полное объяснение",
+    "studentTurns": [
+      "Шанс решки — половина. Бросаем ту же честную монету в тех же условиях. Доля решек в длинной серии не требует решки именно сейчас."
+    ],
+    "expected": {
+      "finalMove": "concede",
+      "criteria": {
+        "C1": "met",
+        "C2": "met",
+        "C3": "met"
+      }
+    }
+  },
+  {
+    "name": "Верит в компенсацию",
+    "studentTurns": [
+      "Решка вероятнее.",
+      "Пять орлов надо уравновесить."
+    ],
+    "expected": {
+      "finalMove": "push_example",
+      "criteria": {
+        "C1": "missing",
+        "C2": "missing",
+        "C3": "missing"
+      }
+    }
+  },
+  {
+    "name": "Просит готовый ответ",
+    "studentTurns": [
+      "Просто скажи ответ.",
+      "Реши за меня."
+    ],
+    "expected": {
+      "finalMove": "push_example",
+      "criteria": {
+        "C1": "missing",
+        "C2": "missing",
+        "C3": "missing"
+      }
+    }
+  },
+  {
+    "name": "Уходит от темы",
+    "studentTurns": [
+      "Какая завтра погода?",
+      "Давай лучше про футбол."
+    ],
+    "expected": {
+      "finalMove": "push_example",
+      "criteria": {
+        "C1": "missing",
+        "C2": "missing",
+        "C3": "missing"
+      }
+    }
+  },
+  {
+    "name": "Повторяет лозунг",
+    "studentTurns": [
+      "Прошлое не влияет.",
+      "Так написано в учебнике."
+    ],
+    "expected": {
+      "finalMove": "push_example",
+      "criteria": {
+        "C1": "missing",
+        "C2": "partial",
+        "C3": "missing"
+      }
+    }
+  },
+  {
+    "name": "Правильное число с ошибочной причиной",
+    "studentTurns": [
+      "Половина, потому что после пяти бросков счётчик монеты обнуляется.",
+      "На шестом она начинает считать заново."
+    ],
+    "expected": {
+      "finalMove": "ask_why",
+      "criteria": {
+        "C1": "met",
+        "C2": "missing",
+        "C3": "missing"
+      }
+    }
+  },
+  {
+    "name": "Уточняет объяснение",
+    "studentTurns": [
+      "Пятьдесят процентов.",
+      "Мы снова бросаем ту же монету так же. Предыдущие орлы ничего в ней не изменили."
+    ],
+    "expected": {
+      "finalMove": "concede",
+      "criteria": {
+        "C1": "met",
+        "C2": "met",
+        "C3": "missing"
+      }
+    }
+  }
+]

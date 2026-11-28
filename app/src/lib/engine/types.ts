@@ -51,14 +51,17 @@ export const RawAssessmentSchema = z.object({
       id: z.string(),
       status: StatusSchema,
       evidence: z.array(z.string()),
+      /** Реплики, где ученик противоречит или отказывается от сказанного. */
+      counterEvidence: z.array(z.string()).default([]),
     }),
   ),
 });
-export type RawAssessment = z.infer<typeof RawAssessmentSchema>;
+export type RawAssessment = z.input<typeof RawAssessmentSchema>;
 
 /** Проверенный кодом результат по одному критерию. */
 export interface Verdict {
   status: Status;
   evidence: string[]; // только ID реальных реплик ученика
+  counterEvidence: string[]; // противоречащие реплики ученика — учитель видит их рядом
 }
 export type Verdicts = Record<string, Verdict>;
