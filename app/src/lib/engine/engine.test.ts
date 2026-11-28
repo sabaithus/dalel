@@ -17,6 +17,28 @@ const transcript: Turn[] = [
   { id: "t4", role: "student", text: "Монета не знает, что было раньше" },
 ];
 
+import { LESSONS } from "../lessons";
+
+describe.each(LESSONS.map((l) => [l.id, l] as const))("урок %s: целостность контента", (_id, l) => {
+  it("шаблоны и реплика открытия без запрещённых подсказок", () => {
+    for (const m of l.moves) expect(findForbidden(m.template, l.forbidden), m.id).toEqual([]);
+    expect(findForbidden(l.novice.opening, l.forbidden)).toEqual([]);
+    if (l.novice.belief) expect(findForbidden(l.novice.belief, l.forbidden)).toEqual([]);
+  });
+  it("последний move — универсальный, ID критериев существуют", () => {
+    const last = l.moves[l.moves.length - 1];
+    expect([...(last.when.met ?? []), ...(last.when.notMet ?? [])]).toEqual([]);
+    const ids = new Set(l.criteria.map((c) => c.id));
+    for (const m of l.moves) for (const id of [...(m.when.met ?? []), ...(m.when.notMet ?? [])]) expect(ids.has(id), `${m.id}:${id}`).toBe(true);
+  });
+  it("ключи ответов разбираются кодом", () => {
+    for (const a of l.transfer.answers) expect(parseProbability(a.key), a.key).not.toBeNull();
+  });
+  it("есть ход concede — диалог может закончиться согласием", () => {
+    expect(l.moves.some((m) => m.id === "concede")).toBe(true);
+  });
+});
+
 describe("контент урока", () => {
   it("проходит схему", () => {
     expect(lesson.id).toBe("gamblers-fallacy");
