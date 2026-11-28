@@ -1,13 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import Bota from "@/components/Bota";
+import EvidenceSheet from "@/components/EvidenceSheet";
+import { MOOD_LABEL, botaConfidence, botaMood } from "@/lib/engine/bota";
 import type { TransferResult, TurnResult } from "@/lib/engine/orchestrate";
 import { MAX_STUDENT_TURNS, startDialog, studentTurnCount, type DialogState } from "@/lib/engine/session";
 import type { Lesson, Turn } from "@/lib/engine/types";
 import { MODE_LABEL, newId, saveSession, type AiMode } from "@/lib/store";
 
-type Phase = "intro" | "dialog" | "transfer";
+type Phase = "dialog" | "transfer";
 
 async function post<T>(url: string, body: unknown, retry = 1): Promise<T> {
   const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -23,8 +27,7 @@ async function post<T>(url: string, body: unknown, retry = 1): Promise<T> {
 
 export default function StudentFlow({ lesson, mode }: { lesson: Lesson; mode: AiMode }) {
   const router = useRouter();
-  const [phase, setPhase] = useState<Phase>("intro");
-  const [alias, setAlias] = useState("");
+  const [phase, setPhase] = useState<Phase>("dialog");
   const [dialog, setDialog] = useState<DialogState>(() => startDialog(lesson));
   const [followUps, setFollowUps] = useState<Record<string, string>>({});
   const [sent, setSent] = useState<Turn[] | null>(null);
@@ -34,11 +37,17 @@ export default function StudentFlow({ lesson, mode }: { lesson: Lesson; mode: Ai
   const [error, setError] = useState<string | null>(null);
   const [inputs, setInputs] = useState<Record<string, string>>({});
   const [explanation, setExplanation] = useState("");
-  const endRef = useRef<HTMLDivElement>(null);
+  const [alias, setAlias] = useState("");
+  const endRef = useRef<HTMLLIElement>(null);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [dialog.turns.length, busy]);
+
+  const mood = botaMood(dialog, busy && phase === "dialog");
+  const confidence = botaConfidence(lesson, dialog);
+  const lastNovice = [...dialog.turns].reverse().find((t) => t.role === "novice");
+  const n = studentTurnCount(dialog.turns);
 
   async function send() {
     const text = draft.trim();
@@ -83,177 +92,200 @@ export default function StudentFlow({ lesson, mode }: { lesson: Lesson; mode: Ai
     }
   }
 
-  const n = studentTurnCount(dialog.turns);
-
   return (
-    <main className="mx-auto w-full max-w-2xl px-5 py-10">
-      <header className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-4">
-        <h1 className="font-serif text-2xl font-bold">{lesson.title}</h1>
-        <span className="text-sm text-muted">Режим задания: {MODE_LABEL[mode]}</span>
+    <main className="mx-auto w-full max-w-7xl px-4 py-4 sm:px-6 lg:py-6">
+      <header className="flex flex-wrap items-center justify-between gap-3 pb-4">
+        <Link href="/" className="font-display text-xl font-bold tracking-tight">
+          Дәлел
+        </Link>
+        <p className="text-sm text-muted">
+          {lesson.title} · {MODE_LABEL[mode]}
+        </p>
       </header>
 
-      {phase === "intro" && (
-        <section className="mt-8 space-y-5 leading-relaxed">
-          <p className="font-serif text-xl">
-            Сейчас ты будешь объяснять тему ИИ-новичку по имени {lesson.novice.name}. Он ошибается. Твоя задача — не
-            дать ему ответ, а помочь ему понять.
-          </p>
-          <ul className="list-disc space-y-2 pl-5">
-            <li>{lesson.novice.name} — это ИИ. Он задаёт вопросы, но сам ответа не подскажет.</li>
-            <li>После разговора будет одна задача, которую ты решаешь сам, без ИИ.</li>
-            <li>Преподаватель увидит твои реплики и ответы. Оценку ставит преподаватель, а не ИИ.</li>
-            <li>
-              Перед отправкой в модель из текста удаляются почта, телефоны, ИИН, ссылки и ники. Имена в свободном
-              тексте не распознаются — не пиши своё имя и личные данные.
-            </li>
-          </ul>
-          <label className="block">
-            <span className="text-sm text-muted">Псевдоним для преподавателя (в ИИ не отправляется)</span>
-            <input
-              value={alias}
-              onChange={(e) => setAlias(e.target.value)}
-              maxLength={40}
-              placeholder="Например: студент 3"
-              className="mt-1 w-full rounded-md border border-line bg-card px-3 py-2"
-            />
-          </label>
-          <button onClick={() => setPhase("dialog")} className="rounded-md bg-accent px-6 py-3 font-bold text-white hover:opacity-90">
-            Начать разговор
-          </button>
+      <div className="grid gap-4 lg:grid-cols-[5fr_6fr] lg:gap-6">
+        {/* Сцена: Бота, его заблуждение и уверенность — всё это двигает код */}
+        <section
+          key={mood === "aha" ? "aha" : "stage"}
+          className={`relative flex flex-col overflow-hidden rounded-[28px] bg-sky p-5 text-white sm:p-7 ${mood === "aha" ? "stage-aha" : ""}`}
+          aria-label="Бота"
+        >
+          <div key={busy ? "busy" : lastNovice?.id} className="rise bg-white p-4 text-ink sm:p-5">
+            <p className="font-display text-lg leading-snug sm:text-xl">
+              {busy && phase === "dialog" ? "Хм… дай подумать." : lastNovice?.text}
+            </p>
+          </div>
+
+          <div className="mx-auto my-4 h-48 w-48 sm:h-64 sm:w-64">
+            <Bota mood={mood} />
+          </div>
+
+          <div className="mt-auto">
+            <div className="flex items-end justify-between gap-3">
+              <p className="text-sm text-white/85">Бота {MOOD_LABEL[mood]} · насколько он уверен, что</p>
+              <p className="font-display text-4xl font-bold leading-none">{confidence}%</p>
+            </div>
+            <p
+              className={`mt-1 font-display text-xl font-bold leading-tight ${
+                confidence <= 20 ? "line-through decoration-camel decoration-4" : ""
+              }`}
+            >
+              {lesson.novice.belief ?? lesson.novice.opening}
+            </p>
+            <div className="mt-3 h-3 w-full bg-sky-deep/60" aria-hidden="true">
+              <div className="h-3 bg-white transition-[width] duration-700 ease-out" style={{ width: `${confidence}%` }} />
+            </div>
+            <p className="mt-2 text-xs text-white/85">Уверенность снижает код — только когда твоё доказательство проверено.</p>
+          </div>
         </section>
-      )}
 
-      {phase !== "intro" && (
-        <section className="mt-6" aria-live="polite">
-          <ol className="space-y-4">
-            {dialog.turns.map((t) => (
-              <li key={t.id} className={t.role === "student" ? "flex justify-end" : "flex"}>
-                <div
-                  className={
-                    t.role === "student"
-                      ? "max-w-[85%] rounded-lg bg-ink px-4 py-3 text-paper"
-                      : "max-w-[85%] rounded-lg border border-line bg-card px-4 py-3"
-                  }
-                >
-                  <div className="mb-1 text-xs opacity-70">{t.role === "student" ? "Ты" : lesson.novice.name}</div>
-                  <p className="whitespace-pre-wrap leading-relaxed">{t.text}</p>
+        {/* Разговор и лист доказательств */}
+        <section className="flex min-h-[70vh] flex-col overflow-hidden rounded-[28px] border-2 border-ink bg-white">
+          <EvidenceSheet lesson={lesson} verdicts={dialog.verdicts} reveal={dialog.closed} />
+
+          {phase === "dialog" && (
+            <>
+              <ol className="flex-1 space-y-3 overflow-y-auto p-4 sm:p-5" aria-live="polite">
+                {/* последняя реплика Боты уже звучит на сцене — в истории её не дублируем */}
+                {dialog.turns.filter((t) => t.id !== lastNovice?.id || dialog.closed).map((t) =>
+                  t.role === "student" ? (
+                    <li key={t.id} className="rise ml-auto max-w-[88%] bg-ink px-4 py-3 text-snow">
+                      <span className="block text-xs text-snow/60">{t.id} · ты</span>
+                      <p className="whitespace-pre-wrap leading-relaxed">{t.text}</p>
+                    </li>
+                  ) : (
+                    <li key={t.id} className="rise max-w-[88%] bg-sky-soft px-4 py-3">
+                      <span className="block text-xs text-sky-deep">{t.id} · Бота</span>
+                      <p className="leading-relaxed">{t.text}</p>
+                    </li>
+                  ),
+                )}
+                <li ref={endRef} aria-hidden="true" />
+              </ol>
+
+              {!dialog.closed ? (
+                <div className="border-t-2 border-ink p-4 sm:p-5">
+                  <textarea
+                    value={draft}
+                    onChange={(e) => setDraft(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && !e.shiftKey) {
+                        e.preventDefault();
+                        send();
+                      }
+                    }}
+                    rows={3}
+                    maxLength={1500}
+                    disabled={busy}
+                    placeholder="Объясни Боте по-своему, в чём он ошибается"
+                    className="w-full resize-none border-0 bg-transparent text-lg leading-relaxed outline-none placeholder:text-muted"
+                    aria-label="Твоё объяснение"
+                  />
+                  <div className="mt-2 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-1.5" role="img" aria-label={`Реплика ${Math.min(n + 1, MAX_STUDENT_TURNS)} из ${MAX_STUDENT_TURNS}`}>
+                      {Array.from({ length: MAX_STUDENT_TURNS }, (_, i) => (
+                        <span key={i} className={`h-2.5 w-7 ${i < n ? "bg-ink" : "bg-line"}`} />
+                      ))}
+                    </div>
+                    <button
+                      onClick={send}
+                      disabled={busy || !draft.trim()}
+                      className="bg-ink px-6 py-3 font-semibold text-snow transition-colors hover:bg-sky-deep disabled:opacity-30"
+                    >
+                      {busy ? "Бота слушает…" : "Объяснить"}
+                    </button>
+                  </div>
+                  <p className="mt-3 text-xs leading-relaxed text-muted">
+                    Бота — ИИ, ответа он не подскажет. Почта, телефоны, ИИН, ссылки и ники удаляются до отправки в модель; имена — нет, не пиши их.
+                    {sent && (
+                      <>
+                        {" "}
+                        <button onClick={() => setShowAi((v) => !v)} aria-expanded={showAi} className="underline underline-offset-2">
+                          {showAi ? "Скрыть" : "Показать"}, что видит ИИ
+                        </button>
+                      </>
+                    )}
+                  </p>
+                  {showAi && sent && (
+                    <ol className="mt-2 space-y-1 bg-snow p-3 text-xs">
+                      {sent.map((t) => (
+                        <li key={t.id}>
+                          <span className="text-muted">
+                            {t.id} · {t.role === "student" ? "Ученик" : "Новичок"}:
+                          </span>{" "}
+                          {t.text}
+                        </li>
+                      ))}
+                    </ol>
+                  )}
                 </div>
-              </li>
-            ))}
-            {busy && phase === "dialog" && (
-              <li className="text-sm text-muted">{lesson.novice.name} думает…</li>
-            )}
-          </ol>
-          <div ref={endRef} />
-
-          {phase === "dialog" && !dialog.closed && (
-            <div className="mt-6">
-              <textarea
-                value={draft}
-                onChange={(e) => setDraft(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && !e.shiftKey) {
-                    e.preventDefault();
-                    send();
-                  }
-                }}
-                rows={3}
-                maxLength={1500}
-                disabled={busy}
-                placeholder="Объясни, в чём он ошибается и почему"
-                className="w-full rounded-md border border-line bg-card px-3 py-2 leading-relaxed"
-                aria-label="Твоя реплика"
-              />
-              <div className="mt-2 flex items-center justify-between gap-3">
-                <span className="text-sm text-muted">
-                  Реплика {Math.min(n + 1, MAX_STUDENT_TURNS)} из {MAX_STUDENT_TURNS} · Enter — отправить
-                </span>
-                <button
-                  onClick={send}
-                  disabled={busy || !draft.trim()}
-                  className="rounded-md bg-accent px-5 py-2 font-bold text-white disabled:opacity-40"
-                >
-                  Отправить
-                </button>
-              </div>
-            </div>
-          )}
-
-          {phase === "dialog" && dialog.closed && (
-            <div className="mt-8 border-t border-line pt-6">
-              <p>Разговор закончен. Дальше — одна задача, которую ты решаешь сам. ИИ на этом шаге не участвует.</p>
-              <button onClick={() => setPhase("transfer")} className="mt-4 rounded-md bg-accent px-6 py-3 font-bold text-white hover:opacity-90">
-                К задаче
-              </button>
-            </div>
-          )}
-
-          {sent && (
-            <div className="mt-6">
-              <button onClick={() => setShowAi((v) => !v)} aria-expanded={showAi} className="text-sm underline underline-offset-4">
-                {showAi ? "Скрыть" : "Показать"}, что видит ИИ
-              </button>
-              {showAi && (
-                <div className="mt-2 rounded-md border border-line bg-card p-3 text-sm">
-                  <p className="mb-2 text-muted">Ровно этот текст ушёл в модель в последнем запросе (после обезличивания). Псевдоним не отправляется.</p>
-                  <ol className="space-y-1">
-                    {sent.map((t) => (
-                      <li key={t.id}>
-                        <span className="text-muted">{t.id} · {t.role === "student" ? "Ученик" : "Новичок"}:</span> {t.text}
-                      </li>
-                    ))}
-                  </ol>
+              ) : (
+                <div className="border-t-2 border-ink p-5">
+                  <p className="leading-relaxed">Разговор закончен. Последний шаг — задача, которую ты решаешь сам. Бота в ней не участвует.</p>
+                  <button onClick={() => setPhase("transfer")} className="mt-4 bg-ink px-6 py-3 font-semibold text-snow hover:bg-sky-deep">
+                    К задаче без подсказок
+                  </button>
                 </div>
               )}
-            </div>
+            </>
           )}
-        </section>
-      )}
 
-      {phase === "transfer" && (
-        <section className="mt-10 rounded-lg border border-ink/20 bg-card p-6">
-          <h2 className="font-serif text-xl font-bold">Задача без подсказок</h2>
-          <p className="mt-3 leading-relaxed">{lesson.transfer.prompt}</p>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            {lesson.transfer.answers.map((a) => (
-              <label key={a.id} className="block">
-                <span className="text-sm">{a.label}</span>
-                <input
-                  value={inputs[a.id] ?? ""}
-                  onChange={(e) => setInputs((s) => ({ ...s, [a.id]: e.target.value }))}
-                  maxLength={20}
-                  inputMode="decimal"
-                  placeholder="дробь, десятичная или %"
-                  className="mt-1 w-full rounded-md border border-line bg-paper px-3 py-2"
+          {phase === "transfer" && (
+            <div className="rise flex-1 p-5 sm:p-6">
+              <h2 className="font-display text-2xl font-bold">Теперь сам</h2>
+              <p className="mt-3 text-lg leading-relaxed">{lesson.transfer.prompt}</p>
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                {lesson.transfer.answers.map((a) => (
+                  <label key={a.id} className="block">
+                    <span className="text-sm">{a.label}</span>
+                    <input
+                      value={inputs[a.id] ?? ""}
+                      onChange={(e) => setInputs((s) => ({ ...s, [a.id]: e.target.value }))}
+                      maxLength={20}
+                      inputMode="decimal"
+                      placeholder="дробь, 0,5 или %"
+                      className="mt-1 w-full border-2 border-ink bg-white px-3 py-3 font-display text-2xl outline-none placeholder:text-base placeholder:text-muted focus:border-sky"
+                    />
+                  </label>
+                ))}
+              </div>
+              <label className="mt-5 block">
+                <span className="text-sm">{lesson.transfer.explanationPrompt}</span>
+                <textarea
+                  value={explanation}
+                  onChange={(e) => setExplanation(e.target.value)}
+                  rows={4}
+                  maxLength={1500}
+                  className="mt-1 w-full border-2 border-ink px-3 py-2 leading-relaxed outline-none focus:border-sky"
                 />
               </label>
-            ))}
-          </div>
-          <label className="mt-5 block">
-            <span className="text-sm">{lesson.transfer.explanationPrompt}</span>
-            <textarea
-              value={explanation}
-              onChange={(e) => setExplanation(e.target.value)}
-              rows={4}
-              maxLength={1500}
-              className="mt-1 w-full rounded-md border border-line bg-paper px-3 py-2 leading-relaxed"
-            />
-          </label>
-          <button
-            onClick={submitTransfer}
-            disabled={busy || lesson.transfer.answers.some((a) => !(inputs[a.id] ?? "").trim())}
-            className="mt-5 rounded-md bg-accent px-6 py-3 font-bold text-white disabled:opacity-40"
-          >
-            {busy ? "Сохраняю…" : "Готово — показать мою карту"}
-          </button>
-        </section>
-      )}
+              <label className="mt-4 block">
+                <span className="text-sm text-muted">Как подписать отчёт для преподавателя — псевдоним, в ИИ не отправляется</span>
+                <input
+                  value={alias}
+                  onChange={(e) => setAlias(e.target.value)}
+                  maxLength={40}
+                  placeholder="Студент 3"
+                  className="mt-1 w-full border-b-2 border-ink bg-transparent px-1 py-2 outline-none focus:border-sky"
+                />
+              </label>
+              <button
+                onClick={submitTransfer}
+                disabled={busy || lesson.transfer.answers.some((a) => !(inputs[a.id] ?? "").trim())}
+                className="mt-6 bg-ink px-6 py-3 font-semibold text-snow hover:bg-sky-deep disabled:opacity-30"
+              >
+                {busy ? "Проверяю…" : "Показать мой лист доказательств"}
+              </button>
+            </div>
+          )}
 
-      {error && (
-        <p role="alert" className="mt-4 rounded-md bg-warn-soft px-4 py-3 text-warn">
-          {error}. Твой текст не потерян — попробуй отправить ещё раз.
-        </p>
-      )}
+          {error && (
+            <p role="alert" className="m-4 bg-clash-soft px-4 py-3 text-clash">
+              {error}. Твой текст не потерян — отправь ещё раз.
+            </p>
+          )}
+        </section>
+      </div>
     </main>
   );
 }

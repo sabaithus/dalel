@@ -21,7 +21,7 @@ const WIREFRAMES = {
         <span>Ход 1 из 3</span>
       </div>
       <div class="wf-bubble wf-bubble--ai"><strong>Бота (ИИ-новичок):</strong> У честной монеты пять раз подряд выпал орёл. Теперь ведь решка вероятнее, да?</div>
-      <div class="wf-bubble wf-bubble--student"><strong>Ученик:</strong> Нет, шансы всё равно равные, потому что монета не запоминает прошлые броски.</div>
+      <div class="wf-bubble wf-bubble--student"><strong>Студент 1:</strong> Нет, шансы равные. Почта: student@example.com, тел: +7 700 000 00 00.</div>
       <div class="wf-bubble wf-bubble--ai"><strong>Бота:</strong> Как ты получил свой ответ? Что происходит с монетой от броска к броску?</div>
       <div class="wf-note">[Место под живой скриншот после деплоя: pitch/assets/dialog.png]</div>
     </div>`,

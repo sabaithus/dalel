@@ -1,50 +1,76 @@
 @import "tailwindcss";
 
-/* Палитра: бумага + чернила, один акцент (подтверждено) и один сигнал состояния (противоречие). */
+/* DESIGN.md — один источник правды. Старые имена (paper/card/accent/warn) — псевдонимы новых. */
 :root {
-  --paper: #f6f3ec;
-  --card: #fffdf8;
-  --ink: #1d1b17;
-  --muted: #6b665c;
-  --line: #ddd7ca;
-  --accent: #155e4b;       /* подтверждено репликой */
-  --accent-soft: #e2efe9;
-  --warn: #9a5b06;         /* противоречие / ученик передумал */
-  --warn-soft: #f8ecd6;
+  --snow: #f7f8f6;
+  --white: #ffffff;
+  --ink: #121417;
+  --sky: #16a3b8;
+  --sky-deep: #0b6676;
+  --sky-soft: #ddf3f6;
+  --camel: #e3a53b;
+  --camel-soft: #f7e6c6;
+  --clash: #e04e2b;
+  --clash-soft: #fce6df;
+  --muted: #5d646b;
+  --line: #d9dee0;
 }
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-card: var(--card);
+  --color-snow: var(--snow);
+  --color-white: var(--white);
   --color-ink: var(--ink);
+  --color-sky: var(--sky);
+  --color-sky-deep: var(--sky-deep);
+  --color-sky-soft: var(--sky-soft);
+  --color-camel: var(--camel);
+  --color-camel-soft: var(--camel-soft);
+  --color-clash: var(--clash);
+  --color-clash-soft: var(--clash-soft);
   --color-muted: var(--muted);
   --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-warn: var(--warn);
-  --color-warn-soft: var(--warn-soft);
-  --font-sans: var(--font-pt-sans);
-  --font-serif: var(--font-pt-serif);
+  /* псевдонимы для экранов, которые ещё не переписаны */
+  --color-paper: var(--snow);
+  --color-card: var(--white);
+  --color-accent: var(--sky-deep);
+  --color-accent-soft: var(--sky-soft);
+  --color-warn: var(--clash);
+  --color-warn-soft: var(--clash-soft);
+  --font-sans: var(--font-text);
+  --font-display: var(--font-display);
+  --font-serif: var(--font-display);
 }
 
 body {
-  background: var(--paper);
+  background: var(--snow);
   color: var(--ink);
-  font-family: var(--font-pt-sans), system-ui, sans-serif;
+  font-family: var(--font-text), system-ui, sans-serif;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 3px solid var(--sky);
   outline-offset: 2px;
 }
 
-.turn-flash {
-  animation: flash 1.6s ease-out;
-}
-@keyframes flash {
-  from { background: var(--accent-soft); }
-  to { background: transparent; }
-}
+/* Движение по DESIGN.md: каждое что-то означает, ничего не крутится бесконечно */
+.bota-react { animation: bota-react 260ms cubic-bezier(.34,1.56,.64,1); }
+@keyframes bota-react { from { transform: scale(.94) translateY(4px); } to { transform: none; } }
+
+.bota-aha { animation: bota-aha 700ms cubic-bezier(.34,1.56,.64,1); }
+@keyframes bota-aha { 0% { transform: none; } 35% { transform: translateY(-18px) rotate(-3deg); } 100% { transform: none; } }
+
+.stage-aha { animation: stage-aha 900ms ease-out; }
+@keyframes stage-aha { 0% { background-color: var(--camel); } 100% { background-color: var(--sky); } }
+
+.stamp { animation: stamp 320ms cubic-bezier(.34,1.56,.64,1); }
+@keyframes stamp { from { transform: scale(1.5); opacity: .3; } to { transform: none; opacity: 1; } }
+
+.turn-flash { animation: flash 1.6s ease-out; }
+@keyframes flash { from { background: var(--sky-soft); } to { background: transparent; } }
+
+.rise { animation: rise 240ms ease-out; }
+@keyframes rise { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+
 @media (prefers-reduced-motion: reduce) {
-  .turn-flash { animation: none; }
+  .bota-react, .bota-aha, .stage-aha, .stamp, .turn-flash, .rise { animation: none; }
 }

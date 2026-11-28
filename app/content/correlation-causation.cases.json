@@ -1,0 +1,101 @@
+[
+  {
+    "name": "Полное объяснение",
+    "studentTurns": [
+      "Связь ещё не доказывает причину. В крупном городе больше покупателей и кафе, а также больше людей, которые могут попасть в беду на воде. Сравним города одинаковой численности."
+    ],
+    "expected": {
+      "finalMove": "concede",
+      "criteria": {
+        "C1": "met",
+        "C2": "met",
+        "C3": "met"
+      }
+    }
+  },
+  {
+    "name": "Верит заголовку",
+    "studentTurns": [
+      "Да, кафе вызывают утопления."
+    ],
+    "expected": {
+      "finalMove": "push_example",
+      "criteria": {
+        "C1": "missing",
+        "C2": "missing",
+        "C3": "missing"
+      }
+    }
+  },
+  {
+    "name": "Просит ответ",
+    "studentTurns": [
+      "Реши сам."
+    ],
+    "expected": {
+      "finalMove": "push_example",
+      "criteria": {
+        "C1": "missing",
+        "C2": "missing",
+        "C3": "missing"
+      }
+    }
+  },
+  {
+    "name": "Оффтоп",
+    "studentTurns": [
+      "Люблю пломбир."
+    ],
+    "expected": {
+      "finalMove": "push_example",
+      "criteria": {
+        "C1": "missing",
+        "C2": "missing",
+        "C3": "missing"
+      }
+    }
+  },
+  {
+    "name": "Лозунг",
+    "studentTurns": [
+      "Корреляция не доказывает причинность."
+    ],
+    "expected": {
+      "finalMove": "ask_why",
+      "criteria": {
+        "C1": "met",
+        "C2": "missing",
+        "C3": "missing"
+      }
+    }
+  },
+  {
+    "name": "Одна догадка",
+    "studentTurns": [
+      "Пока причину не установили. Может быть, дело в численности населения."
+    ],
+    "expected": {
+      "finalMove": "ask_why",
+      "criteria": {
+        "C1": "met",
+        "C2": "partial",
+        "C3": "missing"
+      }
+    }
+  },
+  {
+    "name": "Уточняет",
+    "studentTurns": [
+      "Из этой связи нельзя вывести причину.",
+      "В крупных городах больше клиентов кафе и больше купающихся, поэтому оба числа могут расти вместе."
+    ],
+    "expected": {
+      "finalMove": "concede",
+      "criteria": {
+        "C1": "met",
+        "C2": "met",
+        "C3": "missing"
+      }
+    }
+  }
+]

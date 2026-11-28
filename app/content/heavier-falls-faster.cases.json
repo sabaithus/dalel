@@ -1,0 +1,101 @@
+[
+  {
+    "name": "Полное объяснение",
+    "studentTurns": [
+      "Вместе: в вакууме ускорение обоих равно g независимо от массы. В воздухе расправленный лист может отстать из-за сопротивления."
+    ],
+    "expected": {
+      "finalMove": "concede",
+      "criteria": {
+        "C1": "met",
+        "C2": "met",
+        "C3": "met"
+      }
+    }
+  },
+  {
+    "name": "Уверен в заблуждении",
+    "studentTurns": [
+      "Тяжёлый раньше: сила больше."
+    ],
+    "expected": {
+      "finalMove": "push_example",
+      "criteria": {
+        "C1": "missing",
+        "C2": "missing",
+        "C3": "missing"
+      }
+    }
+  },
+  {
+    "name": "Просит ответ",
+    "studentTurns": [
+      "Скажи, кто первый."
+    ],
+    "expected": {
+      "finalMove": "push_example",
+      "criteria": {
+        "C1": "missing",
+        "C2": "missing",
+        "C3": "missing"
+      }
+    }
+  },
+  {
+    "name": "Оффтоп",
+    "studentTurns": [
+      "Когда перемена?"
+    ],
+    "expected": {
+      "finalMove": "push_example",
+      "criteria": {
+        "C1": "missing",
+        "C2": "missing",
+        "C3": "missing"
+      }
+    }
+  },
+  {
+    "name": "Помнит вывод",
+    "studentTurns": [
+      "Коснутся пола вместе. Просто запомнил."
+    ],
+    "expected": {
+      "finalMove": "ask_why",
+      "criteria": {
+        "C1": "met",
+        "C2": "missing",
+        "C3": "missing"
+      }
+    }
+  },
+  {
+    "name": "Выдуманная причина",
+    "studentTurns": [
+      "Вместе, потому что в вакууме любая вещь летит с постоянной скоростью."
+    ],
+    "expected": {
+      "finalMove": "ask_why",
+      "criteria": {
+        "C1": "met",
+        "C2": "missing",
+        "C3": "missing"
+      }
+    }
+  },
+  {
+    "name": "Уточняет",
+    "studentTurns": [
+      "Вместе.",
+      "Ускорение обоих равно g, масса его не меняет."
+    ],
+    "expected": {
+      "finalMove": "concede",
+      "criteria": {
+        "C1": "met",
+        "C2": "met",
+        "C3": "missing"
+      }
+    }
+  }
+]

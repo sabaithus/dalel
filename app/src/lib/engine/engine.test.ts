@@ -172,3 +172,24 @@ describe("эталонные диалоги Codex (детерминирован�
     expect(selectMove(lesson, v).id).toBe(c.expected.finalMove);
   });
 });
+
+import { botaConfidence, botaMood } from "./bota";
+
+describe("Бота: состояние и уверенность решает код", () => {
+  const base = startDialog(lesson);
+  it("старт — уверен, 90%", () => {
+    expect(botaMood(base)).toBe("confident");
+    expect(botaConfidence(lesson, base)).toBe(90);
+  });
+  it("ход → настроение", () => {
+    expect(botaMood({ ...base, lastMove: "ask_why" })).toBe("puzzled");
+    expect(botaMood({ ...base, lastMove: "concede", closed: true })).toBe("aha");
+    expect(botaMood({ ...base, lastMove: "ask_why" }, true)).toBe("thinking");
+  });
+  it("уверенность падает только от подтверждённых кодом критериев", () => {
+    const s = { ...base, verdicts: { ...base.verdicts, C1: { status: "met" as const, evidence: ["t2"], counterEvidence: [] } } };
+    expect(botaConfidence(lesson, s)).toBe(Math.round(90 - 80 / lesson.criteria.length));
+    const retracted = { ...s, verdicts: { ...s.verdicts, C1: { status: "met" as const, evidence: ["t2"], counterEvidence: ["t4"] } } };
+    expect(botaConfidence(lesson, retracted)).toBe(90);
+  });
+});

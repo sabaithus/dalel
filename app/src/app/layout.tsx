@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
-import { PT_Sans, PT_Serif } from "next/font/google";
+import { Onest, Unbounded } from "next/font/google";
 import "./globals.css";
 
-const sans = PT_Sans({ variable: "--font-pt-sans", subsets: ["latin", "cyrillic", "cyrillic-ext"], weight: ["400", "700"] });
-const serif = PT_Serif({ variable: "--font-pt-serif", subsets: ["latin", "cyrillic", "cyrillic-ext"], weight: ["400", "700"] });
+const display = Unbounded({ variable: "--font-display", subsets: ["latin", "cyrillic", "cyrillic-ext"], weight: ["500", "700"] });
+const text = Onest({ variable: "--font-text", subsets: ["latin", "cyrillic", "cyrillic-ext"], weight: ["400", "600"] });
 
 export const metadata: Metadata = {
-  title: "Дәлел — понимание, подтверждённое собственными словами",
-  description: "Ученик объясняет тему ИИ-новичку, затем сам решает новую задачу. Преподаватель видит реплики-доказательства, а не вердикт детектора.",
+  title: "Дәлел — научи Боту и докажи, что понял сам",
+  description:
+    "Студент объясняет тему упрямому верблюжонку Боте, затем сам решает новую задачу. Преподаватель видит собственные слова студента — каждое доказательство проверено кодом.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ru" className={`${sans.variable} ${serif.variable} h-full antialiased`}>
+    <html lang="ru" className={`${display.variable} ${text.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
