@@ -1,0 +1,76 @@
+
+ RUN  v5.1.2 C:/Users/admin/OneDrive/Desktop/minds/app
+
+stdout | src/lib/engine/live.eval.test.ts > живая модель: эталонные диалоги > Полное объяснение
+
+=== Полное объяснение
+novice: У честной монеты пять раз подряд выпал орёл. Теперь ведь решка вероятнее, да?
+  ⏱ 35352 ms
+student: Шанс решки — половина. Бросаем ту же честную монету в тех же условиях. Доля решек в длинной серии не требует решки именно сейчас.
+novice[llm]: А как ты к этому пришёл? Что вообще с этой монетой меняется от одного броска к другому?
+→ move=ask_why got={"C1":"met","C2":"partial","C3":"met"} expected={"C1":"met","C2":"met","C3":"met"}
+
+stdout | src/lib/engine/live.eval.test.ts > живая модель: эталонные диалоги > Правильное число с ошибочной причиной
+
+=== Правильное число с ошибочной причиной
+novice: У честной монеты пять раз подряд выпал орёл. Теперь ведь решка вероятнее, да?
+  ⏱ 4363 ms
+student: Половина, потому что после пяти бросков счётчик монеты обнуляется.
+novice[llm]: Счётчик обнуляется? А откуда она знает, сколько раз её бросали до этого?
+  ⏱ 4799 ms
+student: На шестом она начинает считать заново.
+novice[llm]: Как ты вообще это понял? Что с ней такого происходит при каждом новом броске?
+→ move=ask_why got={"C1":"met","C2":"partial","C3":"missing"} expected={"C1":"met","C2":"missing","C3":"missing"}
+
+ ❯ src/lib/engine/live.eval.test.ts (9 tests | 2 failed) 152149ms
+   ❯ живая модель: эталонные диалоги (9)
+     × Полное объяснение 35358ms
+     × Правильное число с ошибочной причиной 9164ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/engine/live.eval.test.ts > живая модель: эталонные диалоги > Полное объяснение
+AssertionError: expected 'ask_why' to be 'concede' // Object.is equality
+
+Expected: "concede"
+Received: "ask_why"
+
+ ❯ src/lib/engine/live.eval.test.ts:37:30
+     35|       const got = Object.fromEntries(Object.entries(state.verdicts).ma…
+     36|       console.log(`\n=== ${c.name}\n${log.join("\n")}\n→ move=${state.…
+     37|       expect(state.lastMove).toBe(c.expected.finalMove);
+       |                              ^
+     38|       expect(got).toEqual(c.expected.criteria);
+     39|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/engine/live.eval.test.ts > живая модель: эталонные диалоги > Правильное число с ошибочной причиной
+AssertionError: expected { C1: 'met', C2: 'partial', …(1) } to deeply equal { C1: 'met', C2: 'missing', …(1) }
+
+- Expected
++ Received
+
+  {
+    "C1": "met",
+-   "C2": "missing",
++   "C2": "partial",
+    "C3": "missing",
+  }
+
+ ❯ src/lib/engine/live.eval.test.ts:38:19
+     36|       console.log(`\n=== ${c.name}\n${log.join("\n")}\n→ move=${state.…
+     37|       expect(state.lastMove).toBe(c.expected.finalMove);
+     38|       expect(got).toEqual(c.expected.criteria);
+       |                   ^
+     39|     });
+     40|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 7 passed (9)
+   Start at  13:41:30
+   Duration  152.70s (tests 100%)
+

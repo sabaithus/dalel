@@ -1,0 +1,22 @@
+{
+  "teamName": "НазваниеКоманды",
+  "projectName": "Dalel",
+  "projectTitleDisplay": "Дәлел",
+  "participant": {
+    "fullName": "[ФИО участника — заполнить перед подачей]",
+    "organization": "[Вуз, курс, город — заполнить перед подачей]",
+    "category": "Категория: ВУЗ · Индивидуальный участник (капитан проекта)"
+  },
+  "prototype": {
+    "stage": "Работающий прототип (v1)",
+    "url": "[Публичная ссылка Vercel — вставляется после деплоя 29.11]",
+    "llmModel": "Gemini API (Google AI Studio, бесплатный уровень)",
+    "repoNote": "Next.js + TypeScript + Gemini API + Vitest"
+  },
+  "screenshots": {
+    "teacher": "assets/teacher.png",
+    "dialog": "assets/dialog.png",
+    "transfer": "assets/transfer.png",
+    "report": "assets/report.png"
+  }
+}

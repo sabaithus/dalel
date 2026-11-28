@@ -1,26 +1,50 @@
 @import "tailwindcss";
 
+/* Палитра: бумага + чернила, один акцент (подтверждено) и один сигнал состояния (противоречие). */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f6f3ec;
+  --card: #fffdf8;
+  --ink: #1d1b17;
+  --muted: #6b665c;
+  --line: #ddd7ca;
+  --accent: #155e4b;       /* подтверждено репликой */
+  --accent-soft: #e2efe9;
+  --warn: #9a5b06;         /* противоречие / ученик передумал */
+  --warn-soft: #f8ecd6;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --font-sans: var(--font-pt-sans);
+  --font-serif: var(--font-pt-serif);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-pt-sans), system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.turn-flash {
+  animation: flash 1.6s ease-out;
+}
+@keyframes flash {
+  from { background: var(--accent-soft); }
+  to { background: transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .turn-flash { animation: none; }
 }

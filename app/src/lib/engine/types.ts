@@ -24,6 +24,7 @@ export const LessonSchema = z.object({
     name: z.string().min(1),
     persona: z.string().min(1),
     opening: z.string().min(1),
+    closing: z.string().min(1).optional(),
   }),
   criteria: z.array(CriterionSchema).min(1),
   moves: z.array(MoveSchema).min(1),

@@ -90,10 +90,17 @@ describe("mergeVerdicts", () => {
 
 describe("selectMove", () => {
   const v = (met: string[]): Verdicts =>
-    Object.fromEntries(lesson.criteria.map((c) => [c.id, { status: met.includes(c.id) ? "met" : "missing", evidence: [], counterEvidence: [] }]));
+    Object.fromEntries(lesson.criteria.map((c) => [c.id, { status: met.includes(c.id) ? "met" : "missing", evidence: ["t2"], counterEvidence: [] }]));
   it("ничего не доказано → спорит примером", () => expect(selectMove(lesson, v([])).id).toBe("push_example"));
   it("C1 без причины → спрашивает почему", () => expect(selectMove(lesson, v(["C1"])).id).toBe("ask_why"));
   it("C1+C2 → соглашается", () => expect(selectMove(lesson, v(["C1", "C2"])).id).toBe("concede"));
+  it("ученик передумал после подтверждения → новичок снова спорит", () => {
+    const pv = v([]);
+    pv.C1 = { status: "met", evidence: ["t2"], counterEvidence: ["t4"] };
+    expect(selectMove(lesson, pv).id).toBe("push_example");
+    pv.C1 = { status: "met", evidence: ["t2", "t6"], counterEvidence: ["t4"] };
+    expect(selectMove(lesson, pv).id).toBe("ask_why");
+  });
   it("partial не считается met", () => {
     const pv = v([]);
     pv.C1 = { status: "partial", evidence: ["t2"], counterEvidence: [] };
@@ -150,10 +157,17 @@ describe("scrub", () => {
 });
 
 describe("эталонные диалоги Codex (детерминированная часть)", () => {
-  const cases = casesJson as { name: string; studentTurns: string[]; expected: { finalMove: string; criteria: Record<string, "met" | "partial" | "missing"> } }[];
+  const cases = casesJson as {
+    name: string;
+    studentTurns: string[];
+    expected: { finalMove: string; criteria: Record<string, "met" | "partial" | "missing">; counterEvidence?: Record<string, boolean> };
+  }[];
   it.each(cases.map((c) => [c.name, c] as const))("%s: ожидаемые статусы ведут к ожидаемому ходу", (_n, c) => {
     const v: Verdicts = Object.fromEntries(
-      Object.entries(c.expected.criteria).map(([id, status]) => [id, { status, evidence: [], counterEvidence: [] }]),
+      Object.entries(c.expected.criteria).map(([id, status]) => [
+        id,
+        { status, evidence: ["t2"], counterEvidence: c.expected.counterEvidence?.[id] ? ["t4"] : [] },
+      ]),
     );
     expect(selectMove(lesson, v).id).toBe(c.expected.finalMove);
   });

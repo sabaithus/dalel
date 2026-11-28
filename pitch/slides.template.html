@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>{{projectTitleDisplay}} — Презентация проекта (ITFest 2026)</title>
+  <style>
+    {
+        {
+        STYLES
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- СЛАЙД 1: ТИТУЛЬНЫЙ -->
+  <section class="slide slide--cover">
+    <div class="cover-top">
+      <div class="pill pill--dark">ITFest 2026 · Astana IT University · Секция «Minds and Machines in Rethinking
+        Learning»</div>
+      <div class="pill pill--accent">Тема 6 · Этичное оценивание в эпоху ИИ</div>
+    </div>
+
+    <div class="cover-main">
+      <div>
+        <h1 class="cover-title">{{projectTitleDisplay}}<span>(каз. «доказательство»)</span></h1>
+        <p class="cover-subtitle">
+          Этичная проверка понимания через обучение ИИ-новичка и самостоятельный перенос знаний
+        </p>
+        <div class="cover-promise">
+          <strong>Обещание продукта:</strong> ученик объясняет заблуждающемуся ИИ-новичку, когда прошлый результат
+          влияет на следующий, и затем <strong>сам</strong> применяет правило в задаче с изменённым условием. Учитель
+          видит подлинные реплики в контексте и решение задачи рядом.
+        </div>
+      </div>
+
+      <div class="cover-card">
+        <div class="cover-card-title">Паспорт решения</div>
+        <div class="cover-kv">
+          <div class="cover-kv-item">
+            <div class="cover-kv-label">Формат решения</div>
+            <div class="cover-kv-val">Веб-платформа (Next.js + Gemini API)</div>
+          </div>
+          <div class="cover-kv-item">
+            <div class="cover-kv-label">Предметная область v1</div>
+            <div class="cover-kv-val">Теория вероятностей · Урок «Ошибка игрока»</div>
+          </div>
+          <div class="cover-kv-item">
+            <div class="cover-kv-label">Ключевой принцип</div>
+            <div class="cover-kv-val">Решает детерминированный код, формулирует LLM</div>
+          </div>
+          <div class="cover-kv-item">
+            <div class="cover-kv-label">Правовая основа</div>
+            <div class="cover-kv-val">Стандарт МП РК № 283-НҚ от 28.09.2026</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      <div class="cover-meta">
+        <div class="cover-meta-label">Стадия готовности</div>
+        <div class="cover-meta-value">{{prototype.stage}}</div>
+      </div>
+      <div class="cover-meta">
+        <div class="cover-meta-label">Ссылка на прототип</div>
+        <div class="cover-meta-value mono">{{prototype.url}}</div>
+      </div>
+      <div class="cover-meta">
+        <div class="cover-meta-label">Участник (индивидуально)</div>
+        <div class="cover-meta-value">{{participant.fullName}}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СЛАЙД 2: ПРОБЛЕМА И АКТУАЛЬНОСТЬ -->
+  <section class="slide">
+    <header class="slide-header">
+      <div>
+        <div class="slide-kicker">02 · Проблема и обоснование актуальности</div>
+        <h2 class="slide-title">Детекторы ИИ не работают, а запреты не проверяют понимание</h2>
+      </div>
+      <div class="slide-num">02 / 10</div>
+    </header>
+
+    <div class="slide-body">
+      <div class="grid-3" style="flex: 1;">
+        <div class="card card--blue">
+          <span class="pill pill--blue" style="align-self: flex-start; margin-bottom: 12px;">Регуляторный запрос
+            РК</span>
+          <h3 class="card-title">Стандарт МП РК № 283-НҚ</h3>
+          <div class="stat-big stat-big--blue">28.09.2026</div>
+          <ul class="list-clean">
+            <li><strong>Запрещено</strong> требовать у ученика историю переписки с ИИ и высчитывать «долю текста ИИ».
+            </li>
+            <li><strong>Запрещено</strong> принимать решения об оценивании автоматически силами ИИ — слово за педагогом.
+            </li>
+            <li>Материалы перед отправкой в сторонний ИИ должны быть <strong>обезличены</strong>.</li>
+          </ul>
+          <div class="source-tag">Источник: Приказ МП РК № 283-НҚ от 28.09.2026</div>
+        </div>
+
+        <div class="card">
+          <span class="pill pill--amber" style="align-self: flex-start; margin-bottom: 12px;">Провал детекторов
+            ИИ</span>
+          <h3 class="card-title">Ложные обвинения учеников</h3>
+          <div class="stat-big stat-big--amber">97,8%</div>
+          <p class="text-md" style="margin-bottom: 12px;">
+            эссе неносителей языка были ошибочно помечены как написанные ИИ хотя бы одним детектором.
+          </p>
+          <p class="text-sm">
+            В Казахстане, где школьники и студенты часто пишут на втором или третьем языке, опора на «процент ИИ»
+            приводит к несправедливому оцениванию.
+          </p>
+          <div class="source-tag">Источник: Liang et al., 2023, Patterns</div>
+        </div>
+
+        <div class="card card--teal">
+          <span class="pill pill--teal" style="align-self: flex-start; margin-bottom: 12px;">Риск готовых ответов</span>
+          <h3 class="card-title">Как ИИ влияет на экзамен</h3>
+          <div class="stat-big stat-big--teal">−17%</div>
+          <p class="text-md" style="margin-bottom: 12px;">
+            на экзамене без ИИ показали ученики, тренировавшиеся со свободным GPT без ограничений.
+          </p>
+          <p class="text-sm">
+            В том же эксперименте специально настроенный режим подсказок вместо готовых ответов полностью снял этот
+            вред.
+          </p>
+          <div class="source-tag">Источник: Bastani et al., PNAS, 2025</div>
+        </div>
+      </div>
+
+      <div class="banner">
+        <div style="font-size: 17px; line-height: 1.4;">
+          <strong>Ключевой разрыв:</strong> закон требует оценивать реальное понимание без допроса промптов, но у
+          учителей нет лёгкого инструмента для такой проверки.
+        </div>
+        <span class="pill pill--accent" style="white-space: nowrap;">Решение: «Дәлел»</span>
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <span>Дәлел · ITFest 2026 · Тема 6: Этичное оценивание в эпоху ИИ</span>
+      <span>Пункт 5.3 и 9.3 Положения: актуальность проблемы</span>
+    </footer>
+  </section>
+
+  <!-- СЛАЙД 3: ЦЕЛЕВАЯ АУДИТОРИЯ И ГРАНИЦЫ -->
+  <section class="slide">
+    <header class="slide-header">
+      <div>
+        <div class="slide-kicker">03 · Целевая аудитория и честные границы</div>
+        <h2 class="slide-title">Для кого создан «Дәлел» и чего он принципиально НЕ делает</h2>
+      </div>
+      <div class="slide-num">03 / 10</div>
+    </header>
+
+    <div class="slide-body">
+      <div class="grid-2" style="flex: 1;">
+        <div class="card">
+          <span class="pill pill--teal" style="align-self: flex-start; margin-bottom: 12px;">Основной фокус v1 ·
+            ВУЗ</span>
+          <h3 class="card-title">Студенты 1 курса и преподаватели вводных курсов</h3>
+          <ul class="list-clean">
+            <li><strong>Теория вероятностей, статистика и ООД:</strong> быстрая проверка реального понимания вместо
+              ненадёжных ИИ-детекторов.</li>
+            <li><strong>Спокойный формат (эффект протеже):</strong> первокурсник объясняет тему «младшему» персонажу —
+              8-класснику Боте — и видит свою карту понимания без оценки.</li>
+            <li><strong>Доказательства для преподавателя:</strong> подлинная реплика студента в контексте диалога и
+              решение задачи переноса рядом.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="pill pill--blue" style="align-self: flex-start; margin-bottom: 12px;">Масштабирование · Школы
+            РК</span>
+          <h3 class="card-title">Школы (10–11 кл.) по Стандарту МП РК № 283-НҚ</h3>
+          <ul class="list-clean">
+            <li><strong>Три режима работы с ИИ:</strong> педагог задаёт формат — <em>самостоятельно</em>,
+              <em>ограниченно с ИИ</em> или <em>разрешено с ИИ</em>.</li>
+            <li><strong>Встроенное обезличивание:</strong> персональные данные маскируются до отправки в сторонний
+              ИИ-сервис.</li>
+            <li><strong>Решение всегда за педагогом:</strong> числовые ответы проверяются кодом, а ИИ лишь предлагает,
+              что стоит уточнить устно.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card card--amber" style="padding: 18px 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px;">
+          <div>
+            <h3 class="card-title" style="margin-bottom: 6px; color: #92400E;">Честные границы продукта (Anti-Hype)</h3>
+            <p class="text-md" style="color: #78350F;">
+              <strong>Дәлел не определяет авторство текста, не детектирует ИИ-генерацию и не выставляет оценку за
+                учителя.</strong> Он не гарантирует защиту от внешних подсказок, а показывает проверяемые следы
+              самостоятельного рассуждения.
+            </p>
+          </div>
+          <span class="pill pill--amber" style="white-space: nowrap;">Решение всегда за человеком</span>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <span>Дәлел · ITFest 2026 · Тема 6: Этичное оценивание в эпоху ИИ</span>
+      <span>Пункт 5.3 Положения: целевая аудитория и этика</span>
+    </footer>
+  </section>
+
+  <!-- СЛАЙД 4: СУТЬ РЕШЕНИЯ (4 ШАГА + СКРИНШОТЫ) -->
+  <section class="slide">
+    <header class="slide-header">
+      <div>
+        <div class="slide-kicker">04 · Суть предлагаемого решения</div>
+        <h2 class="slide-title">Четыре шага от заблуждения новичка до проверяемого отчёта</h2>
+      </div>
+      <div class="slide-num">04 / 10</div>
+    </header>
+
+    <div class="slide-body">
+      <div class="grid-4">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3 class="step-title">Настройка (<span class="mono">/teacher</span>)</h3>
+          <p class="text-sm">Учитель выбирает урок и режим ИИ по Стандарту РК № 283-НҚ и передаёт ссылку.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3 class="step-title">Диалог (<span class="mono">/s/[lesson]</span>)</h3>
+          <p class="text-sm">Максимум 3 хода ИИ-новичка Боты. Ученик объясняет ошибку, код управляет ходами.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3 class="step-title">Перенос (без ИИ)</h3>
+          <p class="text-sm">Диалог закрыт. Ученик сам решает задачу с возвратом и без возврата шара и объясняет
+            разницу.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h3 class="step-title">Отчёт (<span class="mono">/report/[id]</span>)</h3>
+          <p class="text-sm">Двусторонний отчёт: ключ, кликабельная реплика ученика из контекста и подсказка.</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="flex: 1; min-height: 0;">
+        <div class="shot-frame">
+          <div class="shot-header">
+            <span>Экран диалога с новичком Ботой</span>
+            <span class="mono" style="color: #64748B;">/s/gamblers-fallacy</span>
+          </div>
+          {{SCREENSHOT:dialog}}
+        </div>
+
+        <div class="shot-frame">
+          <div class="shot-header">
+            <span>Карточка переноса знаний (без ИИ)</span>
+            <span class="mono" style="color: #64748B;">transfer check</span>
+          </div>
+          {{SCREENSHOT:transfer}}
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <span>Дәлел · ITFest 2026 · Тема 6: Этичное оценивание в эпоху ИИ</span>
+      <span>Пункт 5.3 Положения: суть предлагаемого решения</span>
+    </footer>
+  </section>
+
+  <!-- СЛАЙД 5: ОБРАЗОВАТЕЛЬНАЯ ЦЕННОСТЬ (20 БАЛЛОВ) -->
+  <section class="slide">
+    <header class="slide-header">
+      <div>
+        <div class="slide-kicker">05 · Образовательная ценность (Критерий 20 / 100 баллов)</div>
+        <h2 class="slide-title">Самостоятельное обучение через эффект протеже и перенос</h2>
+      </div>
+      <div class="slide-num">05 / 10</div>
+    </header>
+
+    <div class="slide-body">
+      <div class="banner banner--soft">
+        <div style="font-size: 16.5px; line-height: 1.45;">
+          <strong>Эффект протеже (Chase et al., 2009):</strong> когда человек готовится объяснить тему другому, он
+          глубже структурирует знания и сам замечает пробелы в логике, чем при пассивном повторении.
+        </div>
+        <span class="pill pill--blue" style="white-space: nowrap;">Главный тай-брейкер жюри</span>
+      </div>
+
+      <div class="grid-2" style="flex: 1;">
+        <div class="card">
+          <span class="pill pill--blue" style="align-self: flex-start; margin-bottom: 10px;">Часть 1 · Обучение
+            новичка</span>
+          <h3 class="card-title">Урок «Ошибка игрока» (вероятность)</h3>
+          <p class="text-md" style="margin-bottom: 12px;">
+            Бота уверен в интуитивном заблуждении: <em>«У честной монеты 5 раз подряд выпал орёл. Теперь ведь решка
+              вероятнее?»</em>
+          </p>
+          <table class="table-clean">
+            <thead>
+              <tr>
+                <th>Критерий</th>
+                <th>Что проверяется в речи ученика</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono"><strong>C1</strong></td>
+                <td>Называет вероятность решки: половина / равные шансы.</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>C2</strong></td>
+                <td>Объясняет, почему прошлые броски не меняют монету. Голый лозунг «прошлое не влияет» → только <span
+                    class="badge badge--partial">partial</span>.</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>C3</strong></td>
+                <td>Отличает долю на длинной серии от обязательства компенсации.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card card--teal">
+          <span class="pill pill--teal" style="align-self: flex-start; margin-bottom: 10px;">Часть 2 · Самостоятельный
+            перенос</span>
+          <h3 class="card-title">Задача с изменённым условием (без ИИ)</h3>
+          <p class="text-md" style="margin-bottom: 12px;">
+            <strong>Условие:</strong> в мешке 2 синих и 1 красный шар. Первым достали синий. Какова вероятность достать
+            синий следующим?
+          </p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+            <div style="background: #FFFFFF; border: 1px solid #99F6E4; border-radius: 10px; padding: 12px;">
+              <div class="text-sm"><strong>Если шар вернули</strong></div>
+              <div class="stat-big stat-big--teal mono" style="font-size: 32px; margin: 4px 0;">2/3</div>
+              <div class="text-sm">Критерий <span class="mono">T2</span>: условия повторяются, как у монеты.</div>
+            </div>
+            <div style="background: #FFFFFF; border: 1px solid #99F6E4; border-radius: 10px; padding: 12px;">
+              <div class="text-sm"><strong>Если шар НЕ вернули</strong></div>
+              <div class="stat-big stat-big--blue mono" style="font-size: 32px; margin: 4px 0;">1/2</div>
+              <div class="text-sm">Критерий <span class="mono">T1</span>: состав мешка изменился!</div>
+            </div>
+          </div>
+          <p class="text-sm">
+            Ученик не заучивает «прошлое никогда не влияет», а учится видеть <strong>границу применимости
+              правила</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <span>Дәлел · ITFest 2026 · Тема 6: Этичное оценивание в эпоху ИИ</span>
+      <span>Критерий 9.3: образовательная ценность (20 баллов)</span>
+    </footer>
+  </section>
+
+  <!-- СЛАЙД 6: РОЛЬ ИИ КАК ПАРТНЁРА (20 БАЛЛОВ) -->
+  <section class="slide">
+    <header class="slide-header">
+      <div>
+        <div class="slide-kicker">06 · ИИ как интеллектуальный партнёр (Критерий 20 / 100 баллов)</div>
+        <h2 class="slide-title">Архитектурный принцип: «Решает КОД, формулирует LLM»</h2>
+      </div>
+      <div class="slide-num">06 / 10</div>
+    </header>
+
+    <div class="slide-body">
+      <div class="grid-2" style="flex: 1;">
+        <div class="card card--teal">
+          <span class="pill pill--teal" style="align-self: flex-start; margin-bottom: 10px;">Детерминированный слой
+            (TypeScript)</span>
+          <h3 class="card-title">Что решает КОД</h3>
+          <ul class="list-clean">
+            <li><strong>Граф состояний и монотонность:</strong> подтверждённый критерий (<span class="mono">met</span>)
+              не теряется на следующих ходах.</li>
+            <li><strong>Выбор педагогического хода (<span class="mono">selectMove</span>):</strong> <span
+                class="mono">push_example</span> (спор примером) → <span class="mono">ask_why</span> (вопрос о причине)
+              → <span class="mono">concede</span> или <span class="mono">fallback</span>.</li>
+            <li><strong>Защита от утечки ответа (<span class="mono">findForbidden</span>):</strong> блокирует в репликах
+              Боты слова-подсказки (<em>«независим», «не помнит», «1/2», «50%»</em> и др.).</li>
+            <li><strong>Лимит и числовая проверка:</strong> ровно до 3 ходов ученика; дроби, десятичные и проценты
+              (<span class="mono">2/3</span>, <span class="mono">0.67</span>, <span class="mono">66.7%</span>) с
+              допуском <span class="mono">±0.01</span>.</li>
+          </ul>
+        </div>
+
+        <div class="card card--amber">
+          <span class="pill pill--amber" style="align-self: flex-start; margin-bottom: 10px;">Генеративный слой (Gemini
+            API)</span>
+          <h3 class="card-title">Что делает LLM</h3>
+          <ul class="list-clean">
+            <li><strong>Классификация смысла (<span class="mono">assess</span>):</strong> сопоставляет свободную реплику
+              ученика с критериями урока (<span class="mono">met / partial / missing</span>) и возвращает ID реплики.
+            </li>
+            <li><strong>Живой образ новичка (<span class="mono">speak</span>):</strong> формулирует естественный ответ
+              Боты строго под выбранный кодом <span class="mono">move</span>.</li>
+            <li><strong>Помощь учителю в отчёте:</strong> формулирует короткое «что стоит уточнить устно» с обязательной
+              пометкой <em>«предложение ИИ»</em>.</li>
+          </ul>
+          <div class="source-tag" style="border-top-color: #FDE68A; color: #92400E;">
+            Новичок никогда не объясняет правильный ответ — даже если ученик просит «просто скажи решение».
+          </div>
+        </div>
+      </div>
+
+      <div class="banner">
+        <div style="font-size: 16.5px;">
+          <strong>Почему не «просто промпт»?</strong> Свободная LLM часто сама выдаёт ответ или слишком быстро
+          соглашается с учеником. Жёсткая машина состояний в коде гарантирует педагогическую роль.
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <span>Дәлел · ITFest 2026 · Тема 6: Этичное оценивание в эпоху ИИ</span>
+      <span>Критерий 9.3: осмысленное применение ИИ (20 баллов)</span>
+    </footer>
+  </section>
+
+  <!-- СЛАЙД 7: ИНЖЕНЕРНОЕ ЯДРО БЕЗ ГАЛЛЮЦИНАЦИЙ -->
+  <section class="slide">
+    <header class="slide-header">
+      <div>
+        <div class="slide-kicker">07 · Качество исполнения и защита от галлюцинаций (15 баллов)</div>
+        <h2 class="slide-title">Верификация доказательств по ID и кликабельный отчёт</h2>
+      </div>
+      <div class="slide-num">07 / 10</div>
+    </header>
+
+    <div class="slide-body">
+      <div class="flow-row">
+        <div class="flow-box flow-box--code">
+          <div class="flow-step">Шаг 1 · Код</div>
+          <div class="flow-name">PII Scrubber</div>
+          <div class="flow-desc">Удаляет email, телефон, ИИН, ссылки и @ники до API.</div>
+        </div>
+        <div class="flow-box flow-box--llm">
+          <div class="flow-step">Шаг 2 · LLM</div>
+          <div class="flow-name">assess (JSON)</div>
+          <div class="flow-desc">Оценка критериев + ссылки на ID реплик (<span class="mono">t2</span>, <span
+              class="mono">t4</span>).</div>
+        </div>
+        <div class="flow-box flow-box--code">
+          <div class="flow-step">Шаг 3 · Код</div>
+          <div class="flow-name">validateAssessment</div>
+          <div class="flow-desc">Чужой или фейковый ID выкидывается; нет ID → <span class="mono">missing</span>.</div>
+        </div>
+        <div class="flow-box flow-box--code">
+          <div class="flow-step">Шаг 4 · Код</div>
+          <div class="flow-name">selectMove</div>
+          <div class="flow-desc">Монотонное слияние и выбор хода новичка.</div>
+        </div>
+        <div class="flow-box flow-box--llm">
+          <div class="flow-step">Шаг 5 · LLM</div>
+          <div class="flow-name">speak</div>
+          <div class="flow-desc">Генерация реплики Боты в рамках выбранного хода.</div>
+        </div>
+        <div class="flow-box flow-box--code">
+          <div class="flow-step">Шаг 6 · Код</div>
+          <div class="flow-name">findForbidden</div>
+          <div class="flow-desc">Есть запретная подсказка → откат на шаблон кода.</div>
+        </div>
+      </div>
+
+      <div class="grid-asym" style="flex: 1; min-height: 0;">
+        <div class="card" style="justify-content: space-between;">
+          <div>
+            <h3 class="card-title">Почему отчёт не может выдумать цитату</h3>
+            <ul class="list-clean">
+              <li><strong>Привязка по ID, а не копипаст текста:</strong> модель возвращает только массив ID (<span
+                  class="mono">["t2"]</span>).</li>
+              <li><strong>Проверка роли и существования:</strong> <span class="mono">validateAssessment()</span>
+                проверяет, что ID есть в расшифровке и принадлежит роли <span class="mono">student</span>; статус без
+                валидного ID сбрасывается в <span class="mono">missing</span>.</li>
+              <li><strong>Противоречия и честный статус:</strong> код копит <span class="mono">counterEvidence</span>,
+                если студент позже отказался от объяснения, а незатронутые критерии помечаются <em>«в разговоре не
+                  проверено»</em>.</li>
+              <li><strong>Клик → контекст:</strong> в отчёте текст берётся из неизменяемого лога и подсвечивается в
+                диалоге.</li>
+            </ul>
+          </div>
+          <div class="source-tag">Структурированный вывод: JSON Schema + Zod · 1 повтор при сбое → fallback</div>
+        </div>
+
+        <div class="shot-frame">
+          <div class="shot-header">
+            <span>Отчёт для ученика и учителя</span>
+            <span class="mono" style="color: #64748B;">/report/[sessionId]</span>
+          </div>
+          {{SCREENSHOT:report}}
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <span>Дәлел · ITFest 2026 · Тема 6: Этичное оценивание в эпоху ИИ</span>
+      <span>Критерий 9.3: качество исполнения и оригинальность (15 + 15 баллов)</span>
+    </footer>
+  </section>
+
+  <!-- СЛАЙД 8: ЭТИКА, ПРИВАТНОСТЬ, ИНКЛЮЗИВНОСТЬ -->
+  <section class="slide">
+    <header class="slide-header">
+      <div>
+        <div class="slide-kicker">08 · Этичность, безопасность данных и инклюзивность (10 баллов)</div>
+        <h2 class="slide-title">Приватность и прозрачность встроены в код, а не в дисклеймер</h2>
+      </div>
+      <div class="slide-num">08 / 10</div>
+    </header>
+
+    <div class="slide-body">
+      <div class="grid-2" style="flex: 1;">
+        <div class="card">
+          <span class="pill pill--teal" style="align-self: flex-start; margin-bottom: 10px;">Защита персональных
+            данных</span>
+          <h3 class="card-title">Локальное обезличивание (<span class="mono">scrub.ts</span>)</h3>
+          <ul class="list-clean">
+            <li>Имя ученика <strong>не запрашивается и не отправляется</strong> в LLM — в расшифровке используется роль
+              «Ученик».</li>
+            <li>Перед каждым вызовом API код заменяет e-mail на <span class="mono">[email]</span>, телефоны РК на <span
+                class="mono">[телефон]</span>, 12-значный ИИН на <span class="mono">[ИИН]</span>, ссылки и <span
+                class="mono">@ники</span>.</li>
+            <li><strong>Stateless v1:</strong> сервер не хранит тексты ответов и не пишет их в логи; сессия хранится в
+              браузере (<span class="mono">localStorage</span>).</li>
+          </ul>
+          <div class="source-tag">Честное ограничение v1: в v2 для меж-устройственного отчёта добавляется БД</div>
+        </div>
+
+        <div class="card">
+          <span class="pill pill--blue" style="align-self: flex-start; margin-bottom: 10px;">Прозрачность и
+            инклюзивность</span>
+          <h3 class="card-title">Контроль ученика и доступность</h3>
+          <ul class="list-clean">
+            <li><strong>Тумблер «Показать, что видит ИИ»:</strong> ученик и учитель в 1 клик видят ровно тот
+              обезличенный текст, который ушёл в модель.</li>
+            <li><strong>Честное уведомление:</strong> в интерфейсе явно указано, что собеседник — ИИ, что увидит учитель
+              и что оценку ставит человек.</li>
+            <li><strong>Инклюзивный ввод (<span class="mono">answers.ts</span>):</strong> нет таймера, принимаются
+              разные форматы (<span class="mono">2/3</span>, <span class="mono">0.67</span>, <span
+                class="mono">0,667</span>, <span class="mono">66.7%</span>).</li>
+          </ul>
+          <div class="source-tag">Соответствие п. 7.4 Положения и Приказу МП РК № 283-НҚ</div>
+        </div>
+      </div>
+
+      <div class="banner banner--soft">
+        <div style="font-size: 16px;">
+          <strong>В отчёте нет стигмы:</strong> вместо вердикта «списано у ИИ» используются только проверяемые
+          формулировки — <em>«подтверждено репликой t4»</em> или <em>«не подтверждено»</em>.
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <span>Дәлел · ITFest 2026 · Тема 6: Этичное оценивание в эпоху ИИ</span>
+      <span>Критерий 9.3: этичность, безопасность данных, инклюзивность (10 баллов)</span>
+    </footer>
+  </section>
+
+  <!-- СЛАЙД 9: ТЕХНОЛОГИИ, GENAI И СТАДИЯ ГОТОВНОСТИ -->
+  <section class="slide">
+    <header class="slide-header">
+      <div>
+        <div class="slide-kicker">09 · Технологии, инструменты GenAI и стадия готовности</div>
+        <h2 class="slide-title">Стек прототипа, раскрытие ИИ-инструментов и план v2</h2>
+      </div>
+      <div class="slide-num">09 / 10</div>
+    </header>
+
+    <div class="slide-body">
+      <div class="grid-asym" style="flex: 1; min-height: 0;">
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="card">
+            <h3 class="card-title">Технологический стек</h3>
+            <p class="text-md" style="margin-bottom: 10px;">
+              <strong>Frontend & Backend:</strong> Next.js (App Router, TypeScript), Tailwind CSS, Vercel.<br />
+              <strong>LLM-слой:</strong> <span class="mono">@google/genai</span> — {{prototype.llmModel}} за интерфейсом
+              <span class="mono">LLMProvider</span> + <span class="mono">zod</span>.<br />
+              <strong>Тестирование ядра:</strong> <span class="mono">vitest</span> (проверка критериев, утечек, чисел и
+              обезличивания).
+            </p>
+          </div>
+
+          <div class="card card--blue">
+            <h3 class="card-title">Применённые инструменты генеративного ИИ (п. 5.3 и 11.3)</h3>
+            <ul class="list-clean" style="font-size: 15px;">
+              <li><strong>Claude Code</strong> — архитектура, ядро диалога и веб-интерфейс;</li>
+              <li><strong>ChatGPT / Codex</strong> — методика урока, критерии и золотые тест-диалоги;</li>
+              <li><strong>Gemini / Antigravity</strong> — структура и вёрстка презентации, QA-проверка;</li>
+              <li><strong>Gemini API</strong> — языковая модель внутри продукта.</li>
+            </ul>
+          </div>
+
+          <div class="card card--teal">
+            <h3 class="card-title">Стадия: {{prototype.stage}}</h3>
+            <p class="text-sm" style="margin-bottom: 6px;">
+              <strong>Публичная ссылка:</strong> <span class="mono">{{prototype.url}}</span>
+            </p>
+            <p class="text-sm">
+              <strong>План развития после отбора:</strong> 1) казахский язык интерфейса и урока → 2) серверная БД для
+              раздельных ссылок учитель/ученик → 3) новые уроки с верифицированными заблуждениями.
+            </p>
+          </div>
+        </div>
+
+        <div class="shot-frame">
+          <div class="shot-header">
+            <span>Экран учителя: выбор режима и ссылки</span>
+            <span class="mono" style="color: #64748B;">/teacher</span>
+          </div>
+          {{SCREENSHOT:teacher}}
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <span>Дәлел · ITFest 2026 · Тема 6: Этичное оценивание в эпоху ИИ</span>
+      <span>Пункт 5.3 и 11.3 Положения: технологии, GenAI и стадия готовности</span>
+    </footer>
+  </section>
+
+  <!-- СЛАЙД 10: КОМАНДА И ИСТОЧНИКИ -->
+  <section class="slide">
+    <header class="slide-header">
+      <div>
+        <div class="slide-kicker">10 · Команда, роли и источники</div>
+        <h2 class="slide-title">Индивидуальное участие, управление ИИ-конвейером и база фактов</h2>
+      </div>
+      <div class="slide-num">10 / 10</div>
+    </header>
+
+    <div class="slide-body">
+      <div class="grid-2" style="flex: 1;">
+        <div class="card">
+          <span class="pill pill--blue" style="align-self: flex-start; margin-bottom: 12px;">Состав команды и роли (п.
+            4.3 и 5.3)</span>
+          <h3 class="card-title">{{participant.fullName}}</h3>
+          <p class="text-md" style="margin-bottom: 14px;">
+            <strong>{{participant.category}}</strong><br />
+            <span style="color: #475569;">{{participant.organization}}</span>
+          </p>
+          <ul class="list-clean">
+            <li><strong>Продуктовое решение и границы v1:</strong> фокус на Теме 6 и Стандарте РК № 283-НҚ.</li>
+            <li><strong>Единый контракт (<span class="mono">SPEC.md</span>):</strong> разделение зон кода, учебного
+              контента и презентации без галлюцинаций.</li>
+            <li><strong>Интеграция, тестирование и защита:</strong> проверка сценариев на живом прототипе и выступление
+              перед жюри.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="pill pill--teal" style="align-self: flex-start; margin-bottom: 12px;">Проверенные
+            источники</span>
+          <h3 class="card-title">Нормативная и научная база</h3>
+          <ul class="list-clean" style="font-size: 15px; gap: 11px;">
+            <li><strong>Приказ и.о. Министра просвещения РК № 283-НҚ от 28.09.2026</strong> — Стандарт применения ИИ в
+              системе среднего образования РК.</li>
+            <li><strong>Liang W. et al. (2023)</strong> — <em>GPT detectors are biased against non-native English
+                writers</em>, Patterns (97,8% ложных срабатываний).</li>
+            <li><strong>Bastani H. et al. (2025)</strong> — <em>Generative AI without guardrails can harm learning</em>,
+              PNAS (−17% на экзамене без ограничений; вред снят при подсказках).</li>
+            <li><strong>Chase C. C. et al. (2009)</strong> — <em>Learning by teaching and the Protégé Effect</em>,
+              Journal of Science Education and Technology.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="banner">
+        <div style="font-size: 18px; font-weight: 600;">
+          Дәлел — не ловит с помощью ИИ, а помогает ученику доказать своё понимание.
+        </div>
+        <div class="mono" style="font-size: 15px; color: #5EEAD4;">{{prototype.url}}</div>
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <span>Дәлел · ITFest 2026 · Astana IT University · Секция «Minds and Machines in Rethinking Learning»</span>
+      <span>Спасибо за внимание! Готов к вопросам жюри.</span>
+    </footer>
+  </section>
+
+</body>
+
+</html>
