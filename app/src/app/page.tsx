@@ -1,16 +1,20 @@
 import Link from "next/link";
 import Bota from "@/components/Bota";
 import { LESSONS, SUBJECT } from "@/lib/lessons";
+import { overallFalseCredit } from "@/lib/proof";
 
 export default function Home() {
   const first = LESSONS[0];
+  const fc = overallFalseCredit();
+  const fcText = fc.rate == null ? "—" : `${(fc.rate * 100).toFixed(1).replace(".", ",")}%`;
   return (
     <main className="w-full">
       <header className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
         <span className="font-display text-xl font-bold tracking-tight">Дәлел</span>
-        <Link href="/teacher" className="text-sm font-semibold underline-offset-4 hover:underline">
-          Кабинет преподавателя
-        </Link>
+        <nav className="flex gap-6 text-sm font-semibold">
+          <Link href="/proof" className="underline-offset-4 hover:underline">Как мы проверяем</Link>
+          <Link href="/teacher" className="underline-offset-4 hover:underline">Кабинет преподавателя</Link>
+        </nav>
       </header>
 
       {/* Сразу играем: Бота уже задаёт вопрос */}
@@ -53,12 +57,13 @@ export default function Home() {
       {/* Факты, которые можно проверить — крупно, без карточек */}
       <section className="border-y-2 border-ink bg-white">
         <dl className="mx-auto grid max-w-7xl gap-x-10 gap-y-8 px-5 py-12 sm:px-8 md:grid-cols-4">
-          {[
+          {(
+            [
             ["3", "дисциплины", "Вероятность, физика, критическое мышление. Урок — это данные: новый добавляется без единой строки кода."],
             ["100%", "доказательств — реальные реплики", "Модель ссылается на номер реплики, код проверяет, что студент действительно это сказал."],
-            ["15/15", "эталонных проверок первого урока", "Сильный ответ, заблуждение, «просто скажи ответ», оффтоп, заученная фраза — на живой модели."],
+            [fcText, "ложных засчитываний", `${fc.wrong} из ${fc.missing} случаев, где понимания не было (размеченный набор, N = ${fc.dialogs}). Методика и матрицы ошибок — на странице проверки.`],
             ["0 байт", "ответов на сервере", "Сессия живёт в браузере. Почта, телефоны, ИИН удаляются до отправки в модель."],
-          ].map(([num, label, note]) => (
+          ] as [string, string, string][]).map(([num, label, note]) => (
             <div key={label}>
               <dt className="font-display text-5xl font-bold tracking-tight">{num}</dt>
               <dd className="mt-2 font-semibold">{label}</dd>
@@ -66,6 +71,9 @@ export default function Home() {
             </div>
           ))}
         </dl>
+        <div className="mx-auto max-w-7xl px-5 pb-10 sm:px-8">
+          <Link href="/proof" className="font-semibold underline underline-offset-4">Как получены эти цифры: методика, матрицы ошибок, ограничения</Link>
+        </div>
       </section>
 
       {/* Уроки — платформа, а не одна демка */}

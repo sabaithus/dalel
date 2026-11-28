@@ -43,7 +43,9 @@ describe.runIf(process.env.EVAL === "1")("честная оценка на ра�
     }
     const metrics = score(data, predictions);
     const out = `eval/runs/${lessonId}-${new Date().toISOString().replace(/[:.]/g, "-")}.json`;
-    writeFileSync(out, JSON.stringify({ lessonId, date: new Date().toISOString(), n: data.length, models: usedModels, metrics, predictions, raw }, null, 1));
+    const body = JSON.stringify({ lessonId, date: new Date().toISOString(), n: data.length, models: usedModels, metrics, predictions, raw }, null, 1);
+    writeFileSync(out, body);
+    writeFileSync(`eval/runs/latest-${lessonId}.json`, body); // это читает страница /proof
     process.stderr.write(`\nEVAL ${lessonId} → ${out}\n${JSON.stringify(metrics, null, 1).slice(0, 2500)}\n`);
   });
 });

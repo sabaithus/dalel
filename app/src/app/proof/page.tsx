@@ -1,0 +1,123 @@
+import Link from "next/link";
+import interRater from "../../../eval/inter-rater.json";
+import gamblersRun from "../../../eval/runs/latest-gamblers-fallacy.json";
+import { LESSONS } from "@/lib/lessons";
+
+type Cell = { matrix: number[][]; fcr: number | null; mr: number | null; kappa: number | null; fcrDenominator?: number; mrDenominator?: number };
+const STATUS = ["не прозвучало", "частично", "доказано"];
+const pct = (x: number | null | undefined) => (x == null ? "—" : `${(x * 100).toFixed(1).replace(".", ",")}%`);
+const k = (x: number | null | undefined) => (x == null ? "—" : x.toFixed(2).replace(".", ","));
+
+/** Каждая цифра здесь читается из файла прогона в репозитории — ничего не вписано руками. */
+const RUNS = [gamblersRun] as unknown as { lessonId: string; date: string; n: number; models: Record<string, number>; metrics: { byCriterion: Record<string, Cell> } }[];
+
+function Matrix({ m }: { m: number[][] }) {
+  return (
+    <table className="text-sm tabular-nums">
+      <thead>
+        <tr>
+          <th className="pr-3 text-left font-normal text-muted">разметка ↓ / система →</th>
+          {STATUS.map((s) => (
+            <th key={s} className="px-2 font-normal text-muted">{s}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {m.map((row, i) => (
+          <tr key={i}>
+            <td className="pr-3 text-muted">{STATUS[i]}</td>
+            {row.map((v, j) => (
+              <td
+                key={j}
+                className={`px-2 py-1 text-center ${i === j ? "font-semibold" : ""} ${i === 0 && j === 2 && v > 0 ? "bg-clash-soft text-clash" : ""}`}
+              >
+                {v}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+export default function Proof() {
+  return (
+    <main className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-8">
+      <Link href="/" className="font-display text-xl font-bold">Дәлел</Link>
+      <h1 className="mt-8 font-display text-4xl font-bold leading-tight tracking-tight">Как мы проверяем, что Дәлел не врёт</h1>
+      <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">
+        Главная ошибка системы оценивания — засчитать понимание, которого нет. Мы её считаем отдельно, на размеченном наборе,
+        которого система не видела при настройке. Все цифры ниже читаются из файлов прогонов в репозитории.
+      </p>
+
+      <section className="mt-12 border-t-2 border-ink pt-8">
+        <h2 className="font-display text-2xl font-bold">Что измеряем</h2>
+        <dl className="mt-4 grid gap-6 md:grid-cols-3">
+          <div><dt className="font-semibold">Ложное засчитывание</dt><dd className="mt-1 text-sm leading-relaxed text-muted">Доля случаев «в разметке не прозвучало», где система поставила «доказано». Это главная метрика.</dd></div>
+          <div><dt className="font-semibold">Пропуск понимания</dt><dd className="mt-1 text-sm leading-relaxed text-muted">Доля случаев «в разметке доказано», где система не поставила «доказано». Ошибка в сторону строгости.</dd></div>
+          <div><dt className="font-semibold">Согласие (κ Коэна)</dt><dd className="mt-1 text-sm leading-relaxed text-muted">Насколько система совпадает с разметкой сверх случайного. 1 — полное совпадение, 0 — случайность.</dd></div>
+        </dl>
+      </section>
+
+      {RUNS.map((run) => {
+        const lesson = LESSONS.find((l) => l.id === run.lessonId)!;
+        return (
+          <section key={run.lessonId} className="mt-12 border-t-2 border-ink pt-8">
+            <h2 className="font-display text-2xl font-bold">Урок «{lesson.title}»: система против разметки</h2>
+            <p className="mt-2 text-sm text-muted">
+              N = {run.n} диалогов · {new Date(run.date).toLocaleString("ru-RU")} · модели:{" "}
+              {Object.entries(run.models).map(([m, c]) => `${m} (${c})`).join(", ")}
+            </p>
+            <div className="mt-6 space-y-10">
+              {lesson.criteria.map((c) => {
+                const m = run.metrics.byCriterion[c.id];
+                return (
+                  <div key={c.id} className="grid gap-6 md:grid-cols-[1fr_auto]">
+                    <div>
+                      <p className="font-semibold leading-snug">{c.text}</p>
+                      <div className="mt-3 flex flex-wrap gap-8">
+                        <p><span className="font-display text-3xl font-bold">{pct(m.fcr)}</span><span className="block text-sm text-muted">ложное засчитывание</span></p>
+                        <p><span className="font-display text-3xl font-bold">{pct(m.mr)}</span><span className="block text-sm text-muted">пропуск понимания</span></p>
+                        <p><span className="font-display text-3xl font-bold">{k(m.kappa)}</span><span className="block text-sm text-muted">κ с разметкой</span></p>
+                      </div>
+                    </div>
+                    <div className="self-start overflow-x-auto"><Matrix m={m.matrix} /></div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
+
+      <section className="mt-12 border-t-2 border-ink pt-8">
+        <h2 className="font-display text-2xl font-bold">Надёжна ли сама разметка</h2>
+        <p className="mt-2 max-w-3xl leading-relaxed text-muted">
+          Каждый набор разметили дважды независимо, второй раз — вслепую, без доступа к первым меткам. Согласие двух разметок:
+        </p>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+          {LESSONS.map((l) => {
+            const ks = Object.values((interRater.lessons as Record<string, Record<string, Cell>>)[l.id] ?? {}).map((c) => c.kappa ?? 0);
+            return (
+              <li key={l.id} className="border-2 border-ink p-4">
+                <p className="text-sm text-muted">{l.title}</p>
+                <p className="font-display text-2xl font-bold">κ от {k(Math.min(...ks))} до {k(Math.max(...ks))}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section className="mt-12 border-t-2 border-ink pt-8 pb-16">
+        <h2 className="font-display text-2xl font-bold">Честные ограничения</h2>
+        <ul className="mt-4 max-w-3xl list-disc space-y-2 pl-5 leading-relaxed">
+          <li>Набор синтетический: реплики составлены методистом-ИИ, включая смесь казахского и русского, опечатки и спорные случаи. Это не полевой пилот со студентами.</li>
+          <li>Обе разметки сделаны ИИ одной семьи моделей. Это согласие разметчиков-ИИ, а не преподавателей; разметка преподавателями — следующий шаг.</li>
+          <li>Прогон на бесплатном уровне Gemini: при перегрузке система переключается между моделями, распределение видно выше.</li>
+          <li>Прогоны остальных уроков появятся здесь после следующего обновления квоты.</li>
+        </ul>
+      </section>
+    </main>
+  );
+}
