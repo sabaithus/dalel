@@ -23,8 +23,11 @@ export class GeminiProvider implements LLMProvider {
   private clients: GoogleGenAI[];
   private models: string[];
   private cursor = 0;
+  /** model#keyIndex → до какого времени не трогать (квота исчерпана). Живёт, пока жив инстанс. */
+  private cooldown = new Map<string, number>();
+  static COOLDOWN_MS = 15 * 60 * 1000;
 
-  constructor(keys: string[], models: string[], timeoutMs = 12000) {
+  constructor(keys: string[], models: string[], timeoutMs = 10000) { // API не принимает дедлайн меньше 10 с
     if (!keys.length) throw new Error("GEMINI_API_KEYS не задан");
     this.clients = keys.map((apiKey) => new GoogleGenAI({ apiKey, httpOptions: { timeout: timeoutMs } }));
     this.models = models;
@@ -34,7 +37,10 @@ export class GeminiProvider implements LLMProvider {
     const errors: string[] = [];
     for (const model of this.models) {
       for (let i = 0; i < this.clients.length; i++) {
-        const client = this.clients[(this.cursor + i) % this.clients.length];
+        const k = (this.cursor + i) % this.clients.length;
+        const slot = `${model}#${k}`;
+        if ((this.cooldown.get(slot) ?? 0) > Date.now()) continue;
+        const client = this.clients[k];
         try {
           const res = await client.models.generateContent({
             model,
@@ -52,6 +58,7 @@ export class GeminiProvider implements LLMProvider {
         } catch (e) {
           const msg = e instanceof Error ? e.message : String(e);
           errors.push(`${model}: ${msg.slice(0, 120)}`);
+          if (/\b429\b|quota/i.test(msg)) this.cooldown.set(slot, Date.now() + GeminiProvider.COOLDOWN_MS);
           // ошибка запроса (не лимит и не ключ) — другой ключ не поможет, пробуем следующую модель
           if (!RETRYABLE.test(msg) && !KEY_PROBLEM.test(msg)) break;
         }
@@ -69,7 +76,7 @@ export function getProvider(): LLMProvider {
       .split(",")
       .map((s) => s.trim())
       .filter(Boolean);
-    const models = (process.env.LLM_MODELS ?? "gemini-3.6-flash,gemini-3.5-flash,gemini-3.5-flash-lite")
+    const models = (process.env.LLM_MODELS ?? "gemini-3.6-flash,gemini-3.5-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite")
       .split(",")
       .map((s) => s.trim())
       .filter(Boolean);
