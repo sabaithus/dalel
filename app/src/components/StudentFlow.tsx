@@ -264,7 +264,13 @@ export default function StudentFlow({ lesson, mode }: { lesson: Lesson; mode: Ai
           )}
 
           {phase === "transfer" && (
-            <div className="rise flex-1 p-5 sm:p-6">
+            <form
+              className="rise min-h-0 flex-1 overflow-y-auto p-5 sm:p-6"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!busy && !lesson.transfer.answers.some((a) => !(inputs[a.id] ?? "").trim())) submitTransfer();
+              }}
+            >
               <h2 className="font-display text-2xl font-bold">Теперь сам</h2>
               <p className="mt-3 text-lg leading-relaxed">{lesson.transfer.prompt}</p>
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -303,13 +309,16 @@ export default function StudentFlow({ lesson, mode }: { lesson: Lesson; mode: Ai
                 />
               </label>
               <button
-                onClick={submitTransfer}
+                type="submit"
                 disabled={busy || lesson.transfer.answers.some((a) => !(inputs[a.id] ?? "").trim())}
                 className="mt-6 rounded-full bg-ink px-6 py-3 font-semibold text-snow hover:bg-sky-deep disabled:opacity-30"
               >
                 {busy ? "Проверяю…" : "Показать мой лист доказательств"}
               </button>
-            </div>
+              {lesson.transfer.answers.some((a) => !(inputs[a.id] ?? "").trim()) && (
+                <p className="mt-2 text-sm text-muted">Заполни все ответы — тогда кнопка станет активной.</p>
+              )}
+            </form>
           )}
 
           {error && (
